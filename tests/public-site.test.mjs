@@ -3,11 +3,15 @@ import assert from 'node:assert/strict';
 import {readFile,stat,readdir} from 'node:fs/promises';
 import {resolve} from 'node:path';
 const root=resolve(import.meta.dirname,'..');
-const pages=['index.html','members.html','previous-members.html','publications.html','lectures.html','resources.html','join.html','internal/index.html'];
+const pages=['index.html','members.html','previous-members.html','publications.html','lectures.html','resources.html','join.html','posters/index.html','posters/sfn2026-byer/index.html','posters/sfn2026-truong/index.html','internal/index.html'];
 test('public pages have a complete local navigation and no remote executable resources',async()=>{
  for(const page of pages){const text=await readFile(resolve(root,page),'utf8');assert.match(text,/<meta\b(?=[^>]*\bname=["']referrer["'])(?=[^>]*\bcontent=["']no-referrer["'])[^>]*>/i);assert.match(text,/<h1[ >]/);
-  for(const match of text.matchAll(/(?:src|href)="([^"]+)"/g)){
-   const url=new URL(match[1].replaceAll('&amp;','&'),`https://braintimelab.github.io/${page}`);
+  const urls=[...text.matchAll(/\b(?:src|href)="([^"]+)"/g)].map(match=>match[1]);
+  for(const [,srcset] of text.matchAll(/\bsrcset="([^"]+)"/g)){
+   for(const candidate of srcset.split(','))urls.push(candidate.trim().split(/\s+/)[0]);
+  }
+  for(const value of urls){
+   const url=new URL(value.replaceAll('&amp;','&'),`https://braintimelab.github.io/${page}`);
    if(url.origin!=='https://braintimelab.github.io')continue;
    const path=decodeURIComponent(url.pathname).replace(/^\//,'');const local=resolve(root,path.endsWith('/')?path+'index.html':path||'index.html');assert((await stat(local)).isFile(),`${page}: ${path}`);
   }
