@@ -33,6 +33,7 @@ ATTRIBUTE = re.compile(
 CHROME = re.compile(r'<!-- language (?:metadata|picker) -->.*?<!-- /language (?:metadata|picker) -->\n?', re.DOTALL)
 SITE_NAV = re.compile(r'<nav\b(?=[^>]*\bclass="site-nav")[^>]*>.*?</nav>', re.DOTALL)
 PUBLICATION_STATUS = re.compile(r'^(?:Accepted|Posted|Version) \d')
+PUBLICATION_NAME_PREFIX = 'Publication name: '
 JOIN_MESSAGES = {
     'day-count-one': '{days} day',
     'day-count-many': '{days} days',
@@ -85,8 +86,13 @@ class LocalizedPage(HTMLParser):
         self.page = page
         self.language = language
         self.copy = copy
-        self.publication_statuses = [(key, value) for key, value in copy.items()
-                                     if PUBLICATION_STATUS.match(key)] if page == 'publications.html' else []
+        self.publication_fields = []
+        if page == 'publications.html':
+            self.publication_fields = [
+                (key.removeprefix(PUBLICATION_NAME_PREFIX), value)
+                for key, value in copy.items()
+                if PUBLICATION_STATUS.match(key) or key.startswith(PUBLICATION_NAME_PREFIX)
+            ]
         self.tags = []
         self.output = []
 
@@ -96,8 +102,8 @@ class LocalizedPage(HTMLParser):
             return
         home_heading = self.page == 'index.html' and 'h1' in self.tags
         if self.page == 'publications.html' and 'li' in self.tags and 'strong' not in self.tags:
-            for status, label in self.publication_statuses:
-                data = data.replace(status, label)
+            for original, localized in self.publication_fields:
+                data = data.replace(original, localized)
         elif home_heading and normalize(data) == ',':
             data = self.copy.get('Home heading separator', data)
         elif home_heading and normalize(data) in {'At', 'seconds.'}:
