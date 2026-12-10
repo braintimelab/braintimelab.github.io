@@ -3,7 +3,14 @@ import assert from 'node:assert/strict';
 import {readFile,stat,readdir} from 'node:fs/promises';
 import {resolve} from 'node:path';
 const root=resolve(import.meta.dirname,'..');
-const pages=['index.html','members.html','previous-members.html','publications.html','lectures.html','resources.html','join.html','posters/index.html','posters/sfn2026-byer/index.html','posters/sfn2026-truong/index.html','internal/index.html'];
+const publicPages=['index.html','members.html','previous-members.html','publications.html','lectures.html','resources.html','join.html','lab-notes-privacy.html','posters/index.html','posters/sfn2026-byer/index.html','posters/sfn2026-truong/index.html'];
+const languages = [
+ {code:'en', prefix:'', label:'English'},
+ {code:'zh-TW', prefix:'zh-tw/', label:'繁體中文'},
+ {code:'ja', prefix:'ja/', label:'日本語'},
+ {code:'ko', prefix:'ko/', label:'한글'},
+];
+const pages = [...languages.flatMap(({prefix}) => publicPages.map(page => prefix + page)), 'internal/index.html'];
 test('public pages have a complete local navigation and no remote executable resources',async()=>{
  for(const page of pages){const text=await readFile(resolve(root,page),'utf8');assert.match(text,/<meta\b(?=[^>]*\bname=["']referrer["'])(?=[^>]*\bcontent=["']no-referrer["'])[^>]*>/i);assert.match(text,/<h1[ >]/);
   const urls=[...text.matchAll(/\b(?:src|href)="([^"]+)"/g)].map(match=>match[1]);
@@ -18,6 +25,22 @@ test('public pages have a complete local navigation and no remote executable res
   assert(!/<script[^>]+src="https?:/i.test(text));
  }
  const css=await readFile(resolve(root,'assets/site.css'),'utf8');assert(!/@import/.test(css));
+});
+test('every public page links to the same page in each language', async () => {
+ const url = (prefix, page) => '/' + (prefix + page).replace(/(^|\/)index\.html$/, '$1');
+ for (const page of publicPages) {
+  for (const {code, prefix} of languages) {
+   const html = await readFile(resolve(root, prefix + page), 'utf8');
+   assert(html.includes('<html lang="' + code + '">'), prefix + page);
+   assert(html.includes('<link rel="canonical" href="https://braintimelab.github.io' + url(prefix, page) + '">'));
+   for (const alternate of languages) {
+    const current = code === alternate.code ? ' aria-current="page"' : '';
+    const path = url(alternate.prefix, page);
+    assert(html.includes('<a href="' + path + '" lang="' + alternate.code + '" hreflang="' + alternate.code + '"' + current + '>' + alternate.label + '</a>'), prefix + page);
+    assert(html.includes('hreflang="' + alternate.code + '" href="https://braintimelab.github.io' + path + '"'));
+   }
+  }
+ }
 });
 test('published mouse app exactly matches its public asset list and never contains secret credentials',async()=>{
  const list=(await readFile(resolve(root,'mouse-data-files.txt'),'utf8')).trim().split('\n');

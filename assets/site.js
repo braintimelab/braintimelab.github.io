@@ -9,7 +9,8 @@ if (menuButton && navigation) {
   const setOpen = (open, restoreFocus = false) => {
     const expanded = open && compact.matches;
     menuButton.setAttribute('aria-expanded', String(expanded));
-    menuButton.setAttribute('aria-label', expanded ? 'Close main navigation' : 'Open main navigation');
+    const label = expanded ? menuButton.getAttribute('data-menu-close-label') : menuButton.getAttribute('data-menu-open-label');
+    menuButton.setAttribute('aria-label', label || (expanded ? 'Close main navigation' : 'Open main navigation'));
     if (icon) icon.textContent = expanded ? '×' : '☰';
     navigation.classList.toggle('is-open', expanded);
     if (restoreFocus) menuButton.focus();

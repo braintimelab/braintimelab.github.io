@@ -10,25 +10,35 @@
   const reset = page.querySelector('#rhythm-reset');
   const clocks = [...page.querySelectorAll('[data-clock]')];
   const periods = {slow:25,reference:24,fast:23};
+  const message = (name, fallback) => page.dataset?.[name] ?? fallback;
+  const format = (text, values) => text.replace(/\{(\w+)\}/g, (_, key) => values[key]);
   let paused = reduced.matches;
   let playing = false;
   let frame = 0;
   function render(days) {
     const hours = days * 24;
     clocks.forEach(clock => clock.setAttribute('transform', `rotate(${hours / periods[clock.dataset.clock] * 360} 80 80)`));
-    output.value = `${Number(days.toFixed(1))} ${days === 1 ? 'day' : 'days'}`;
-    summary.textContent = days === 0 ? 'All three clocks start at the same phase.' : `At ${Number(days.toFixed(1))} days, the slower clock lags by ${(hours-hours*24/25).toFixed(1)} hours; the faster clock leads by ${(hours*24/23-hours).toFixed(1)} hours relative to the daily reference.`;
+    const elapsed = Number(days.toFixed(1));
+    const dayLabel = days === 1 ? message('dayCountOne', '{days} day') : message('dayCountMany', '{days} days');
+    output.value = format(dayLabel, {days: elapsed});
+    summary.textContent = days === 0
+      ? message('summaryStart', 'All three clocks start at the same phase.')
+      : format(message('summaryElapsed', 'At {days} days, the slower clock lags by {lag} hours; the faster clock leads by {lead} hours relative to the daily reference.'), {
+          days: elapsed,
+          lag: (hours - hours * 24 / 25).toFixed(1),
+          lead: (hours * 24 / 23 - hours).toFixed(1),
+        });
   }
   function stop() {
     playing = false;
     cancelAnimationFrame(frame);
-    play.textContent = '▶ Play';
+    play.textContent = message('rhythmPlay', '▶ Play');
     play.setAttribute('aria-pressed', 'false');
   }
   function updateMotion() {
     page.classList.toggle('motion-paused', paused);
     page.classList.toggle('motion-enabled', !paused);
-    motion.textContent = paused ? 'Play motion' : 'Pause motion';
+    motion.textContent = paused ? message('motionPlay', 'Play motion') : message('motionPause', 'Pause motion');
     motion.setAttribute('aria-pressed', String(paused));
     if (paused) stop();
   }
@@ -57,7 +67,7 @@
     animateDays = Number(slider.value);
     previousTime = performance.now();
     playing = true;
-    play.textContent = 'Ⅱ Pause';
+    play.textContent = message('rhythmPause', 'Ⅱ Pause');
     play.setAttribute('aria-pressed', 'true');
     frame = requestAnimationFrame(tick);
   });

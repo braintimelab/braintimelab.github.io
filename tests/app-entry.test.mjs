@@ -446,17 +446,19 @@ async function publicLinks(){
   for(const page of pages){
     const html=await readFile(new URL(page,root),'utf8');
     const entries=[...html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(match=>new URL(match[1],'https://braintimelab.github.io/'+page)).filter(url=>url.origin==='https://braintimelab.github.io'&&!url.search&&/^\/(workspace|boards|mouse-data|mouse|animals|reagents|primers|calculator|internal)\/(index\.html)?$/.test(url.pathname));
-    const script=html.match(/<script type="module" src="((?:\.\.\/)*)assets\/entry-links\.mjs\?v=1"><\/script>/);
+    const script=html.match(/<script type="module" src="([^"]*assets\/entry-links\.mjs\?v=1)"><\/script>/);
     const noScripts=/http-equiv="Content-Security-Policy"/.test(html)&&!/script-src 'self'/.test(html);
-    if(script){assert(entries.length&&!noScripts,page);assert.equal(script[1],'../'.repeat(page.split('/').length-1),page);wired.push(page);}
+    if(script){assert(entries.length&&!noScripts,page);assert.equal(new URL(script[1],'https://braintimelab.github.io/'+page).href,'https://braintimelab.github.io/assets/entry-links.mjs?v=1',page);wired.push(page);}
     if(entries.length&&!noScripts)linking.push(page);
   }
   return {linking,wired};
 }
-test('the homepage is the page that loads the fast path; the pages that link Workspace to /internal/ keep their path',async()=>{
+test('only the homepages load the fast path in every language and Workspace entry paths are preserved',async()=>{
   const {linking,wired}=await publicLinks();
-  assert.deepEqual(wired,['index.html']);
-  assert.deepEqual(linking,['index.html','join.html','lab-notes-privacy.html','lectures.html','members.html','posters/index.html','posters/sfn2026-byer/index.html','posters/sfn2026-truong/index.html','previous-members.html','publications.html','resources.html']);
+  const prefixes=['','ja/','ko/','zh-tw/'];
+  const publicPages=['index.html','join.html','lab-notes-privacy.html','lectures.html','members.html','posters/index.html','posters/sfn2026-byer/index.html','posters/sfn2026-truong/index.html','previous-members.html','publications.html','resources.html'];
+  assert.deepEqual(wired,prefixes.map(prefix=>prefix+'index.html').sort());
+  assert.deepEqual(linking,prefixes.flatMap(prefix=>publicPages.map(page=>prefix+page)).sort());
   // /internal/ is mapped like /workspace/ because it is the same Workspace entry: keep it so.
   const internal=await readFile(new URL('../internal/index.html',import.meta.url),'utf8');
   assert.match(internal,/<body data-app-entry="workspace">/);assert.match(internal,/<script type="module" src="\.\/workspace-entry\.mjs\?v=\d+"><\/script>/);

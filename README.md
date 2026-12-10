@@ -49,6 +49,12 @@ python3 -m http.server 8790 --bind 127.0.0.1
 
 Local previews can verify presentation and mocked authorization tests; username sign-in/reset use the configured production origin. Authenticate on the deployed HTTPS site for live use. Sending real invitations or reset emails requires a verified transactional mail sender in Supabase; ordinary member delivery is not enabled merely by publishing this website.
 
+## Public site languages
+
+The English pages supply the structure and links for the Traditional Chinese (Taiwan), Japanese, and Korean editions. After editing public copy, update the matching entries in the three JSON files under `locales/` and run `python3 scripts/localize-site.py`. Commit the generated pages with the source edits. Use `python3 scripts/localize-site.py --check` to verify that the generated pages are current.
+
+The localized pages share the original citation titles, downloads, and application entry points.
+
 ## Lab tools portal
 
 `internal/` provides compact app descriptions and supported daily shortcuts. Sign-in checks and link requests have a 45-second UI deadline; timeouts never automatically resend an email or repeat a login. Retry checks the existing session. Visible passwords are concealed when the page is hidden or restored. Cloud 2 native app links stay usable during a Cloud 1 portal outage, with each destination enforcing its own access. Guest shortcuts follow the shared Guest policy; Google documents stay hidden from Guest accounts.
