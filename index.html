@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#28628c">
 <link rel="icon" href="assets/images/braintime-121x138.png">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/sketch.css">
 <script src="assets/site.js" defer></script>
 <script type="module" src="assets/entry-links.mjs?v=1"></script>
 <!-- language metadata -->
@@ -41,7 +42,21 @@
 </ul>
 </details>
 <!-- /language picker --></div></header>
-<main id="main"><section class="hero"><div class="hero-inner wrap"><div class="hero-copy"><p class="eyebrow">Circadian neuroscience</p><h1>At <b>Braintime Lab</b>, <br/>we study time in the brain at multiple scales: from milli-seconds to π⋅10<sup>7</sup> seconds.</h1><p class="hero-description">We study how time is represented in the brain, using experimental animal models and computational methods. Our primary focus has been the neural circuits of circadian clocks that make up the seasonal (yearly) clock. These physiologically relevant circadian processes connect to cognitively relevant seconds-to-minutes scale events in the brain.</p><div class="hero-links"><a href="#societyTime">Sociology</a><a href="#emergence">Emergence</a><a href="#mood">Psychology</a><span>of clocks!</span></div></div><div class="hero-art"><img fetchpriority="high" src="assets/images/mouse-1120.jpg" srcset="assets/images/mouse-560.jpg 560w, assets/images/mouse-1120.jpg 1120w" sizes="(max-width: 560px) 78vw, 480px" alt="The Braintime Lab mouse illustration" width="1120" height="751"><span class="art-caption">Braintime Lab</span></div></div></section>
+<main id="main"><section class="hero"><div class="hero-inner wrap"><div class="hero-copy"><p class="eyebrow">Circadian neuroscience</p><h1>At <b>Braintime Lab</b>, <br/>we study time in the brain at multiple scales: from milli-seconds to π⋅10<sup>7</sup> seconds.</h1><p class="hero-description">We study how time is represented in the brain, using experimental animal models and computational methods. Our primary focus has been the neural circuits of circadian clocks that make up the seasonal (yearly) clock. These physiologically relevant circadian processes connect to cognitively relevant seconds-to-minutes scale events in the brain.</p><div class="hero-links"><a href="#societyTime">Sociology</a><a href="#emergence">Emergence</a><a href="#mood">Psychology</a><span>of clocks!</span></div></div><div class="hero-art">
+  <div class="sketch">
+    <span class="time-cue">The time is…</span>
+    <svg class="time-pips" aria-hidden="true" viewBox="0 0 146 12" fill="none" stroke="#918e8b" stroke-width="5" stroke-linecap="round">
+      <path d="M5 7l3 -1 M26 6l4 0 M47 6l4 1 M68 6l3 -1 M89 6l3 0 M110 6q14 1 31 -1"/>
+    </svg>
+    <img fetchpriority="high" src="assets/images/braintime-mouse.webp" srcset="assets/images/braintime-mouse-672.webp 672w, assets/images/braintime-mouse.webp 1536w" sizes="(max-width: 560px) 78vw, 480px" alt="A mouse with a clock in its brain announces “It’s Braintime!” into a radio microphone. Its brain replies “Yeah.”" width="1536" height="1024">
+    <input class="clock-pause" type="checkbox" aria-label="Stop the clock">
+    <span class="clock-hands" aria-hidden="true"></span>
+  </div>
+  <details class="sketch-note">
+    <summary aria-label="A note on the sketch"></summary>
+    <div data-nosnippet>Carey Harrison gave us the name Braintime. He said it the way a BBC announcer might give the time.</div>
+  </details>
+</div></div></section>
 <section id="research" class="research-intro wrap"><p class="eyebrow">Our projects</p><h2>Time across scales</h2><nav class="section-nav" aria-label="Research topics"><a href="#societyTime">Body clocks</a><a href="#circuits">Clock circuits</a><a href="#emergence">Development</a><a href="#mood">Time perception &amp; mood</a></nav></section><section id="societyTime" class="research-block"><div class="wrap research-grid"><div class="research-label"><span class="number">01</span><h2><strong>Sociology of body clocks</strong></h2></div><div class="research-body"><p class="research-subtitle"><strong>Interaction between the master circadian clock and peripheral clocks </strong></p><p>It turns out that the suprachiasmatic nucleus (SCN) is not the only circadian clock in the body. We recently found that the choroid plexus clock exceeds even the SCN clock in terms of robustness (2018) and the kidney clock can influence the behavioral circadian rhythms, potentially through feedback to the master clock (2019). These investigations recast the role of the SCN as the master coordinator of the distributed local circadian clocks, rather than the master pacemaker, and let us think that the circadian organization of the body is likely more <em>democratic</em> and less strictly hierarchical than previously thought.</p><figure class="research-figure"><picture><source type="image/webp" srcset="assets/images/ckd-fig-summary2-760.webp 760w, assets/images/ckd-fig-summary2-1376.webp 1376w" sizes="(max-width: 560px) calc(100vw - 40px), (max-width: 850px) calc(100vw - 80px), (max-width: 1100px) 62vw, 720px"><img src="assets/images/ckd-fig-summary2-1376x592.jpg" alt="Myung et al. (2019), kidney and circadian clock study summary" width="1376" height="592" loading="lazy"></picture><figcaption class="project-references"><strong>References</strong><br/>
                         · <a href="https://doi.org/10.1016/j.sleep.2025.106518">The role of the multiplicity of circadian clocks in mammalian systems (2025, Sleep Medicine review)</a><br/>
                         · <a href="https://www.mdpi.com/1422-0067/20/11/2765/htm">The kidney clock contributes to timekeeping by the master circadian clock (2019)</a><br/>

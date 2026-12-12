@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#28628c">
 <link rel="icon" href="/assets/images/braintime-121x138.png">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/sketch.css">
 <script src="/assets/site.js?v=languages" defer></script>
 <script type="module" src="/assets/entry-links.mjs?v=1"></script>
 <!-- language metadata -->
@@ -41,7 +42,21 @@
 </ul>
 </details>
 <!-- /language picker --></div></header>
-<main id="main"><section class="hero"><div class="hero-inner wrap"><div class="hero-copy"><p class="eyebrow">晝夜節律與大腦</p><h1>在<b>腦時間研究室</b>，<br/>我們研究大腦如何計時，從一毫秒到 π⋅10<sup>7</sup>秒。</h1><p class="hero-description">生理時鐘走一圈大約是一天。那麼，大腦怎麼知道季節變了？我們做動物實驗，也用電腦模擬腦中的神經迴路，看看這些時鐘如何彼此配合，讓大腦讀出一年中季節的變化。我們也想知道，要判斷剛才過了幾秒、幾分鐘，是不是也得靠這些時鐘。</p><div class="hero-links"><a href="#societyTime">時鐘怎麼對時</a><a href="#emergence">時鐘何時啟動</a><a href="#mood">時間與情緒</a><span></span></div></div><div class="hero-art"><img fetchpriority="high" src="/assets/images/mouse-1120.jpg" srcset="/assets/images/mouse-560.jpg 560w, /assets/images/mouse-1120.jpg 1120w" sizes="(max-width: 560px) 78vw, 480px" alt="腦時間研究室的小鼠插畫" width="1120" height="751"><span class="art-caption">腦時間研究室</span></div></div></section>
+<main id="main"><section class="hero"><div class="hero-inner wrap"><div class="hero-copy"><p class="eyebrow">晝夜節律與大腦</p><h1>在<b>腦時間研究室</b>，<br/>我們研究大腦如何計時，從一毫秒到 π⋅10<sup>7</sup>秒。</h1><p class="hero-description">生理時鐘走一圈大約是一天。那麼，大腦怎麼知道季節變了？我們做動物實驗，也用電腦模擬腦中的神經迴路，看看這些時鐘如何彼此配合，讓大腦讀出一年中季節的變化。我們也想知道，要判斷剛才過了幾秒、幾分鐘，是不是也得靠這些時鐘。</p><div class="hero-links"><a href="#societyTime">時鐘怎麼對時</a><a href="#emergence">時鐘何時啟動</a><a href="#mood">時間與情緒</a><span></span></div></div><div class="hero-art">
+  <div class="sketch">
+    <span class="time-cue">現在時間是……</span>
+    <svg class="time-pips" aria-hidden="true" viewBox="0 0 146 12" fill="none" stroke="#918e8b" stroke-width="5" stroke-linecap="round">
+      <path d="M5 7l3 -1 M26 6l4 0 M47 6l4 1 M68 6l3 -1 M89 6l3 0 M110 6q14 1 31 -1"/>
+    </svg>
+    <img fetchpriority="high" src="/assets/images/braintime-mouse.webp" srcset="/assets/images/braintime-mouse-672.webp 672w, /assets/images/braintime-mouse.webp 1536w" sizes="(max-width: 560px) 78vw, 480px" alt="小鼠的腦子裡有座時鐘。牠對著廣播麥克風說「現在是 Braintime！」，大腦回了一聲「對啊！」" width="1536" height="1024">
+    <input class="clock-pause" type="checkbox" aria-label="讓指針停下來">
+    <span class="clock-hands" aria-hidden="true"></span>
+  </div>
+  <details class="sketch-note">
+    <summary aria-label="插畫小記"></summary>
+    <div data-nosnippet>Braintime 這個名字是 Carey Harrison 幫我們取的。當時他學著 BBC 播音員報時的口吻，說現在是 Braintime。</div>
+  </details>
+</div></div></section>
 <section id="research" class="research-intro wrap"><p class="eyebrow">研究主題</p><h2>從幾秒鐘到一年</h2><nav class="section-nav" aria-label="研究主題"><a href="#societyTime">生理時鐘</a><a href="#circuits">神經迴路</a><a href="#emergence">發育過程</a><a href="#mood">時間知覺與情緒</a></nav></section><section id="societyTime" class="research-block"><div class="wrap research-grid"><div class="research-label"><span class="number">01</span><h2><strong>身體裡的時鐘怎麼對時？</strong></h2></div><div class="research-body"><p class="research-subtitle"><strong>中樞時鐘和周邊時鐘如何互相影響？</strong></p><p>說到生理時鐘，大家常會想到大腦裡的視交叉上核（SCN）。其實，身體各處都有自己的時鐘。我們發現，脈絡叢的時鐘走得比視交叉上核的還穩（2018）。腎臟的時鐘也會影響動物每天的活動節律，可能是因為腎臟會把訊息傳回中樞時鐘（2019）。這麼看來，視交叉上核的工作或許更像是協調各地的時鐘，未必由它決定全身的節拍。這些時鐘之間的關係，可能比我們原先以為的更<em>民主</em>，上下之分也沒那麼嚴格。</p><figure class="research-figure"><picture><source type="image/webp" srcset="/assets/images/ckd-fig-summary2-760.webp 760w, /assets/images/ckd-fig-summary2-1376.webp 1376w" sizes="(max-width: 560px) calc(100vw - 40px), (max-width: 850px) calc(100vw - 80px), (max-width: 1100px) 62vw, 720px"><img src="/assets/images/ckd-fig-summary2-1376x592.jpg" alt="Myung 等人（2019）關於腎臟時鐘的研究摘要" width="1376" height="592" loading="lazy"></picture><figcaption class="project-references"><strong>參考資料</strong><br/>
                         · <a href="https://doi.org/10.1016/j.sleep.2025.106518">哺乳類體內的多個生理時鐘各有什麼作用？（2025，《Sleep Medicine》綜述）</a><br/>
                         · <a href="https://www.mdpi.com/1422-0067/20/11/2765/htm">腎臟的時鐘也能幫中樞時鐘對時（2019）</a><br/>

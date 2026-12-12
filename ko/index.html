@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#28628c">
 <link rel="icon" href="/assets/images/braintime-121x138.png">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/sketch.css">
 <script src="/assets/site.js?v=languages" defer></script>
 <script type="module" src="/assets/entry-links.mjs?v=1"></script>
 <!-- language metadata -->
@@ -41,7 +42,21 @@
 </ul>
 </details>
 <!-- /language picker --></div></header>
-<main id="main"><section class="hero"><div class="hero-inner wrap"><div class="hero-copy"><p class="eyebrow">일주기 신경과학</p><h1><b>뇌시간연구실</b>에서는 <br/>밀리초부터 π⋅10<sup>7</sup>초까지, 뇌가 어떻게 시간을 재는지 연구합니다.</h1><p class="hero-description">뇌는 시간을 어떻게 읽을까요? 우리는 동물 실험과 계산 모델로 이 질문의 답을 캐는 연구실입니다. 몸속 시계 하나가 한 바퀴 도는 데는 하루쯤 걸립니다. 이런 시계 여럿이 맞물려 돌아가면 뇌는 어떻게 한 해의 계절 변화까지 알아챌 수 있을까요? 우리가 몇 초, 몇 분의 짧은 시간을 가늠하는 일도 뇌의 이런 활동과 이어져 있습니다.</p><div class="hero-links"><a href="#societyTime">몸속 시계</a><a href="#emergence">시계의 탄생</a><a href="#mood">시간과 기분</a><span></span></div></div><div class="hero-art"><img fetchpriority="high" src="/assets/images/mouse-1120.jpg" srcset="/assets/images/mouse-560.jpg 560w, /assets/images/mouse-1120.jpg 1120w" sizes="(max-width: 560px) 78vw, 480px" alt="뇌시간연구실의 생쥐 일러스트" width="1120" height="751"><span class="art-caption">뇌시간연구실</span></div></div></section>
+<main id="main"><section class="hero"><div class="hero-inner wrap"><div class="hero-copy"><p class="eyebrow">일주기 신경과학</p><h1><b>뇌시간연구실</b>에서는 <br/>밀리초부터 π⋅10<sup>7</sup>초까지, 뇌가 어떻게 시간을 재는지 연구합니다.</h1><p class="hero-description">뇌는 시간을 어떻게 읽을까요? 우리는 동물 실험과 계산 모델로 이 질문의 답을 캐는 연구실입니다. 몸속 시계 하나가 한 바퀴 도는 데는 하루쯤 걸립니다. 이런 시계 여럿이 맞물려 돌아가면 뇌는 어떻게 한 해의 계절 변화까지 알아챌 수 있을까요? 우리가 몇 초, 몇 분의 짧은 시간을 가늠하는 일도 뇌의 이런 활동과 이어져 있습니다.</p><div class="hero-links"><a href="#societyTime">몸속 시계</a><a href="#emergence">시계의 탄생</a><a href="#mood">시간과 기분</a><span></span></div></div><div class="hero-art">
+  <div class="sketch">
+    <span class="time-cue">지금 시각은…</span>
+    <svg class="time-pips" aria-hidden="true" viewBox="0 0 146 12" fill="none" stroke="#918e8b" stroke-width="5" stroke-linecap="round">
+      <path d="M5 7l3 -1 M26 6l4 0 M47 6l4 1 M68 6l3 -1 M89 6l3 0 M110 6q14 1 31 -1"/>
+    </svg>
+    <img fetchpriority="high" src="/assets/images/braintime-mouse.webp" srcset="/assets/images/braintime-mouse-672.webp 672w, /assets/images/braintime-mouse.webp 1536w" sizes="(max-width: 560px) 78vw, 480px" alt="뇌에 시계가 달린 생쥐가 방송용 마이크에 대고 “지금은 브레인타임이야!” 하자 뇌가 “맞아!” 하고 대답합니다." width="1536" height="1024">
+    <input class="clock-pause" type="checkbox" aria-label="시곗바늘 멈추기">
+    <span class="clock-hands" aria-hidden="true"></span>
+  </div>
+  <details class="sketch-note">
+    <summary aria-label="그림 뒷이야기"></summary>
+    <div data-nosnippet>우리 연구실의 영어 이름인 브레인타임은 캐리 해리슨(Carey Harrison)이 지어 주었습니다. BBC 아나운서가 시각을 알리듯, 지금은 브레인타임이라고 했지요.</div>
+  </details>
+</div></div></section>
 <section id="research" class="research-intro wrap"><p class="eyebrow">연구 주제</p><h2>몇 초에서 한 해까지</h2><nav class="section-nav" aria-label="연구 주제"><a href="#societyTime">몸속 시계</a><a href="#circuits">시계의 신경회로</a><a href="#emergence">발달</a><a href="#mood">시간 지각과 기분</a></nav></section><section id="societyTime" class="research-block"><div class="wrap research-grid"><div class="research-label"><span class="number">01</span><h2><strong>몸속 시계들이 박자를 맞추는 법</strong></h2></div><div class="research-body"><p class="research-subtitle"><strong>중추 시계와 말초 시계는 서로 어떤 영향을 주고받을까 </strong></p><p>우리 몸의 일주기 시계로는 뇌의 시교차상핵(SCN)이 잘 알려져 있습니다. 그런데 우리가 살펴보니 맥락총의 시계가 시교차상핵의 시계보다도 더 안정적으로 리듬을 유지했습니다(2018년). 콩팥의 시계도 동물의 하루 활동 리듬에 영향을 줍니다. 콩팥에서 중추 시계로 신호를 되돌려 보내기 때문일지도 모릅니다(2019년). 그렇다면 시교차상핵이 하는 일은 온몸의 박자를 혼자 정하는 것보다는 몸 곳곳의 시계가 서로 박자를 맞추도록 조율하는 데 더 가까워 보입니다. 몸속 시계들의 관계는 우리가 생각했던 것보다 훨씬 <em>‘민주적’이고</em> 서열도 그리 뚜렷하지 않은 셈입니다.</p><figure class="research-figure"><picture><source type="image/webp" srcset="/assets/images/ckd-fig-summary2-760.webp 760w, /assets/images/ckd-fig-summary2-1376.webp 1376w" sizes="(max-width: 560px) calc(100vw - 40px), (max-width: 850px) calc(100vw - 80px), (max-width: 1100px) 62vw, 720px"><img src="/assets/images/ckd-fig-summary2-1376x592.jpg" alt="명지환 외(2019)의 신장 일주기 시계 연구를 요약한 그림" width="1376" height="592" loading="lazy"></picture><figcaption class="project-references"><strong>참고 문헌</strong><br/>
                         · <a href="https://doi.org/10.1016/j.sleep.2025.106518">포유류에서 여러 일주기 시계가 맡는 역할(2025년, Sleep Medicine 종설)</a><br/>
                         · <a href="https://www.mdpi.com/1422-0067/20/11/2765/htm">중추 시계가 시간을 맞추는 데 관여하는 콩팥의 시계(2019년)</a><br/>

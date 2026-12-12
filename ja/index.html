@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#28628c">
 <link rel="icon" href="/assets/images/braintime-121x138.png">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/sketch.css">
 <script src="/assets/site.js?v=languages" defer></script>
 <script type="module" src="/assets/entry-links.mjs?v=1"></script>
 <!-- language metadata -->
@@ -41,7 +42,21 @@
 </ul>
 </details>
 <!-- /language picker --></div></header>
-<main id="main"><section class="hero"><div class="hero-inner wrap"><div class="hero-copy"><p class="eyebrow">概日リズムの神経科学</p><h1><b>ブレインタイム研究室</b><br/>ミリ秒からπ⋅10<sup>7</sup>秒まで、脳はどう時を刻むのか。</h1><p class="hero-description">体内時計が一回りするのにかかるのは、ほぼ一日。では、脳はどうやって季節の移り変わりまで知るのでしょうか。私たちは動物実験と計算モデルを使って、脳の中でいくつもの時計をつなぐ神経回路の働きを調べています。一日や一年のリズムと、数秒、数分という短い時間の感じ方とのつながりにも関心があります。</p><div class="hero-links"><a href="#societyTime">時計のつながり</a><a href="#emergence">時計の始まり</a><a href="#mood">時間と気分</a><span></span></div></div><div class="hero-art"><img fetchpriority="high" src="/assets/images/mouse-1120.jpg" srcset="/assets/images/mouse-560.jpg 560w, /assets/images/mouse-1120.jpg 1120w" sizes="(max-width: 560px) 78vw, 480px" alt="ブレインタイム研究室のマウスのイラスト" width="1120" height="751"><span class="art-caption">ブレインタイム研究室</span></div></div></section>
+<main id="main"><section class="hero"><div class="hero-inner wrap"><div class="hero-copy"><p class="eyebrow">概日リズムの神経科学</p><h1><b>ブレインタイム研究室</b><br/>ミリ秒からπ⋅10<sup>7</sup>秒まで、脳はどう時を刻むのか。</h1><p class="hero-description">体内時計が一回りするのにかかるのは、ほぼ一日。では、脳はどうやって季節の移り変わりまで知るのでしょうか。私たちは動物実験と計算モデルを使って、脳の中でいくつもの時計をつなぐ神経回路の働きを調べています。一日や一年のリズムと、数秒、数分という短い時間の感じ方とのつながりにも関心があります。</p><div class="hero-links"><a href="#societyTime">時計のつながり</a><a href="#emergence">時計の始まり</a><a href="#mood">時間と気分</a><span></span></div></div><div class="hero-art">
+  <div class="sketch">
+    <span class="time-cue">ただいまの時刻は……</span>
+    <svg class="time-pips" aria-hidden="true" viewBox="0 0 146 12" fill="none" stroke="#918e8b" stroke-width="5" stroke-linecap="round">
+      <path d="M5 7l3 -1 M26 6l4 0 M47 6l4 1 M68 6l3 -1 M89 6l3 0 M110 6q14 1 31 -1"/>
+    </svg>
+    <img fetchpriority="high" src="/assets/images/braintime-mouse.webp" srcset="/assets/images/braintime-mouse-672.webp 672w, /assets/images/braintime-mouse.webp 1536w" sizes="(max-width: 560px) 78vw, 480px" alt="脳に時計があるマウスが、ラジオのマイクに向かって「ブレインタイムだよ！」。脳が「うん！」と答えます。" width="1536" height="1024">
+    <input class="clock-pause" type="checkbox" aria-label="時計の針を止める">
+    <span class="clock-hands" aria-hidden="true"></span>
+  </div>
+  <details class="sketch-note">
+    <summary aria-label="スケッチの裏話"></summary>
+    <div data-nosnippet>ブレインタイムと名づけてくれたのは、ケアリー・ハリソン（Carey Harrison）です。BBCのアナウンサーが時刻を告げるような口調で、今はブレインタイムだ、と。</div>
+  </details>
+</div></div></section>
 <section id="research" class="research-intro wrap"><p class="eyebrow">研究テーマ</p><h2>数秒から一年まで</h2><nav class="section-nav" aria-label="研究テーマ"><a href="#societyTime">体内時計</a><a href="#circuits">体内時計の神経回路</a><a href="#emergence">発生・発達</a><a href="#mood">時間知覚と気分</a></nav></section><section id="societyTime" class="research-block"><div class="wrap research-grid"><div class="research-label"><span class="number">01</span><h2><strong>体内時計の社会</strong></h2></div><div class="research-body"><p class="research-subtitle"><strong>中枢と末梢の時計はどうやって歩調を合わせるのか</strong></p><p>体内時計といえば、まず脳の視交叉上核（SCN）が挙げられます。ところが、私たちが調べてみると、脈絡叢の時計はSCNの時計よりも安定して時を刻んでいました（2018年）。また、腎臓の時計も動物の行動リズムに影響します。腎臓から中枢の時計に信号が戻るためかもしれません（2019年）。だとすると、SCNの主な役割は、全身の時計のテンポを一方的に決めるというより、時計どうしの歩調を合わせることにありそうです。体内時計の社会は、これまで考えられていたよりもずっと<em>民主的</em>で、上下関係もそれほど厳しくないのかもしれません。</p><figure class="research-figure"><picture><source type="image/webp" srcset="/assets/images/ckd-fig-summary2-760.webp 760w, /assets/images/ckd-fig-summary2-1376.webp 1376w" sizes="(max-width: 560px) calc(100vw - 40px), (max-width: 850px) calc(100vw - 80px), (max-width: 1100px) 62vw, 720px"><img src="/assets/images/ckd-fig-summary2-1376x592.jpg" alt="Myungほか（2019年）の腎臓と概日時計に関する研究の概要" width="1376" height="592" loading="lazy"></picture><figcaption class="project-references"><strong>参考文献</strong><br/>
                         · <a href="https://doi.org/10.1016/j.sleep.2025.106518">哺乳類における複数の概日時計の役割（2025年、Sleep Medicineの総説）</a><br/>
                         · <a href="https://www.mdpi.com/1422-0067/20/11/2765/htm">腎臓の時計は中枢概日時計の時刻調節に寄与する（2019年）</a><br/>
