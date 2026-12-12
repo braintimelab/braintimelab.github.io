@@ -30,7 +30,8 @@ ATTRIBUTE = re.compile(
     r'(?P<start>\s(?P<name>[\w:.-]+)\s*=\s*)(?P<quote>["\'])(?P<value>.*?)(?P=quote)',
     re.DOTALL,
 )
-CHROME = re.compile(r'<!-- language (?:metadata|picker) -->.*?<!-- /language (?:metadata|picker) -->\n?', re.DOTALL)
+PICKER = re.compile(r'<!-- language picker -->.*?<!-- /language picker -->\n?', re.DOTALL)
+METADATA = re.compile(r'<!-- language metadata -->.*?<!-- /language metadata -->\n?|(?=</head>)', re.DOTALL | re.IGNORECASE)
 SITE_NAV = re.compile(r'<nav\b(?=[^>]*\bclass="site-nav")[^>]*>.*?</nav>', re.DOTALL)
 PUBLICATION_STATUS = re.compile(r'^(?:Accepted|Posted|Version) \d')
 PUBLICATION_NAME_PREFIX = 'Publication name: '
@@ -202,7 +203,8 @@ def with_chrome(html, page, language, copy):
         f'<link rel="alternate" hreflang="x-default" href="{ORIGIN}{public_url(page, "en")}">',
         '<!-- /language metadata -->',
     ])
-    html, replaced = re.subn(r'</head>', lambda match: metadata + '\n' + match[0], html, count=1, flags=re.IGNORECASE)
+    # Replace the block in place so any later scripts keep their loading order.
+    html, replaced = METADATA.subn(lambda _: metadata + '\n', html, count=1)
     if replaced != 1:
         raise ValueError(f'Missing head on {page}')
     html, replaced = SITE_NAV.subn(lambda match: match[0] + '\n' + navigation(page, language, copy), html, count=1)
@@ -218,15 +220,21 @@ def render_site(check):
     stale = []
     for page in PUBLIC_PAGES:
         # The English HTML remains the source for structure, links, and citations.
-        source = CHROME.sub('', (ROOT / page).read_text())
+        source = PICKER.sub('', (ROOT / page).read_text())
         source = re.sub(r'(</nav>)\n(?=</div></header>)', r'\1', source)
         for language, copy in translations.items():
             html = source
             if language != 'en':
+                # The profile feed writes English roles and bios over the translated text.
+                if page == 'members.html':
+                    html = html.replace('<script defer src="assets/people/people.js"></script>\n', '')
                 renderer = LocalizedPage(page, language, copy)
                 renderer.feed(html)
                 renderer.close()
                 html = ''.join(renderer.output)
+                if language in {'zh-TW', 'ja'} and page in {'index.html', 'join.html'}:
+                    # English word spaces also occur as nonbreaking spaces around emphasis.
+                    html = re.sub(r'[ \u00a0]*(</?(?:em|strong|q)>)[ \u00a0]*', r'\1', html)
             result = with_chrome(html, page, language, copy)
             destination = ROOT / LANGUAGES[language][0] / page
             if check:

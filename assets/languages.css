@@ -54,12 +54,29 @@
 .language-picker a:focus-visible { outline-offset: -2px; }
 .language-picker a[aria-current] { background: #eaf1f5; color: var(--blue-dark); font-weight: 650; }
 .hero h1:lang(ja) { text-wrap: balance; }
+.hero h1:lang(ja) b { white-space: nowrap; }
+.hero h1:lang(ja) br { display: inline; }
+:lang(ko):is(h1, h2, h3, p) { word-break: keep-all; overflow-wrap: anywhere; }
+html:not(:lang(en)) .poster-video-frame { max-width: 100%; }
+html:not(:lang(en)) a[href^="https://braintimelab.github.io/posters/"] { overflow-wrap: anywhere; }
 .hero-links span:empty { display: none; }
 
 @media (max-width: 1100px) {
   .header-inner:has(> .language-picker) { gap: 10px; }
   .header-inner:has(> .language-picker) .brand { margin-inline-end: auto; }
   .header-inner:has(> .language-picker) .site-nav { order: 1; }
+}
+
+@media (max-width: 460px) {
+  .header-inner:lang(ja) .brand { font-size: 4.1vw; gap: 7px; }
+  .header-inner:lang(ja) .menu-button {
+    width: 44px;
+    min-width: 44px;
+    padding: 0;
+    gap: 0;
+    font-size: 0;
+  }
+  .hero h1:lang(ja) { font-size: min(2.08rem, 7.4vw); }
 }
 
 @media (max-width: 360px) {

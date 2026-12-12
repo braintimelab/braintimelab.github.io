@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Lab Boards 隱私權說明 · 腦時間研究室</title>
-<meta name="description" content="Braintime Lab Boards 如何使用帳號資訊與簡報存檔。">
+<meta name="description" content="腦時間研究室的 Lab Boards 如何使用帳號資訊、保存簡報資料。">
 <meta name="theme-color" content="#28628c">
 <link rel="icon" href="/assets/images/braintime-121x138.png">
 <link rel="stylesheet" href="/assets/site.css">
@@ -25,7 +25,7 @@
 <header class="site-header"><div class="header-inner">
 <a class="brand" href="/zh-tw/"><img src="/assets/images/braintime-121x138.png" alt="" width="48" height="55"><span>腦時間研究室<small>臺北醫學大學</small></span></a>
 <button class="menu-button" type="button" aria-expanded="false" aria-controls="navigation" data-menu-open-label="開啟主要導覽" data-menu-close-label="關閉主要導覽">選單 <span aria-hidden="true">☰</span></button>
-<nav id="navigation" class="site-nav" aria-label="主要導覽"><a href="/zh-tw/#research">研究計畫</a><a href="/zh-tw/members.html">團隊成員</a><a href="/zh-tw/publications.html">研究發表</a><a href="/zh-tw/lectures.html">講座與課程</a><a href="/zh-tw/resources.html">資源</a><a href="/zh-tw/join.html">為什麼加入我們？</a><a href="/internal/" class="tools-link">工作區</a></nav>
+<nav id="navigation" class="site-nav" aria-label="主要導覽"><a href="/zh-tw/#research">研究主題</a><a href="/zh-tw/members.html">團隊成員</a><a href="/zh-tw/publications.html">研究成果</a><a href="/zh-tw/lectures.html">講座與課程</a><a href="/zh-tw/resources.html">資源</a><a href="/zh-tw/join.html">加入研究室</a><a href="/internal/" class="tools-link">工作區</a></nav>
 <!-- language picker -->
 <details class="language-picker">
 <summary aria-label="選擇語言" title="選擇語言">
@@ -43,22 +43,22 @@
 <main id="main">
 <section class="page-heading wrap"><p class="eyebrow">腦時間研究室</p><h1>Lab Boards 隱私權說明</h1><p>更新於 2026 年 10 月 16 日</p></section>
 <div class="resources wrap">
-<section class="resource-section"><h2>實驗室內部工作區</h2><div class="resource-content">
-<p>Lab Boards 是 腦時間研究室已註冊成員專用的私人工作區。現有實驗室帳號透過 Supabase 驗證。筆記、影像、行程及會議紀錄儲存在實驗室的私人伺服器 BraintimeDisk 上。</p>
-<p>存取權限依成員身分和角色而定。瀏覽器使用工作階段 Cookie 維持登入狀態。</p>
+<section class="resource-section"><h2>研究室內部工作區</h2><div class="resource-content">
+<p>Lab Boards 是腦時間研究室的非公開工作區，只開放給已註冊的成員。登入時，系統會透過 Supabase 驗證既有的研究室帳號。筆記、影像、行程和會議紀錄都存放在研究室的私人伺服器 BraintimeDisk 上。</p>
+<p>系統依成員的身分和角色設定存取權限。瀏覽器會使用工作階段 Cookie 維持登入狀態。</p>
 </div></section>
-<section class="resource-section"><h2>Google Drive 連線</h2><div class="resource-content">
-<p>擁有者可以連結實驗室專用的 Google 帳號。Lab Boards 使用 Drive 存取權限驗證該帳號、複製指定的 Google 簡報，並將原始上傳的 PDF、最終白板影像與會議紀錄儲存於私人存檔資料夾中。</p>
-<p>系統會請求 Drive 權限，以複製與實驗室帳號共用的簡報。應用程式將存檔副本寫入指定的資料夾，並保留原始簡報及其分享權限。</p>
-<p>Google 連線憑證只保存在實驗室的私人伺服器，成員無法取得存取權杖。Lab Boards 不會把 Google Drive 資料用於廣告或訓練 AI 模型。</p>
+<section class="resource-section"><h2>連結 Google 雲端硬碟</h2><div class="resource-content">
+<p>工作區擁有者可以連結研究室專用的 Google 帳號。Lab Boards 會使用 Google 雲端硬碟的存取權限來確認帳號、複製指定的 Google 簡報，並將上傳的 PDF 原檔、最後的白板畫面和會議紀錄存入非公開的封存資料夾。</p>
+<p>連結帳號時，系統會要求存取 Google 雲端硬碟的權限，以便複製他人與研究室帳號共用的簡報。副本會存入指定的資料夾，原始簡報和共用權限都不會變動。</p>
+<p>連結 Google 帳號所需的憑證只存放在研究室的私人伺服器上，系統不會將存取權杖提供給成員。Lab Boards 不會將 Google 雲端硬碟中的資料用於廣告或訓練 AI 模型。</p>
 </div></section>
-<section class="resource-section"><h2>存檔的存取與保留</h2><div class="resource-content">
-<p>在實驗室會議功能中，有效成員可查看最近一次已完成會議，以及目前或下一場已排定會議的資料。主持人與報告者可以準備即將舉行的會議資料。擁有者可以查看所有會議、設定特定會議僅供本人或指定成員存取，並授權指定成員查看較舊的存檔。其他會議存檔預設僅供擁有者存取。這些設定不會新增 Google Drive 的分享權限。</p>
-<p>產生新版本的存檔時，舊副本仍會保留。撤銷 Google 存取權限後，系統會停止後續存檔，已儲存在 Drive 或 BraintimeDisk 的副本會保留至擁有者移除為止。</p>
+<section class="resource-section"><h2>誰可以查看會議資料？資料會保留多久？</h2><div class="resource-content">
+<p>在「研究室會議」中，帳號有效的成員可查看最近一次已結束的會議資料，以及正在進行或下一場已排定的會議資料。主持人和報告者可事先準備自己負責的會議資料。工作區擁有者可以查看所有會議，也可以把個別會議設為僅限本人或指定成員查看，或開放部分成員查閱過去的會議資料。其餘已封存的會議資料預設只有擁有者能查看。這些設定不會增加 Google 雲端硬碟的共用權限。</p>
+<p>每次封存新版資料，舊版也會保留。撤銷 Google 授權後，系統就會停止封存。已存入 Google 雲端硬碟或 BraintimeDisk 的副本會一直保留到擁有者刪除為止。</p>
 </div></section>
 <section class="resource-section"><h2>聯絡我們</h2><div class="resource-content">
-<p>如有疑問、需要調整存取權限，或希望移除已保留的副本，請聯絡 Jihwan Myung： <a href="mailto:jihwan@tmu.edu.tw">jihwan@tmu.edu.tw</a>.</p>
+<p>如有疑問，或需要調整存取權限、刪除留存的副本，請來信聯絡明智煥（Jihwan Myung）教授 <a href="mailto:jihwan@tmu.edu.tw">jihwan@tmu.edu.tw</a></p>
 </div></section>
 </div></main>
-<footer class="site-footer"><div class="footer-main wrap"><div><a class="footer-brand" href="/zh-tw/">腦時間研究室</a><p>臺北醫學大學</p><a href="mailto:jihwan@tmu.edu.tw">jihwan@tmu.edu.tw</a></div><div class="footer-links"><a href="mailto:jihwan@tmu.edu.tw">聯絡研究主持人</a><a href="/zh-tw/join.html">為什麼加入腦時間研究室？</a><a href="http://gimbc.tmu.edu.tw">GIMBC</a><a href="https://twitter.com/braintimelab">腦時間研究室的 X 專頁</a><a href="/internal/">工作區</a></div></div><div class="footer-note wrap"><a href="https://braintime.tmu.edu.tw/">研究室在北醫的原網站</a><a href="#main">回到頁首 ↑</a></div></footer>
+<footer class="site-footer"><div class="footer-main wrap"><div><a class="footer-brand" href="/zh-tw/">腦時間研究室</a><p>臺北醫學大學</p><a href="mailto:jihwan@tmu.edu.tw">jihwan@tmu.edu.tw</a></div><div class="footer-links"><a href="mailto:jihwan@tmu.edu.tw">聯絡主持人</a><a href="/zh-tw/join.html">來腦時間研究室做研究</a><a href="http://gimbc.tmu.edu.tw">GIMBC</a><a href="https://twitter.com/braintimelab">腦時間研究室的 X 專頁</a><a href="/internal/">工作區</a></div></div><div class="footer-note wrap"><a href="https://braintime.tmu.edu.tw/">研究室舊網站（北醫）</a><a href="#main">回到頁首 ↑</a></div></footer>
 </body></html>

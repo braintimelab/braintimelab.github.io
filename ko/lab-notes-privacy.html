@@ -25,7 +25,7 @@
 <header class="site-header"><div class="header-inner">
 <a class="brand" href="/ko/"><img src="/assets/images/braintime-121x138.png" alt="" width="48" height="55"><span>뇌시간연구실<small>타이베이 의과대학교</small></span></a>
 <button class="menu-button" type="button" aria-expanded="false" aria-controls="navigation" data-menu-open-label="사이트 메뉴 열기" data-menu-close-label="사이트 메뉴 닫기">메뉴 <span aria-hidden="true">☰</span></button>
-<nav id="navigation" class="site-nav" aria-label="주 메뉴"><a href="/ko/#research">연구</a><a href="/ko/members.html">구성원</a><a href="/ko/publications.html">연구 성과</a><a href="/ko/lectures.html">강의·세미나</a><a href="/ko/resources.html">자료</a><a href="/ko/join.html">연구실 참여</a><a href="/internal/" class="tools-link">작업실</a></nav>
+<nav id="navigation" class="site-nav" aria-label="주 메뉴"><a href="/ko/#research">연구</a><a href="/ko/members.html">구성원</a><a href="/ko/publications.html">연구 성과</a><a href="/ko/lectures.html">강의·세미나</a><a href="/ko/resources.html">자료</a><a href="/ko/join.html">함께 연구하기</a><a href="/internal/" class="tools-link">작업실</a></nav>
 <!-- language picker -->
 <details class="language-picker">
 <summary aria-label="언어 선택" title="언어 선택">
@@ -45,20 +45,20 @@
 <div class="resources wrap">
 <section class="resource-section"><h2>이용 대상 및 접근 권한</h2><div class="resource-content">
 <p>연구실 게시판(Lab Boards)은 계정을 등록한 뇌시간연구실 구성원이 이용하는 비공개 공간입니다. 기존 연구실 계정은 Supabase로 인증합니다. 메모, 이미지, 일정 및 회의 기록은 연구실의 비공개 서버인 BraintimeDisk에 저장합니다.</p>
-<p>확인된 구성원의 신원과 역할에 따라 접근 권한을 부여합니다. 로그인 상태를 유지하기 위해 브라우저에서 세션 쿠키를 사용합니다.</p>
+<p>접근 권한은 구성원의 계정과 역할에 따라 달라집니다. 브라우저는 세션 쿠키를 사용해 로그인 상태를 유지합니다.</p>
 </div></section>
 <section class="resource-section"><h2>구글 드라이브 연동</h2><div class="resource-content">
 <p>게시판 소유자는 연구실 전용 구글 계정을 연결할 수 있습니다. 게시판은 구글 드라이브 접근 권한으로 계정을 확인하고 선택한 구글 슬라이드 발표 자료의 사본을 만듭니다. 업로드한 원본 PDF, 최종 화이트보드 이미지, 회의 기록도 비공개 보관 폴더에 저장합니다.</p>
-<p>계정을 연결할 때 연구실 계정에 공유된 발표 자료의 사본을 만들 수 있도록 구글 드라이브 접근 권한을 요청합니다. 사본은 지정된 폴더에 저장하며 원본 자료와 공유 권한을 그대로 유지합니다.</p>
+<p>연구실 계정으로 공유받은 발표 자료를 복사하기 위해 계정을 연결할 때 구글 드라이브 접근 권한을 요청합니다. 사본은 지정된 폴더에 저장하고, 원본과 공유 설정은 그대로 둡니다.</p>
 <p>구글 계정을 연결하는 데 필요한 인증 정보는 연구실 서버에 비공개로 저장합니다. 액세스 토큰은 구성원에게 제공하지 않습니다. 구글 드라이브 데이터는 광고나 인공지능 모델 학습에 이용하지 않습니다.</p>
 </div></section>
 <section class="resource-section"><h2>회의 자료의 열람 및 보관</h2><div class="resource-content">
-<p>활동 중인 연구실 구성원은 가장 최근에 끝난 회의와 현재 진행 중이거나 다음에 예정된 회의의 자료를 볼 수 있습니다. 회의 주최자와 발표자는 자신이 맡은 회의의 자료를 미리 준비할 수 있습니다. 게시판 소유자는 모든 회의 자료를 볼 수 있습니다. 개별 회의의 열람 범위를 본인이나 지정한 구성원으로 제한하고, 지정한 구성원에게 이전 회의 자료를 열어 줄 수 있습니다. 그 밖의 이전 회의 자료는 기본적으로 소유자만 볼 수 있습니다. 구글 드라이브의 공유 권한은 그대로 유지됩니다.</p>
-<p>새 버전을 저장해도 이전 사본은 보존합니다. 구글 접근 권한을 철회하면 새 자료의 보관을 중단합니다. 구글 드라이브나 BraintimeDisk에 이미 저장된 사본은 소유자가 삭제할 때까지 보관합니다.</p>
+<p>활동 중인 구성원은 직전 회의 자료와 현재 진행 중이거나 다음에 열릴 회의 자료를 볼 수 있습니다. 주최자와 발표자는 맡은 회의의 자료를 미리 준비할 수 있습니다. 게시판 소유자는 모든 회의 자료를 볼 수 있고, 회의별로 열람 대상을 본인이나 지정한 구성원으로 제한할 수 있습니다. 이전 회의 자료도 소유자가 열람을 허용한 구성원에게만 공개하며, 그 밖의 자료는 기본적으로 소유자만 볼 수 있습니다. 이 설정으로 구글 드라이브의 공유 권한이 추가되지는 않습니다.</p>
+<p>새 버전을 저장해도 이전 사본은 남습니다. 구글 계정 접근 권한을 철회하면 그때부터 새 사본을 만들지 않습니다. 구글 드라이브나 BraintimeDisk에 이미 저장된 사본은 소유자가 삭제할 때까지 보관합니다.</p>
 </div></section>
 <section class="resource-section"><h2>문의</h2><div class="resource-content">
-<p>문의 사항이 있거나 접근 권한 변경 또는 보관 사본 삭제를 요청하려면 명지환 교수에게 이메일을 보내 주시기 바랍니다. <a href="mailto:jihwan@tmu.edu.tw">jihwan@tmu.edu.tw</a>.</p>
+<p>궁금한 점이 있거나 접근 권한을 바꾸고 싶을 때, 또는 보관된 사본을 삭제하려면 명지환 교수에게 이메일을 보내 주세요. <a href="mailto:jihwan@tmu.edu.tw">jihwan@tmu.edu.tw</a></p>
 </div></section>
 </div></main>
-<footer class="site-footer"><div class="footer-main wrap"><div><a class="footer-brand" href="/ko/">뇌시간연구실</a><p>타이베이 의과대학교</p><a href="mailto:jihwan@tmu.edu.tw">jihwan@tmu.edu.tw</a></div><div class="footer-links"><a href="mailto:jihwan@tmu.edu.tw">연구책임자에게 문의</a><a href="/ko/join.html">뇌시간연구실에서 함께 연구하기</a><a href="http://gimbc.tmu.edu.tw">마음·뇌·의식 대학원</a><a href="https://twitter.com/braintimelab">뇌시간연구실 소식(X)</a><a href="/internal/">작업실</a></div></div><div class="footer-note wrap"><a href="https://braintime.tmu.edu.tw/">타이베이 의과대학교 연구실 이전 홈페이지</a><a href="#main">맨 위로 ↑</a></div></footer>
+<footer class="site-footer"><div class="footer-main wrap"><div><a class="footer-brand" href="/ko/">뇌시간연구실</a><p>타이베이 의과대학교</p><a href="mailto:jihwan@tmu.edu.tw">jihwan@tmu.edu.tw</a></div><div class="footer-links"><a href="mailto:jihwan@tmu.edu.tw">연구책임자에게 문의하기</a><a href="/ko/join.html">뇌시간연구실에서 함께 연구하기</a><a href="http://gimbc.tmu.edu.tw">마음·뇌·의식 대학원</a><a href="https://twitter.com/braintimelab">뇌시간연구실 소식(X)</a><a href="/internal/">작업실</a></div></div><div class="footer-note wrap"><a href="https://braintime.tmu.edu.tw/">타이베이 의과대학교의 옛 연구실 홈페이지</a><a href="#main">맨 위로 ↑</a></div></footer>
 </body></html>
