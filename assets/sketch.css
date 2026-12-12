@@ -1,20 +1,8 @@
-/* The clock and the original handwritten speech bubbles share the drawing's coordinates. */
 .sketch {
   position: relative;
   isolation: isolate;
   container-type: inline-size;
 }
-.sketch::before,
-.sketch::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: url(images/mouse-1120.jpg) center / 100% 100%;
-  mix-blend-mode: multiply;
-  pointer-events: none;
-}
-.sketch::before { clip-path: polygon(14% 76%, 24% 76%, 29% 68%, 33% 68%, 33% 76%, 40% 76%, 40% 100%, 14% 100%); }
-.sketch::after { clip-path: inset(10% 0 66% 83.4%); }
 .time-cue {
   position: absolute;
   left: 3%;
@@ -24,33 +12,32 @@
 }
 .time-cue:lang(ja), .time-cue:lang(zh), .time-cue:lang(ko) { font-size: 3.35cqi; font-style: normal; }
 .time-pips { position: absolute; left: 3%; top: 15%; width: 19%; }
-/* The dial is centered at (586, 392) in the 1536 × 1024 sketch. */
-.clock-pause, .clock-hands {
-  position: absolute;
-  left: 38.15%;
-  top: 38.28%;
-  transform: translate(-50%, -50%);
-}
+/* One tap target spans the three dials. Only the hands move over the still drawing. */
 .clock-pause {
-  z-index: 1;
-  width: 44px;
-  height: 44px;
+  position: absolute;
+  left: 40%;
+  top: 30%;
+  transform: translateY(-50%);
+  width: 26%;
+  height: max(44px, 15%);
   margin: 0;
   -webkit-appearance: none;
   appearance: none;
   background: none;
   border: 0;
-  border-radius: 50%;
+  border-radius: 8px;
   cursor: pointer;
+  z-index: 1;
 }
 .clock-hands {
-  width: 5.73%;
-  aspect-ratio: 1;
-  mix-blend-mode: multiply;
-  background: url(images/clock-hands-still.png) center / contain no-repeat;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .clock-pause:not(:checked) + .clock-hands { background-image: url(images/clock-hands.gif); }
+  .clock-pause:not(:checked) + .clock-hands {
+    background: url(images/braintime-clocks.gif) center / 100% 100% no-repeat;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .clock-pause { display: none; }
