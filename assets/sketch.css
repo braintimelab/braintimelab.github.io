@@ -67,10 +67,21 @@
 .sketch-note[open] summary::after { background: linear-gradient(135deg, #adc3cb 49%, #e5e9e7 51%); }
 .sketch-note:lang(ko) { word-break: keep-all; }
 .sketch-note div {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
   margin-top: 16px;
   padding: 12px 12px 2px 0;
   color: var(--muted);
-  font-size: .91rem;
+  font-size: .8rem;
   line-height: 1.55;
+  text-wrap: pretty;
   border-top: 1px solid var(--line);
+}
+/* The microphone occupies a 68 × 100 crop at (480, 292) in the original sketch. */
+.sketch-note div::after {
+  content: "";
+  flex: 0 0 34px;
+  height: 50px;
+  background: url(images/braintime-mouse-672.webp) -240px -146px / 336px 224px no-repeat;
 }
