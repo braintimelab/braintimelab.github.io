@@ -4,6 +4,7 @@
 .member-section-nav a:hover { color: var(--blue); }
 .member-portrait { display: block; width: 210px; max-width: 100%; height: auto; margin-bottom: 24px; border: 1px solid var(--line); border-radius: 3px; }
 .member-portrait-crop { aspect-ratio: 4 / 5; object-fit: cover; object-position: center; }
+#Cherry .member-portrait { aspect-ratio: 1; object-fit: cover; object-position: center 25%; }
 .member-profile-link { font-size: .9rem; }
 .role-with-fellowship { line-height: 1.25; }
 @media (max-width: 850px) {
