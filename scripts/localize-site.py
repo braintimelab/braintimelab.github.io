@@ -222,16 +222,22 @@ def render_site(check):
         # The English HTML remains the source for structure, links, and citations.
         source = PICKER.sub('', (ROOT / page).read_text())
         source = re.sub(r'(</nav>)\n(?=</div></header>)', r'\1', source)
+        # Keep the whole sketch note as one translation. The name moves between languages.
+        credit = re.search(r'<a class="sketch-credit" href="[^"]+">([^<]+)</a>', source)
         for language, copy in translations.items():
             html = source
             if language != 'en':
                 # The profile feed writes English roles and bios over the translated text.
                 if page == 'members.html':
                     html = html.replace('<script defer src="assets/people/people.js"></script>\n', '')
+                if credit:
+                    html = html.replace(credit[0], credit[1], 1)
                 renderer = LocalizedPage(page, language, copy)
                 renderer.feed(html)
                 renderer.close()
                 html = ''.join(renderer.output)
+                if credit:
+                    html = html.replace(credit[1], credit[0], 1)
                 if language in {'zh-TW', 'ja'} and page in {'index.html', 'join.html'}:
                     # English word spaces also occur as nonbreaking spaces around emphasis.
                     html = re.sub(r'[ \u00a0]*(</?(?:em|strong|q)>)[ \u00a0]*', r'\1', html)

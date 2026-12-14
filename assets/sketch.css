@@ -66,6 +66,7 @@
 .sketch-note summary:is(:hover, :focus-visible)::after,
 .sketch-note[open] summary::after { background: linear-gradient(135deg, #adc3cb 49%, #e5e9e7 51%); }
 .sketch-note:lang(ko) { word-break: keep-all; }
+.sketch-note a { color: inherit; text-decoration: none; }
 .sketch-note div {
   display: flex;
   align-items: center;
