@@ -55,7 +55,7 @@
 .language-picker a[aria-current] { background: #eaf1f5; color: var(--blue-dark); font-weight: 650; }
 .hero h1:lang(ja) { text-wrap: balance; }
 .hero h1:lang(ja) b { white-space: nowrap; }
-.hero h1:lang(ja) br { display: inline; }
+.hero h1:lang(ja) br, .hero h1:lang(ko) br { display: inline; }
 :lang(ko):is(h1, h2, h3, p) { word-break: keep-all; overflow-wrap: anywhere; }
 html:not(:lang(en)) .poster-video-frame { max-width: 100%; }
 html:not(:lang(en)) a[href^="https://braintimelab.github.io/posters/"] { overflow-wrap: anywhere; }
@@ -77,6 +77,7 @@ html:not(:lang(en)) a[href^="https://braintimelab.github.io/posters/"] { overflo
     font-size: 0;
   }
   .hero h1:lang(ja) { font-size: min(2.08rem, 7.4vw); }
+  .hero h1:lang(ko) { font-size: min(2.08rem, 8.6vw); }
 }
 
 @media (max-width: 360px) {
