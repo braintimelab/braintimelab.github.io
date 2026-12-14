@@ -111,7 +111,11 @@ class LocalizedPage(HTMLParser):
             data = translation(data, self.copy).strip()
         else:
             data = translation(data, self.copy)
-        self.output.append(escape(data, quote=False))
+        text = escape(data, quote=False)
+        # A bio can have different paragraph breaks in each language.
+        if self.page in {'members.html', 'previous-members.html'} and self.tags[-1:] == ['p']:
+            text = text.replace('\n\n', '</p><p>')
+        self.output.append(text)
 
     def handle_starttag(self, tag, attrs):
         if tag not in VOID_TAGS:
