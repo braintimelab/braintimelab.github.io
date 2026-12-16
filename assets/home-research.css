@@ -38,7 +38,7 @@ body {
   box-shadow: 0 0 0 3px white;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .clock-explorer[data-slides-playing] .clock-hands {
+  .research-slides[data-slides-ready] .research-slide-sketch:not([inert]) .clock-hands {
     background: url(images/braintime-clocks.gif) center / 100% 100% no-repeat;
   }
 }
