@@ -9,8 +9,8 @@
 <link rel="icon" href="assets/images/braintime-121x138.png">
 <link rel="stylesheet" href="assets/site.css?v=workspace">
 <link rel="stylesheet" href="assets/sketch.css?v=credit">
-<link rel="stylesheet" href="assets/home-research.css?v=system-fonts">
-<script src="assets/research-slides.js?v=loop" defer></script>
+<link rel="stylesheet" href="assets/home-research.css?v=fixed-notes">
+<script src="assets/research-slides.js?v=localized-notes" defer></script>
 <script src="assets/site.js" defer></script>
 <script type="module" src="assets/entry-links.mjs?v=1"></script>
 <!-- language metadata -->
@@ -45,7 +45,7 @@
 </details>
 <!-- /language picker --></div></header>
 <main id="main"><section class="hero home-hero"><div class="hero-inner wrap"><div class="hero-copy"><p class="eyebrow">Circadian neuroscience</p><h1>At <b>Braintime Lab</b>, <br/>we study time in the brain at multiple scales: from milli-seconds to π⋅10<sup>7</sup> seconds.</h1><p class="hero-description">We study how time is represented in the brain, using experimental animal models and computational methods. Our primary focus has been the neural circuits of circadian clocks that make up the seasonal (yearly) clock. These physiologically relevant circadian processes connect to cognitively relevant seconds-to-minutes scale events in the brain.</p><div class="hero-links"><a href="#societyTime">Sociology</a><a href="#emergence">Emergence</a><a href="#mood">Psychology</a><span>of clocks!</span></div></div><div class="hero-art">
-  <div class="clock-explorer research-slides" data-research-slides role="region" aria-roledescription="carousel" aria-label="Braintime Lab research">
+  <div class="clock-explorer research-slides" data-research-slides data-play-label="Play slideshow" data-pause-label="Pause slideshow" data-slide-announcement="Slide {current} of {total} · {label}" role="region" aria-roledescription="carousel" aria-label="Braintime Lab research">
     <div class="research-slide-track" id="research-figures" data-slide-track tabindex="0" aria-label="Research slides" aria-describedby="research-slide-help">
       <div class="research-slide research-slide-sketch" id="mouse-sketch" data-slide role="group" aria-roledescription="slide" aria-label="Mouse sketch">
         <div class="sketch">
@@ -53,7 +53,7 @@
           <svg class="time-pips" aria-hidden="true" viewBox="0 0 146 12" fill="none" stroke="#918e8b" stroke-width="5" stroke-linecap="round">
             <path d="M5 7l3 -1 M26 6l4 0 M47 6l4 1 M68 6l3 -1 M89 6l3 0 M110 6q14 1 31 -1"/>
           </svg>
-          <img fetchpriority="high" src="assets/images/braintime-clocks.webp?v=centered" alt="“Braintime!” says the mouse. Three clocks in its brain show different times." width="1000" height="671">
+          <img fetchpriority="high" src="assets/images/braintime-clocks-400.webp" srcset="assets/images/braintime-clocks-400.webp 400w, assets/images/braintime-clocks-600.webp 600w, assets/images/braintime-clocks-800.webp 800w" sizes="(max-width: 560px) calc(88vw - 74px), (max-width: 850px) min(442px, calc(70vw - 94px)), min(425px, calc(40.8vw - 89px))" alt="“Braintime!” says the mouse. Three clocks in its brain show different times." width="1000" height="671">
           <span class="clock-hands" aria-hidden="true"></span>
           <a class="sketch-open" href="#scn-figures" data-slide-link aria-label="Explore the lab’s research figures"></a>
           <a class="sketch-marker sketch-marker-scn" href="#scn-figures" data-slide-link aria-label="Suprachiasmatic nucleus (SCN) research figures"></a>
@@ -65,19 +65,18 @@
           <h3 class="research-lettered-heading">
             <template data-slide-media>
             <picture>
-              <source media="(max-width: 600px)" srcset="assets/research/lettering/scn-clock-patterns-stacked.webp" width="860" height="164">
-              <img src="assets/research/lettering/scn-clock-patterns.webp" alt="Patterns of clocks in the SCN" width="880" height="54" loading="lazy" decoding="async">
+              <source media="(max-width: 600px)" srcset="assets/research/lettering/scn-clock-patterns-stacked.webp?v=card-size" width="378" height="72">
+              <img src="assets/research/lettering/scn-clock-patterns.webp?v=card-size" alt="Patterns of clocks in the SCN" width="680" height="42" decoding="async">
             </picture>
             </template>
             Patterns of clocks in the SCN
           </h3>
           <a class="research-plate-image" href="assets/research/scn-bmal1-2012.webp">
             <template data-slide-media>
-              <img src="assets/research/scn-bmal1-2012-preview.webp" alt="Bmal1 bioluminescence traces in the leading and lagging SCN clusters, beside maps of peak timing and period." width="849" height="474" loading="lazy" decoding="async">
+              <img src="assets/research/scn-bmal1-2012-preview-360.webp" srcset="assets/research/scn-bmal1-2012-preview-360.webp 360w, assets/research/scn-bmal1-2012-preview.webp?v=640 640w" sizes="(max-width: 560px) calc(88vw - 105px), (max-width: 850px) min(410px, calc(70vw - 126px)), min(393px, calc(40.8vw - 121px))" alt="Bmal1 bioluminescence traces in the leading and lagging SCN clusters, beside maps of peak timing and period." width="640" height="357" decoding="async">
             </template>
             Open figure
           </a>
-          <figcaption><span class="caption-raised">Different</span> regions of the suprachiasmatic nucleus (SCN) <span class="caption-lowered">peak</span> at different times. <a href="https://doi.org/10.1523/JNEUROSCI.5586-11.2012">Myung et al., <i>J. Neurosci.</i> (2012), Fig. 2A, C</a></figcaption>
         </figure>
       </div>
       <div class="research-slide" id="scn-day-length" data-slide role="group" aria-roledescription="slide" aria-label="SCN and day length · 2015">
@@ -85,19 +84,18 @@
           <h3 class="research-lettered-heading">
             <template data-slide-media>
             <picture>
-              <source media="(max-width: 600px)" srcset="assets/research/lettering/scn-day-length-stacked.webp" width="880" height="143">
-              <img src="assets/research/lettering/scn-day-length.webp" alt="How the SCN represents day length" width="880" height="45" loading="lazy" decoding="async">
+              <source media="(max-width: 600px)" srcset="assets/research/lettering/scn-day-length-stacked.webp?v=card-size" width="443" height="72">
+              <img src="assets/research/lettering/scn-day-length.webp?v=card-size" alt="How the SCN represents day length" width="680" height="35" decoding="async">
             </picture>
             </template>
             How the SCN represents day length
           </h3>
           <a class="research-plate-image" href="assets/research/scn-daylength-2015.webp">
             <template data-slide-media>
-              <img src="assets/research/scn-daylength-2015-preview.webp" alt="SCN phase maps and dorsal and ventral Bmal1 traces from mice entrained to short or long days." width="738" height="387" loading="lazy" decoding="async">
+              <img src="assets/research/scn-daylength-2015-preview-360.webp" srcset="assets/research/scn-daylength-2015-preview-360.webp 360w, assets/research/scn-daylength-2015-preview.webp?v=640 640w" sizes="(max-width: 560px) calc(88vw - 105px), (max-width: 850px) min(410px, calc(70vw - 126px)), min(393px, calc(40.8vw - 121px))" alt="SCN phase maps and dorsal and ventral Bmal1 traces from mice entrained to short or long days." width="640" height="336" decoding="async">
             </template>
             Open figure
           </a>
-          <figcaption>The gap between <span class="caption-raised">dorsal</span> and <span class="caption-lowered">ventral</span> clock phases is wider after <span class="caption-raised">long</span> days. <a href="https://doi.org/10.1073/pnas.1421200112">Myung et al., <i>PNAS</i> (2015), Fig. 1A–B</a></figcaption>
         </figure>
       </div>
       <div class="research-slide" id="cp-figures" data-slide role="group" aria-roledescription="slide" aria-label="Choroid plexus · 2018">
@@ -105,19 +103,18 @@
           <h3 class="research-lettered-heading">
             <template data-slide-media>
             <picture>
-              <source media="(max-width: 600px)" srcset="assets/research/lettering/choroid-plexus-stacked.webp" width="522" height="110">
-              <img src="assets/research/lettering/choroid-plexus.webp" alt="Synchrony in the choroid plexus" width="880" height="51" loading="lazy" decoding="async">
+              <source media="(max-width: 600px)" srcset="assets/research/lettering/choroid-plexus-stacked.webp?v=card-size" width="342" height="72">
+              <img src="assets/research/lettering/choroid-plexus.webp?v=card-size" alt="Synchrony in the choroid plexus" width="680" height="39" decoding="async">
             </picture>
             </template>
             Synchrony in the choroid plexus
           </h3>
           <a class="research-plate-image" href="assets/research/cp-synchrony-2018.webp">
             <template data-slide-media>
-              <img src="assets/research/cp-synchrony-2018-preview.webp" alt="PER2 and Bmal1 bioluminescence traces from the choroid plexus and SCN, with more closely aligned peaks in the choroid plexus." width="880" height="531" loading="lazy" decoding="async">
+              <img src="assets/research/cp-synchrony-2018-preview-360.webp" srcset="assets/research/cp-synchrony-2018-preview-360.webp 360w, assets/research/cp-synchrony-2018-preview.webp?v=640 640w" sizes="(max-width: 560px) calc(88vw - 105px), (max-width: 850px) min(410px, calc(70vw - 126px)), min(393px, calc(40.8vw - 121px))" alt="PER2 and Bmal1 bioluminescence traces from the choroid plexus and SCN, with more closely aligned peaks in the choroid plexus." width="640" height="386" decoding="async">
             </template>
             Open figure
           </a>
-          <figcaption>Local <span class="caption-lowered">rhythms</span> in the choroid plexus stay more <span class="caption-raised">closely</span> aligned than those in the SCN. <a href="https://doi.org/10.1038/s41467-018-03507-2">Myung et al., <i>Nat. Commun.</i> (2018), Fig. 2a–b</a></figcaption>
         </figure>
       </div>
       <div class="research-slide" id="model-figures" data-slide role="group" aria-roledescription="slide" aria-label="Clock synchronization and aging">
@@ -125,19 +122,18 @@
           <h3 class="research-lettered-heading">
             <template data-slide-media>
             <picture>
-              <source media="(max-width: 600px)" srcset="assets/research/lettering/clock-aging-stacked.webp" width="619" height="110">
-              <img src="assets/research/lettering/clock-aging.webp" alt="Clock synchronization across aging" width="880" height="49" loading="lazy" decoding="async">
+              <source media="(max-width: 600px)" srcset="assets/research/lettering/clock-aging-stacked.webp?v=card-size" width="405" height="72">
+              <img src="assets/research/lettering/clock-aging.webp?v=card-size" alt="Clock synchronization across aging" width="680" height="38" decoding="async">
             </picture>
             </template>
             Clock synchronization across aging
           </h3>
           <a class="research-plate-image" href="assets/research/circadian-aging-2025.webp">
             <template data-slide-media>
-              <img src="assets/research/circadian-aging-2025-preview.webp" alt="Simulated collective circadian period across oscillator coupling strengths and spreads of individual periods." width="880" height="477" loading="lazy" decoding="async">
+              <img src="assets/research/circadian-aging-2025-preview-360.webp" srcset="assets/research/circadian-aging-2025-preview-360.webp 360w, assets/research/circadian-aging-2025-preview.webp?v=640 640w" sizes="(max-width: 560px) calc(88vw - 105px), (max-width: 850px) min(410px, calc(70vw - 126px)), min(393px, calc(40.8vw - 121px))" alt="Simulated collective circadian period across oscillator coupling strengths and spreads of individual periods." width="640" height="347" decoding="async">
             </template>
             Open figure
           </a>
-          <figcaption>The model shows how <span class="caption-lowered">coupling</span> strength and differences in <span class="caption-raised">individual</span> clock periods shape the collective rhythm. <a href="https://doi.org/10.1007/s10522-025-10303-1">Myung et al., <i>Biogerontology</i> (2025), Fig. 4</a></figcaption>
         </figure>
       </div>
       <div class="research-slide" id="mood-model" data-slide role="group" aria-roledescription="slide" aria-label="Circadian timing and affective states">
@@ -145,19 +141,18 @@
           <h3 class="research-lettered-heading">
             <template data-slide-media>
             <picture>
-              <source media="(max-width: 600px)" srcset="assets/research/lettering/affective-states-stacked.webp" width="573" height="100">
-              <img src="assets/research/lettering/affective-states.webp" alt="Circadian timing and affective states" width="880" height="44" loading="lazy" decoding="async">
+              <source media="(max-width: 600px)" srcset="assets/research/lettering/affective-states-stacked.webp?v=card-size" width="413" height="72">
+              <img src="assets/research/lettering/affective-states.webp?v=card-size" alt="Circadian timing and affective states" width="680" height="34" decoding="async">
             </picture>
             </template>
             Circadian timing and affective states
           </h3>
           <a class="research-plate-image" href="assets/research/affective-landscape-2026.webp">
             <template data-slide-media>
-              <img src="assets/research/affective-landscape-2026-preview.webp" alt="Model potential curves and heat maps showing how the affective landscape changes with circadian phase." width="880" height="463" loading="lazy" decoding="async">
+              <img src="assets/research/affective-landscape-2026-preview-360.webp" srcset="assets/research/affective-landscape-2026-preview-360.webp 360w, assets/research/affective-landscape-2026-preview.webp?v=640 640w" sizes="(max-width: 560px) calc(88vw - 105px), (max-width: 850px) min(410px, calc(70vw - 126px)), min(393px, calc(40.8vw - 121px))" alt="Model potential curves and heat maps showing how the affective landscape changes with circadian phase." width="640" height="337" decoding="async">
             </template>
             Open figure
           </a>
-          <figcaption>The model shows how <span class="caption-raised">circadian</span> input <span class="caption-lowered">tilts</span> a landscape with several stable affective states. <a href="https://doi.org/10.1063/5.0327423">Will et al., <i>Chaos</i> (2026), Fig. 8</a></figcaption>
         </figure>
       </div>
     </div>
@@ -172,10 +167,17 @@
     <p class="research-slide-status" id="research-slide-help">Swipe or drag to change slides, or use the left and right arrow keys.</p>
     <p class="research-slide-status" data-slide-status aria-live="polite" aria-atomic="true"></p>
   </div>
-  <details class="sketch-note">
+  <details class="sketch-note" data-slide-notes data-sketch-note-label="Sketch note and figure credits" data-figure-note-label="Figure explanation">
     <summary aria-label="Sketch note and figure credits"></summary>
-    <div data-nosnippet><span><a class="sketch-credit" href="https://en.wikipedia.org/wiki/Carey_Harrison">Carey Harrison</a> gave us the name Braintime. He said it the way a BBC announcer might give the time.</span></div>
-    <p class="research-credits"><a href="assets/research/credits.html">Figure credits</a></p>
+    <section class="sketch-note-panel" data-nosnippet>
+      <div data-slide-note="mouse-sketch"><span><a class="sketch-credit" href="https://en.wikipedia.org/wiki/Carey_Harrison">Carey Harrison</a> gave us the name Braintime. He said it the way a BBC announcer might give the time.</span></div>
+      <div data-slide-note="scn-figures"><span>Different regions of the suprachiasmatic nucleus (SCN) peak at different times. <a class="figure-source" href="https://doi.org/10.1523/JNEUROSCI.5586-11.2012">Myung et al., <i>J. Neurosci.</i> (2012), Fig. 2A, C</a></span></div>
+      <div data-slide-note="scn-day-length"><span>The gap between dorsal and ventral clock phases is wider after long days. <a class="figure-source" href="https://doi.org/10.1073/pnas.1421200112">Myung et al., <i>PNAS</i> (2015), Fig. 1A–B</a></span></div>
+      <div data-slide-note="cp-figures"><span>Local rhythms in the choroid plexus stay more closely aligned than those in the SCN. <a class="figure-source" href="https://doi.org/10.1038/s41467-018-03507-2">Myung et al., <i>Nat. Commun.</i> (2018), Fig. 2a–b</a></span></div>
+      <div data-slide-note="model-figures"><span>The model shows how coupling strength and differences in individual clock periods shape the collective rhythm. <a class="figure-source" href="https://doi.org/10.1007/s10522-025-10303-1">Myung et al., <i>Biogerontology</i> (2025), Fig. 4</a></span></div>
+      <div data-slide-note="mood-model"><span>The model shows how circadian input tilts a landscape with several stable affective states. <a class="figure-source" href="https://doi.org/10.1063/5.0327423">Will et al., <i>Chaos</i> (2026), Fig. 8</a></span></div>
+      <p class="research-credits"><a href="assets/research/credits.html">Figure credits</a></p>
+    </section>
   </details>
 </div></div></section>
 <section id="research" class="research-intro wrap"><p class="eyebrow">Our projects</p><h2>Time across scales</h2><nav class="section-nav" aria-label="Research topics"><a href="#societyTime">Body clocks</a><a href="#circuits">Clock circuits</a><a href="#emergence">Development</a><a href="#mood">Time perception &amp; mood</a></nav></section><section id="societyTime" class="research-block"><div class="wrap research-grid"><div class="research-label"><span class="number">01</span><h2><strong>Sociology of body clocks</strong></h2></div><div class="research-body"><p class="research-subtitle"><strong>Interaction between the master circadian clock and peripheral clocks </strong></p><p>It turns out that the suprachiasmatic nucleus (SCN) is not the only circadian clock in the body. We recently found that the choroid plexus clock exceeds even the SCN clock in terms of robustness (2018) and the kidney clock can influence the behavioral circadian rhythms, potentially through feedback to the master clock (2019). These investigations recast the role of the SCN as the master coordinator of the distributed local circadian clocks, rather than the master pacemaker, and let us think that the circadian organization of the body is likely more <em>democratic</em> and less strictly hierarchical than previously thought.</p><figure class="research-figure"><picture><source type="image/webp" srcset="assets/images/ckd-fig-summary2-760.webp 760w, assets/images/ckd-fig-summary2-1376.webp 1376w" sizes="(max-width: 560px) calc(100vw - 40px), (max-width: 850px) calc(100vw - 80px), (max-width: 1100px) 62vw, 720px"><img src="assets/images/ckd-fig-summary2-1376x592.jpg" alt="Myung et al. (2019), kidney and circadian clock study summary" width="1376" height="592" loading="lazy"></picture><figcaption class="project-references"><strong>References</strong><br/>

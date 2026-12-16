@@ -9,6 +9,8 @@
 <link rel="icon" href="/assets/images/braintime-121x138.png">
 <link rel="stylesheet" href="/assets/site.css?v=workspace">
 <link rel="stylesheet" href="/assets/sketch.css?v=credit">
+<link rel="stylesheet" href="/assets/home-research.css?v=fixed-notes">
+<script src="/assets/research-slides.js?v=localized-notes" defer></script>
 <script src="/assets/site.js?v=languages" defer></script>
 <script type="module" src="/assets/entry-links.mjs?v=1"></script>
 <!-- language metadata -->
@@ -42,19 +44,110 @@
 </ul>
 </details>
 <!-- /language picker --></div></header>
-<main id="main"><section class="hero"><div class="hero-inner wrap"><div class="hero-copy"><p class="eyebrow">概日リズムの神経科学</p><h1><b>ブレインタイム研究室</b><br/>ミリ秒からπ⋅10<sup>7</sup>秒まで、脳はどう時を刻むのか。</h1><p class="hero-description">体内時計が一回りするのにかかるのは、ほぼ一日。では、脳はどうやって季節の移り変わりまで知るのでしょうか。私たちは動物実験と計算モデルを使って、脳の中でいくつもの時計をつなぐ神経回路の働きを調べています。一日や一年のリズムと、数秒、数分という短い時間の感じ方とのつながりにも関心があります。</p><div class="hero-links"><a href="#societyTime">時計のつながり</a><a href="#emergence">時計の始まり</a><a href="#mood">時間と気分</a><span></span></div></div><div class="hero-art">
-  <div class="sketch">
-    <span class="time-cue">ただいまの時刻は……</span>
-    <svg class="time-pips" aria-hidden="true" viewBox="0 0 146 12" fill="none" stroke="#918e8b" stroke-width="5" stroke-linecap="round">
-      <path d="M5 7l3 -1 M26 6l4 0 M47 6l4 1 M68 6l3 -1 M89 6l3 0 M110 6q14 1 31 -1"/>
-    </svg>
-    <img fetchpriority="high" src="/assets/images/braintime-clocks.webp?v=centered" alt="「Braintime!」とマウスが答えます。脳の中の三つの時計は、それぞれ違う時刻を指しています。" width="1000" height="671">
-    <input class="clock-pause" type="checkbox" aria-label="時計の針を止める">
-    <span class="clock-hands" aria-hidden="true"></span>
+<main id="main"><section class="hero home-hero"><div class="hero-inner wrap"><div class="hero-copy"><p class="eyebrow">概日リズムの神経科学</p><h1><b>ブレインタイム研究室</b><br/>ミリ秒からπ⋅10<sup>7</sup>秒まで、脳はどう時を刻むのか。</h1><p class="hero-description">体内時計が一回りするのにかかるのは、ほぼ一日。では、脳はどうやって季節の移り変わりまで知るのでしょうか。私たちは動物実験と計算モデルを使って、脳の中でいくつもの時計をつなぐ神経回路の働きを調べています。一日や一年のリズムと、数秒、数分という短い時間の感じ方とのつながりにも関心があります。</p><div class="hero-links"><a href="#societyTime">時計のつながり</a><a href="#emergence">時計の始まり</a><a href="#mood">時間と気分</a><span></span></div></div><div class="hero-art">
+  <div class="clock-explorer research-slides" data-research-slides data-play-label="スライドショーを再生" data-pause-label="スライドショーを一時停止" data-slide-announcement="スライド{current}／{total}・{label}" role="region" aria-roledescription="カルーセル" aria-label="ブレインタイム研究室の研究">
+    <div class="research-slide-track" id="research-figures" data-slide-track tabindex="0" aria-label="研究スライド" aria-describedby="research-slide-help">
+      <div class="research-slide research-slide-sketch" id="mouse-sketch" data-slide role="group" aria-roledescription="スライド" aria-label="マウスのスケッチ">
+        <div class="sketch">
+          <span class="time-cue">ただいまの時刻は……</span>
+          <svg class="time-pips" aria-hidden="true" viewBox="0 0 146 12" fill="none" stroke="#918e8b" stroke-width="5" stroke-linecap="round">
+            <path d="M5 7l3 -1 M26 6l4 0 M47 6l4 1 M68 6l3 -1 M89 6l3 0 M110 6q14 1 31 -1"/>
+          </svg>
+          <img fetchpriority="high" src="/assets/images/braintime-clocks-400.webp" srcset="/assets/images/braintime-clocks-400.webp 400w, /assets/images/braintime-clocks-600.webp 600w, /assets/images/braintime-clocks-800.webp 800w" sizes="(max-width: 560px) calc(88vw - 74px), (max-width: 850px) min(442px, calc(70vw - 94px)), min(425px, calc(40.8vw - 89px))" alt="「Braintime!」とマウスが答えます。脳の中の三つの時計は、それぞれ違う時刻を指しています。" width="1000" height="671">
+          <span class="clock-hands" aria-hidden="true"></span>
+          <a class="sketch-open" href="#scn-figures" data-slide-link aria-label="研究図を見る"></a>
+          <a class="sketch-marker sketch-marker-scn" href="#scn-figures" data-slide-link aria-label="視交叉上核（SCN）の研究図"></a>
+          <a class="sketch-marker sketch-marker-cp" href="#cp-figures" data-slide-link aria-label="脈絡叢（CP）の研究図"></a>
+        </div>
+      </div>
+      <div class="research-slide" id="scn-figures" data-slide role="group" aria-roledescription="スライド" aria-label="SCNの時計のパターン（2012年）">
+        <figure class="research-plate">
+          <h3 class="research-lettered-heading">
+            SCNの体内時計のパターン
+          </h3>
+          <a class="research-plate-image" href="/assets/research/scn-bmal1-2012.webp">
+            <template data-slide-media>
+              <img src="/assets/research/scn-bmal1-2012-preview-360.webp" srcset="/assets/research/scn-bmal1-2012-preview-360.webp 360w, /assets/research/scn-bmal1-2012-preview.webp?v=640 640w" sizes="(max-width: 560px) calc(88vw - 105px), (max-width: 850px) min(410px, calc(70vw - 126px)), min(393px, calc(40.8vw - 121px))" alt="SCNで位相が先行する群と遅れる群のBmal1生物発光の時系列と、ピーク時刻および周期の分布図。" width="640" height="357" decoding="async">
+            </template>
+            図を開く
+          </a>
+        </figure>
+      </div>
+      <div class="research-slide" id="scn-day-length" data-slide role="group" aria-roledescription="スライド" aria-label="SCNと昼の長さ（2015年）">
+        <figure class="research-plate">
+          <h3 class="research-lettered-heading">
+            SCNは昼の長さをどう表すか
+          </h3>
+          <a class="research-plate-image" href="/assets/research/scn-daylength-2015.webp">
+            <template data-slide-media>
+              <img src="/assets/research/scn-daylength-2015-preview-360.webp" srcset="/assets/research/scn-daylength-2015-preview-360.webp 360w, /assets/research/scn-daylength-2015-preview.webp?v=640 640w" sizes="(max-width: 560px) calc(88vw - 105px), (max-width: 850px) min(410px, calc(70vw - 126px)), min(393px, calc(40.8vw - 121px))" alt="短日と長日の条件に同調させたマウスのSCNの位相マップと、背側および腹側のBmal1生物発光の時系列。" width="640" height="336" decoding="async">
+            </template>
+            図を開く
+          </a>
+        </figure>
+      </div>
+      <div class="research-slide" id="cp-figures" data-slide role="group" aria-roledescription="スライド" aria-label="脈絡叢（2018年）">
+        <figure class="research-plate">
+          <h3 class="research-lettered-heading">
+            脈絡叢の体内時計の同期
+          </h3>
+          <a class="research-plate-image" href="/assets/research/cp-synchrony-2018.webp">
+            <template data-slide-media>
+              <img src="/assets/research/cp-synchrony-2018-preview-360.webp" srcset="/assets/research/cp-synchrony-2018-preview-360.webp 360w, /assets/research/cp-synchrony-2018-preview.webp?v=640 640w" sizes="(max-width: 560px) calc(88vw - 105px), (max-width: 850px) min(410px, calc(70vw - 126px)), min(393px, calc(40.8vw - 121px))" alt="脈絡叢とSCNのPER2およびBmal1生物発光の時系列。脈絡叢のほうがピーク時刻がよくそろっています。" width="640" height="386" decoding="async">
+            </template>
+            図を開く
+          </a>
+        </figure>
+      </div>
+      <div class="research-slide" id="model-figures" data-slide role="group" aria-roledescription="スライド" aria-label="体内時計の同期と加齢">
+        <figure class="research-plate">
+          <h3 class="research-lettered-heading">
+            加齢に伴う体内時計の同期
+          </h3>
+          <a class="research-plate-image" href="/assets/research/circadian-aging-2025.webp">
+            <template data-slide-media>
+              <img src="/assets/research/circadian-aging-2025-preview-360.webp" srcset="/assets/research/circadian-aging-2025-preview-360.webp 360w, /assets/research/circadian-aging-2025-preview.webp?v=640 640w" sizes="(max-width: 560px) calc(88vw - 105px), (max-width: 850px) min(410px, calc(70vw - 126px)), min(393px, calc(40.8vw - 121px))" alt="振動子どうしの結合の強さと個々の周期のばらつきを変えたときの、集団全体の概日周期のシミュレーション。" width="640" height="347" decoding="async">
+            </template>
+            図を開く
+          </a>
+        </figure>
+      </div>
+      <div class="research-slide" id="mood-model" data-slide role="group" aria-roledescription="スライド" aria-label="概日リズムと気分の状態">
+        <figure class="research-plate">
+          <h3 class="research-lettered-heading">
+            概日リズムと気分の状態
+          </h3>
+          <a class="research-plate-image" href="/assets/research/affective-landscape-2026.webp">
+            <template data-slide-media>
+              <img src="/assets/research/affective-landscape-2026-preview-360.webp" srcset="/assets/research/affective-landscape-2026-preview-360.webp 360w, /assets/research/affective-landscape-2026-preview.webp?v=640 640w" sizes="(max-width: 560px) calc(88vw - 105px), (max-width: 850px) min(410px, calc(70vw - 126px)), min(393px, calc(40.8vw - 121px))" alt="気分の状態を表すポテンシャル地形が概日位相によってどう変わるかを示す曲線とヒートマップ。" width="640" height="337" decoding="async">
+            </template>
+            図を開く
+          </a>
+        </figure>
+      </div>
+    </div>
+    <button class="research-slide-toggle" data-slide-toggle type="button" aria-label="スライドショーを一時停止" aria-controls="research-figures" hidden>
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" data-slide-pause-icon>
+        <path d="M5.5 3v10m5-10v10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      </svg>
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" data-slide-play-icon hidden>
+        <path d="M5 3.25 12.5 8 5 12.75Z" fill="currentColor"/>
+      </svg>
+    </button>
+    <p class="research-slide-status" id="research-slide-help">スワイプ、ドラッグ、または左右の矢印キーでスライドを切り替えられます。</p>
+    <p class="research-slide-status" data-slide-status aria-live="polite" aria-atomic="true"></p>
   </div>
-  <details class="sketch-note">
-    <summary aria-label="スケッチの裏話"></summary>
-    <div data-nosnippet><span>ブレインタイムと名づけてくれたのは、ケアリー・ハリソン（<a class="sketch-credit" href="https://en.wikipedia.org/wiki/Carey_Harrison">Carey Harrison</a>）です。BBCのアナウンサーが時刻を告げるような口調で、今はブレインタイムだ、と。</span></div>
+  <details class="sketch-note" data-slide-notes data-sketch-note-label="スケッチの裏話と図の出典" data-figure-note-label="図の解説">
+    <summary aria-label="スケッチの裏話と図の出典"></summary>
+    <section class="sketch-note-panel" data-nosnippet>
+      <div data-slide-note="mouse-sketch"><span>ブレインタイムと名づけてくれたのは、ケアリー・ハリソン（<a class="sketch-credit" href="https://en.wikipedia.org/wiki/Carey_Harrison">Carey Harrison</a>）です。BBCのアナウンサーが時刻を告げるような口調で、今はブレインタイムだ、と。</span></div>
+      <div data-slide-note="scn-figures"><span>視交叉上核（SCN）では、部位によって体内時計の活動がピークを迎える時刻が異なります。 <a class="figure-source" href="https://doi.org/10.1523/JNEUROSCI.5586-11.2012">Myung et al., <i>J. Neurosci.</i> (2012), Fig. 2A, C</a></span></div>
+      <div data-slide-note="scn-day-length"><span>昼の長い環境に同調した後は、SCNの背側と腹側の時計の位相差が大きくなります。 <a class="figure-source" href="https://doi.org/10.1073/pnas.1421200112">Myung et al., <i>PNAS</i> (2015), Fig. 1A–B</a></span></div>
+      <div data-slide-note="cp-figures"><span>脈絡叢では、各部位のリズムのピークがSCNよりもよくそろいます。 <a class="figure-source" href="https://doi.org/10.1038/s41467-018-03507-2">Myung et al., <i>Nat. Commun.</i> (2018), Fig. 2a–b</a></span></div>
+      <div data-slide-note="model-figures"><span>モデルでは、時計どうしの結合の強さと、個々の時計の周期のばらつきによって、全体のリズムが変わります。 <a class="figure-source" href="https://doi.org/10.1007/s10522-025-10303-1">Myung et al., <i>Biogerontology</i> (2025), Fig. 4</a></span></div>
+      <div data-slide-note="mood-model"><span>このモデルでは、複数の安定した気分の状態を表すポテンシャル地形が、概日リズムからの入力によって傾きます。 <a class="figure-source" href="https://doi.org/10.1063/5.0327423">Will et al., <i>Chaos</i> (2026), Fig. 8</a></span></div>
+      <p class="research-credits"><a href="/assets/research/credits.html">図の出典</a></p>
+    </section>
   </details>
 </div></div></section>
 <section id="research" class="research-intro wrap"><p class="eyebrow">研究テーマ</p><h2>数秒から一年まで</h2><nav class="section-nav" aria-label="研究テーマ"><a href="#societyTime">体内時計</a><a href="#circuits">体内時計の神経回路</a><a href="#emergence">発生・発達</a><a href="#mood">時間知覚と気分</a></nav></section><section id="societyTime" class="research-block"><div class="wrap research-grid"><div class="research-label"><span class="number">01</span><h2><strong>体内時計の社会</strong></h2></div><div class="research-body"><p class="research-subtitle"><strong>中枢と末梢の時計はどうやって歩調を合わせるのか</strong></p><p>体内時計といえば、まず脳の視交叉上核（SCN）が挙げられます。ところが、私たちが調べてみると、脈絡叢の時計はSCNの時計よりも安定して時を刻んでいました（2018年）。また、腎臓の時計も動物の行動リズムに影響します。腎臓から中枢の時計に信号が戻るためかもしれません（2019年）。だとすると、SCNの主な役割は、全身の時計のテンポを一方的に決めるというより、時計どうしの歩調を合わせることにありそうです。体内時計の社会は、これまで考えられていたよりもずっと<em>民主的</em>で、上下関係もそれほど厳しくないのかもしれません。</p><figure class="research-figure"><picture><source type="image/webp" srcset="/assets/images/ckd-fig-summary2-760.webp 760w, /assets/images/ckd-fig-summary2-1376.webp 1376w" sizes="(max-width: 560px) calc(100vw - 40px), (max-width: 850px) calc(100vw - 80px), (max-width: 1100px) 62vw, 720px"><img src="/assets/images/ckd-fig-summary2-1376x592.jpg" alt="Myungほか（2019年）の腎臓と概日時計に関する研究の概要" width="1376" height="592" loading="lazy"></picture><figcaption class="project-references"><strong>参考文献</strong><br/>

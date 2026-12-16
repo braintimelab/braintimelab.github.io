@@ -42,6 +42,9 @@ body {
     background: url(images/braintime-clocks.gif) center / 100% 100% no-repeat;
   }
 }
+.home-hero {
+  overflow: visible;
+}
 .home-hero .hero-inner {
   min-height: 0;
   padding-block: clamp(36px, 4.5vw, 62px);
@@ -54,6 +57,7 @@ body {
 .research-slide-track {
   position: relative;
   display: flex;
+  block-size: 67.1cqi;
   overflow-x: auto;
   overflow-y: hidden;
   scroll-snap-type: x mandatory;
@@ -76,20 +80,15 @@ body {
 }
 .research-slide {
   display: grid;
-  align-items: center;
+  grid-template-rows: minmax(0, 1fr);
   flex: 0 0 100%;
   min-inline-size: 0;
-  min-block-size: min(301px, 106cqi);
+  min-block-size: 0;
   padding: 8px;
   scroll-snap-align: start;
 }
 .research-slide-sketch {
-  align-self: start;
-  min-block-size: 0;
   padding: 0;
-}
-.research-slides[data-slides-ready] .research-slide-track:has(> .research-slide-sketch:not([inert])) {
-  max-block-size: 67.1cqi;
 }
 .research-slide-sketch .sketch-open:focus-visible {
   outline-offset: -4px;
@@ -125,6 +124,8 @@ body {
   white-space: nowrap;
 }
 .research-plate {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
   min-inline-size: 0;
   margin: 0;
 }
@@ -137,30 +138,43 @@ body {
 }
 .research-plate-image {
   display: grid;
-  align-items: center;
+  grid-template-rows: minmax(0, 1fr);
+  place-items: center;
+  min-block-size: 0;
   padding: 7px;
   border: 1px solid var(--line);
   border-radius: 4px;
 }
 .research-plate-image img {
   width: 100%;
-  height: auto;
-  max-block-size: 238px;
+  height: 100%;
   object-fit: contain;
 }
-.research-slide figcaption {
-  margin-top: 9px;
-  color: #767370;
-  font: 400 1.02rem/1.35 "Bradley Hand", "Segoe Print", "Comic Sans MS", system-ui, sans-serif;
+.home-hero .hero-art:has(.sketch-note[open]) {
+  z-index: 1;
 }
-.research-slide figcaption :is(.caption-raised, .caption-lowered) {
-  display: inline-block;
+.sketch-note-panel {
+  position: absolute;
+  z-index: 3;
+  inset-inline: 0;
+  top: calc(100% + 5px);
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  background: var(--white);
 }
-.caption-raised {
-  transform: translateY(-.055em) rotate(-1.25deg);
+.sketch-note-panel > div[data-slide-note] {
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
-.caption-lowered {
-  transform: translateY(.045em) rotate(.85deg);
+.sketch-note-panel > div[data-slide-note][hidden] {
+  display: none;
+}
+.sketch-note-panel > div[data-slide-note]:not([data-slide-note="mouse-sketch"])::after {
+  content: none;
+}
+.sketch-note-panel .figure-source {
+  text-decoration: underline;
 }
 .research-credits {
   margin-block: .6rem 0;

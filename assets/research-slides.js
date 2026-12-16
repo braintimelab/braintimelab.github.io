@@ -26,6 +26,18 @@ function initializeResearchSlides(root) {
 
   const playIcon = toggle.querySelector('[data-slide-play-icon]');
   const pauseIcon = toggle.querySelector('[data-slide-pause-icon]');
+  const noteDisclosure = root.parentElement?.querySelector('[data-slide-notes]');
+  const noteSummary = noteDisclosure?.querySelector('summary');
+  const slideNotes = noteDisclosure?.querySelectorAll('[data-slide-note]') ?? [];
+  const {
+    playLabel = 'Play slideshow',
+    pauseLabel = 'Pause slideshow',
+    slideAnnouncement = 'Slide {current} of {total}: {label}',
+  } = root.dataset;
+  const {
+    sketchNoteLabel = 'Sketch note and figure credits',
+    figureNoteLabel = 'Figure explanation',
+  } = noteDisclosure?.dataset ?? {};
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const scrollBehavior = () => reducedMotion.matches ? 'instant' : 'smooth';
   const nativeControls = 'input, select, textarea, video, audio, [contenteditable], [role="slider"]';
@@ -59,8 +71,19 @@ function initializeResearchSlides(root) {
     for (const slide of slides) slide.inert = slide !== currentSlide;
 
     activeIndex = index;
+    for (const note of slideNotes) {
+      const hidden = note.dataset.slideNote !== currentSlide.id;
+      if (hidden && note.contains(document.activeElement)) noteSummary?.focus({preventScroll: true});
+      note.hidden = hidden;
+    }
+    noteSummary?.setAttribute('aria-label', currentSlide.id === 'mouse-sketch' ? sketchNoteLabel : figureNoteLabel);
     if (announce) {
-      status.textContent = `Slide ${index + 1} of ${slides.length}: ${currentSlide.getAttribute('aria-label')}`;
+      const values = {
+        current: index + 1,
+        total: slides.length,
+        label: currentSlide.getAttribute('aria-label') ?? '',
+      };
+      status.textContent = slideAnnouncement.replace(/\{(current|total|label)\}/g, (_, token) => values[token]);
     }
   }
 
@@ -137,8 +160,9 @@ function initializeResearchSlides(root) {
 
   function scheduleRotation() {
     clearTimeout(rotationTimer);
-    if (!playing || !inView || hovering || document.hidden) return;
+    if (!playing || !inView || hovering || document.hidden || noteDisclosure?.open) return;
     rotationTimer = setTimeout(() => {
+      if (noteDisclosure?.open) return;
       if (activeIndex === slides.length - 1) {
         goToSlide(0, {behavior: 'instant', announce: false});
       } else {
@@ -151,7 +175,7 @@ function initializeResearchSlides(root) {
   function setPlaying(enabled) {
     playing = enabled;
     root.toggleAttribute('data-slides-playing', enabled);
-    toggle.setAttribute('aria-label', enabled ? 'Pause slideshow' : 'Play slideshow');
+    toggle.setAttribute('aria-label', enabled ? pauseLabel : playLabel);
     playIcon?.toggleAttribute('hidden', enabled);
     pauseIcon?.toggleAttribute('hidden', !enabled);
     scheduleRotation();
@@ -188,9 +212,15 @@ function initializeResearchSlides(root) {
   root.addEventListener('focusin', event => {
     if (event.target.matches(':focus-visible')) pauseForInteraction();
   });
+  noteDisclosure?.addEventListener('toggle', () => {
+    if (noteDisclosure.open) pauseForInteraction();
+  });
 
   toggle.addEventListener('click', () => {
-    if (!playing) hovering = false;
+    if (!playing) {
+      hovering = false;
+      if (noteDisclosure) noteDisclosure.open = false;
+    }
     setPlaying(!playing);
   });
   document.addEventListener('visibilitychange', scheduleRotation);
@@ -315,7 +345,7 @@ function initializeResearchSlides(root) {
 
   const initialIndex = indexForId(location.hash.slice(1));
   goToSlide(Math.max(0, initialIndex), {behavior: 'instant', announce: false});
-  setPlaying(!reducedMotion.matches && initialIndex <= 0);
+  setPlaying(!reducedMotion.matches && initialIndex <= 0 && !noteDisclosure?.open);
   root.setAttribute('data-slides-ready', '');
   toggle.hidden = false;
 }

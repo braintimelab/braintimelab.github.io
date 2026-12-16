@@ -9,6 +9,8 @@
 <link rel="icon" href="/assets/images/braintime-121x138.png">
 <link rel="stylesheet" href="/assets/site.css?v=workspace">
 <link rel="stylesheet" href="/assets/sketch.css?v=credit">
+<link rel="stylesheet" href="/assets/home-research.css?v=fixed-notes">
+<script src="/assets/research-slides.js?v=localized-notes" defer></script>
 <script src="/assets/site.js?v=languages" defer></script>
 <script type="module" src="/assets/entry-links.mjs?v=1"></script>
 <!-- language metadata -->
@@ -42,19 +44,110 @@
 </ul>
 </details>
 <!-- /language picker --></div></header>
-<main id="main"><section class="hero"><div class="hero-inner wrap"><div class="hero-copy"><p class="eyebrow">일주기 신경과학</p><h1><b>뇌시간연구실</b> <br/>밀리초에서 π⋅10<sup>7</sup>초까지</h1><p class="hero-description">뇌는 시간을 어떻게 읽을까요? 뇌의 시교차상핵에서는 낮의 길이에 따라 생체시계들이 서로 앞서고 뒤따르는 방식, 즉 위상 관계가 달라집니다. 우리는 낮의 길이라는 바깥의 정보가 이 위상 패턴에 어떻게 담기는지 연구합니다. 또 맥락총과 콩팥에서는 여러 부위의 시계가 어떤 순서로 움직이며, 그 순서가 체액 조절과 어떤 관련이 있는지 살펴봅니다. 동물 실험과 계산 모델을 바탕으로, 몇 초에서 몇 분에 이르는 시간 감각부터 한 해의 리듬까지 연구합니다.</p><div class="hero-links"><a href="#societyTime">몸속 시계</a><a href="#emergence">시계의 발달</a><a href="#mood">시간과 기분</a><span></span></div></div><div class="hero-art">
-  <div class="sketch">
-    <span class="time-cue">지금 시각은…</span>
-    <svg class="time-pips" aria-hidden="true" viewBox="0 0 146 12" fill="none" stroke="#918e8b" stroke-width="5" stroke-linecap="round">
-      <path d="M5 7l3 -1 M26 6l4 0 M47 6l4 1 M68 6l3 -1 M89 6l3 0 M110 6q14 1 31 -1"/>
-    </svg>
-    <img fetchpriority="high" src="/assets/images/braintime-clocks.webp?v=centered" alt="“지금 시각은…”에 생쥐가 “Braintime!” 하고 답합니다. 머릿속 시계 세 개가 저마다 다른 시각을 가리킵니다." width="1000" height="671">
-    <input class="clock-pause" type="checkbox" aria-label="시곗바늘 멈추기">
-    <span class="clock-hands" aria-hidden="true"></span>
+<main id="main"><section class="hero home-hero"><div class="hero-inner wrap"><div class="hero-copy"><p class="eyebrow">일주기 신경과학</p><h1><b>뇌시간연구실</b> <br/>밀리초에서 π⋅10<sup>7</sup>초까지</h1><p class="hero-description">뇌는 시간을 어떻게 읽을까요? 뇌의 시교차상핵에서는 낮의 길이에 따라 생체시계들이 서로 앞서고 뒤따르는 방식, 즉 위상 관계가 달라집니다. 우리는 낮의 길이라는 바깥의 정보가 이 위상 패턴에 어떻게 담기는지 연구합니다. 또 맥락총과 콩팥에서는 여러 부위의 시계가 어떤 순서로 움직이며, 그 순서가 체액 조절과 어떤 관련이 있는지 살펴봅니다. 동물 실험과 계산 모델을 바탕으로, 몇 초에서 몇 분에 이르는 시간 감각부터 한 해의 리듬까지 연구합니다.</p><div class="hero-links"><a href="#societyTime">몸속 시계</a><a href="#emergence">시계의 발달</a><a href="#mood">시간과 기분</a><span></span></div></div><div class="hero-art">
+  <div class="clock-explorer research-slides" data-research-slides data-play-label="슬라이드 쇼 재생" data-pause-label="슬라이드 쇼 일시 정지" data-slide-announcement="전체 {total}장 중 {current}번째 슬라이드. {label}" role="region" aria-roledescription="캐러셀" aria-label="뇌시간연구실 연구 그림 모음">
+    <div class="research-slide-track" id="research-figures" data-slide-track tabindex="0" aria-label="연구 슬라이드" aria-describedby="research-slide-help">
+      <div class="research-slide research-slide-sketch" id="mouse-sketch" data-slide role="group" aria-roledescription="슬라이드" aria-label="생쥐 그림">
+        <div class="sketch">
+          <span class="time-cue">지금 시각은…</span>
+          <svg class="time-pips" aria-hidden="true" viewBox="0 0 146 12" fill="none" stroke="#918e8b" stroke-width="5" stroke-linecap="round">
+            <path d="M5 7l3 -1 M26 6l4 0 M47 6l4 1 M68 6l3 -1 M89 6l3 0 M110 6q14 1 31 -1"/>
+          </svg>
+          <img fetchpriority="high" src="/assets/images/braintime-clocks-400.webp" srcset="/assets/images/braintime-clocks-400.webp 400w, /assets/images/braintime-clocks-600.webp 600w, /assets/images/braintime-clocks-800.webp 800w" sizes="(max-width: 560px) calc(88vw - 74px), (max-width: 850px) min(442px, calc(70vw - 94px)), min(425px, calc(40.8vw - 89px))" alt="“지금 시각은…”에 생쥐가 “Braintime!” 하고 답합니다. 머릿속 시계 세 개가 저마다 다른 시각을 가리킵니다." width="1000" height="671">
+          <span class="clock-hands" aria-hidden="true"></span>
+          <a class="sketch-open" href="#scn-figures" data-slide-link aria-label="연구 그림 둘러보기"></a>
+          <a class="sketch-marker sketch-marker-scn" href="#scn-figures" data-slide-link aria-label="시교차상핵(SCN) 연구 그림 보기"></a>
+          <a class="sketch-marker sketch-marker-cp" href="#cp-figures" data-slide-link aria-label="맥락총(CP) 연구 그림 보기"></a>
+        </div>
+      </div>
+      <div class="research-slide" id="scn-figures" data-slide role="group" aria-roledescription="슬라이드" aria-label="시교차상핵의 생체시계 패턴(2012년)">
+        <figure class="research-plate">
+          <h3 class="research-lettered-heading">
+            시교차상핵의 생체시계 패턴
+          </h3>
+          <a class="research-plate-image" href="/assets/research/scn-bmal1-2012.webp">
+            <template data-slide-media>
+              <img src="/assets/research/scn-bmal1-2012-preview-360.webp" srcset="/assets/research/scn-bmal1-2012-preview-360.webp 360w, /assets/research/scn-bmal1-2012-preview.webp?v=640 640w" sizes="(max-width: 560px) calc(88vw - 105px), (max-width: 850px) min(410px, calc(70vw - 126px)), min(393px, calc(40.8vw - 121px))" alt="시교차상핵에서 위상이 앞서는 집단과 뒤따르는 집단의 Bmal1 생물발광 곡선, 그리고 정점 시각과 주기의 분포를 나타낸 지도." width="640" height="357" decoding="async">
+            </template>
+            그림 보기
+          </a>
+        </figure>
+      </div>
+      <div class="research-slide" id="scn-day-length" data-slide role="group" aria-roledescription="슬라이드" aria-label="시교차상핵과 낮의 길이(2015년)">
+        <figure class="research-plate">
+          <h3 class="research-lettered-heading">
+            시교차상핵에 낮의 길이가 담기는 방식
+          </h3>
+          <a class="research-plate-image" href="/assets/research/scn-daylength-2015.webp">
+            <template data-slide-media>
+              <img src="/assets/research/scn-daylength-2015-preview-360.webp" srcset="/assets/research/scn-daylength-2015-preview-360.webp 360w, /assets/research/scn-daylength-2015-preview.webp?v=640 640w" sizes="(max-width: 560px) calc(88vw - 105px), (max-width: 850px) min(410px, calc(70vw - 126px)), min(393px, calc(40.8vw - 121px))" alt="낮이 짧거나 긴 명암 주기에 적응한 생쥐의 시교차상핵 위상 지도와 등쪽·배쪽의 Bmal1 리듬 곡선." width="640" height="336" decoding="async">
+            </template>
+            그림 보기
+          </a>
+        </figure>
+      </div>
+      <div class="research-slide" id="cp-figures" data-slide role="group" aria-roledescription="슬라이드" aria-label="맥락총(2018년)">
+        <figure class="research-plate">
+          <h3 class="research-lettered-heading">
+            맥락총의 리듬 동기화
+          </h3>
+          <a class="research-plate-image" href="/assets/research/cp-synchrony-2018.webp">
+            <template data-slide-media>
+              <img src="/assets/research/cp-synchrony-2018-preview-360.webp" srcset="/assets/research/cp-synchrony-2018-preview-360.webp 360w, /assets/research/cp-synchrony-2018-preview.webp?v=640 640w" sizes="(max-width: 560px) calc(88vw - 105px), (max-width: 850px) min(410px, calc(70vw - 126px)), min(393px, calc(40.8vw - 121px))" alt="맥락총과 시교차상핵의 PER2 및 Bmal1 생물발광 곡선. 맥락총에서는 부위별 정점 시각이 더 가깝습니다." width="640" height="386" decoding="async">
+            </template>
+            그림 보기
+          </a>
+        </figure>
+      </div>
+      <div class="research-slide" id="model-figures" data-slide role="group" aria-roledescription="슬라이드" aria-label="생체시계 동기화와 노화">
+        <figure class="research-plate">
+          <h3 class="research-lettered-heading">
+            노화에 따른 생체시계의 동기화
+          </h3>
+          <a class="research-plate-image" href="/assets/research/circadian-aging-2025.webp">
+            <template data-slide-media>
+              <img src="/assets/research/circadian-aging-2025-preview-360.webp" srcset="/assets/research/circadian-aging-2025-preview-360.webp 360w, /assets/research/circadian-aging-2025-preview.webp?v=640 640w" sizes="(max-width: 560px) calc(88vw - 105px), (max-width: 850px) min(410px, calc(70vw - 126px)), min(393px, calc(40.8vw - 121px))" alt="진동자 사이의 결합 강도와 개별 주기의 분산 정도에 따라 달라지는 집단 리듬의 주기를 모의실험으로 나타낸 그림." width="640" height="347" decoding="async">
+            </template>
+            그림 보기
+          </a>
+        </figure>
+      </div>
+      <div class="research-slide" id="mood-model" data-slide role="group" aria-roledescription="슬라이드" aria-label="일주기 리듬과 정서 상태">
+        <figure class="research-plate">
+          <h3 class="research-lettered-heading">
+            일주기 리듬과 정서 상태
+          </h3>
+          <a class="research-plate-image" href="/assets/research/affective-landscape-2026.webp">
+            <template data-slide-media>
+              <img src="/assets/research/affective-landscape-2026-preview-360.webp" srcset="/assets/research/affective-landscape-2026-preview-360.webp 360w, /assets/research/affective-landscape-2026-preview.webp?v=640 640w" sizes="(max-width: 560px) calc(88vw - 105px), (max-width: 850px) min(410px, calc(70vw - 126px)), min(393px, calc(40.8vw - 121px))" alt="일주기 위상에 따라 정서 상태의 지형이 어떻게 변하는지 보여 주는 모형의 퍼텐셜 곡선과 열지도." width="640" height="337" decoding="async">
+            </template>
+            그림 보기
+          </a>
+        </figure>
+      </div>
+    </div>
+    <button class="research-slide-toggle" data-slide-toggle type="button" aria-label="슬라이드 쇼 일시 정지" aria-controls="research-figures" hidden>
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" data-slide-pause-icon>
+        <path d="M5.5 3v10m5-10v10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      </svg>
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" data-slide-play-icon hidden>
+        <path d="M5 3.25 12.5 8 5 12.75Z" fill="currentColor"/>
+      </svg>
+    </button>
+    <p class="research-slide-status" id="research-slide-help">화면을 밀거나 끌어서 슬라이드를 바꿀 수 있습니다. 키보드의 왼쪽·오른쪽 화살표 키도 사용할 수 있습니다.</p>
+    <p class="research-slide-status" data-slide-status aria-live="polite" aria-atomic="true"></p>
   </div>
-  <details class="sketch-note">
-    <summary aria-label="그림 뒷이야기"></summary>
-    <div data-nosnippet><span>‘브레인타임’이라는 이름을 지어 준 사람은 캐리 해리슨(<a class="sketch-credit" href="https://en.wikipedia.org/wiki/Carey_Harrison">Carey Harrison</a>)입니다. BBC 아나운서가 시각을 알리듯 이렇게 말했지요. “지금 시각은… 브레인타임입니다.”</span></div>
+  <details class="sketch-note" data-slide-notes data-sketch-note-label="그림 뒷이야기와 출처" data-figure-note-label="그림 설명">
+    <summary aria-label="그림 뒷이야기와 출처"></summary>
+    <section class="sketch-note-panel" data-nosnippet>
+      <div data-slide-note="mouse-sketch"><span>‘브레인타임’이라는 이름을 지어 준 사람은 캐리 해리슨(<a class="sketch-credit" href="https://en.wikipedia.org/wiki/Carey_Harrison">Carey Harrison</a>)입니다. BBC 아나운서가 시각을 알리듯 이렇게 말했지요. “지금 시각은… 브레인타임입니다.”</span></div>
+      <div data-slide-note="scn-figures"><span>시교차상핵(SCN)의 부위마다 리듬이 정점에 이르는 시각이 다릅니다. <a class="figure-source" href="https://doi.org/10.1523/JNEUROSCI.5586-11.2012">Myung et al., <i>J. Neurosci.</i> (2012), Fig. 2A, C</a></span></div>
+      <div data-slide-note="scn-day-length"><span>긴 낮에 적응한 뒤에는 시교차상핵의 등쪽과 배쪽 시계 사이의 위상 차이가 더 커집니다. <a class="figure-source" href="https://doi.org/10.1073/pnas.1421200112">Myung et al., <i>PNAS</i> (2015), Fig. 1A–B</a></span></div>
+      <div data-slide-note="cp-figures"><span>시교차상핵보다 맥락총에서 부위별 리듬의 위상이 더 가깝게 유지됩니다. <a class="figure-source" href="https://doi.org/10.1038/s41467-018-03507-2">Myung et al., <i>Nat. Commun.</i> (2018), Fig. 2a–b</a></span></div>
+      <div data-slide-note="model-figures"><span>모형은 시계 사이의 결합 강도와 개별 시계의 주기 차이가 전체 리듬을 어떻게 형성하는지 보여 줍니다. <a class="figure-source" href="https://doi.org/10.1007/s10522-025-10303-1">Myung et al., <i>Biogerontology</i> (2025), Fig. 4</a></span></div>
+      <div data-slide-note="mood-model"><span>모형은 일주기 신호가 여러 안정된 정서 상태가 공존하는 지형을 어떻게 기울이는지 보여 줍니다. <a class="figure-source" href="https://doi.org/10.1063/5.0327423">Will et al., <i>Chaos</i> (2026), Fig. 8</a></span></div>
+      <p class="research-credits"><a href="/assets/research/credits.html">그림 출처</a></p>
+    </section>
   </details>
 </div></div></section>
 <section id="research" class="research-intro wrap"><p class="eyebrow">연구 주제</p><h2>몇 초에서 일 년까지</h2><nav class="section-nav" aria-label="연구 주제"><a href="#societyTime">몸속 시계</a><a href="#circuits">시계와 신경회로</a><a href="#emergence">시계의 발달</a><a href="#mood">시간 감각과 기분</a></nav></section><section id="societyTime" class="research-block"><div class="wrap research-grid"><div class="research-label"><span class="number">01</span><h2><strong>몸속 시계들은 어떻게 시간을 맞출까</strong></h2></div><div class="research-body"><p class="research-subtitle"><strong>중추 시계와 말초 시계가 주고받는 신호 </strong></p><p>뇌에는 시교차상핵(SCN)이라는 작은 신경핵이 있습니다. 오랫동안 과학자들은 이곳에서 온몸의 생체시계에 시간을 알려 준다고 생각했습니다. 그런데 여러 조직의 리듬을 직접 재 보니 맥락총의 시계가 시교차상핵의 시계보다도 안정적으로 돌아갔습니다(2018년). 콩팥의 시계가 동물의 하루 활동 리듬에 영향을 준다는 사실도 알아냈습니다(2019년). 콩팥에서도 뇌로 신호를 보내는 걸까요? 이런 결과를 보면 시교차상핵의 주된 역할은 몸 곳곳의 시계가 서로 시간을 맞추도록 조율하는 데 있는 듯합니다. 몸속 시계들의 관계가 생각보다 훨씬 <em>‘민주적’인</em> 셈이지요.</p><figure class="research-figure"><picture><source type="image/webp" srcset="/assets/images/ckd-fig-summary2-760.webp 760w, /assets/images/ckd-fig-summary2-1376.webp 1376w" sizes="(max-width: 560px) calc(100vw - 40px), (max-width: 850px) calc(100vw - 80px), (max-width: 1100px) 62vw, 720px"><img src="/assets/images/ckd-fig-summary2-1376x592.jpg" alt="콩팥의 일주기 시계가 활동 리듬에 미치는 영향(명지환 외, 2019년)" width="1376" height="592" loading="lazy"></picture><figcaption class="project-references"><strong>참고 문헌</strong><br/>

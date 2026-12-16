@@ -25,7 +25,16 @@ PUBLIC_PAGES = (
 VOID_TAGS = set('area base br col embed hr img input link meta param source track wbr'.split())
 RAW_TAGS = {'script', 'style'}
 URL_ATTRIBUTES = {'href', 'src'}
-TEXT_ATTRIBUTES = {'alt', 'aria-label', 'title'}
+TEXT_ATTRIBUTES = {
+    'alt', 'aria-label', 'aria-roledescription', 'title',
+    'data-play-label', 'data-pause-label', 'data-slide-announcement',
+    'data-sketch-note-label', 'data-figure-note-label',
+}
+LETTERED_HEADING_MEDIA = re.compile(
+    r'(<h3 class="research-lettered-heading">\s*)'
+    r'<template data-slide-media>.*?</template>\s*',
+    re.DOTALL,
+)
 ATTRIBUTE = re.compile(
     r'(?P<start>\s(?P<name>[\w:.-]+)\s*=\s*)(?P<quote>["\'])(?P<value>.*?)(?P=quote)',
     re.DOTALL,
@@ -230,6 +239,9 @@ def render_site(check):
                 # The profile feed writes English roles and bios over the translated text.
                 if page == 'members.html':
                     html = html.replace('<script defer src="assets/people/people.js"></script>\n', '')
+                elif page == 'index.html':
+                    # Only the English heading has matching lettered artwork.
+                    html = LETTERED_HEADING_MEDIA.sub(lambda match: match[1], html)
                 if credit:
                     html = html.replace(credit[0], credit[1], 1)
                 renderer = LocalizedPage(page, language, copy)
