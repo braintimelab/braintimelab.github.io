@@ -178,7 +178,7 @@
 }
 .research-slide figcaption {
   margin-top: 9px;
-  color: #5f5c59;
+  color: #767370;
   font: 400 1.02rem/1.35 Kalam, "Bradley Hand", Jost, sans-serif;
 }
 .research-slide figcaption :is(.caption-raised, .caption-lowered) {
