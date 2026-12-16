@@ -42,10 +42,8 @@ body {
     background: url(images/braintime-clocks.gif) center / 100% 100% no-repeat;
   }
 }
-.home-hero {
-  overflow: visible;
-}
 .home-hero .hero-inner {
+  align-items: start;
   min-height: 0;
   padding-block: clamp(36px, 4.5vw, 62px);
 }
@@ -148,17 +146,10 @@ body {
   height: 100%;
   object-fit: contain;
 }
-.home-hero .hero-art:has(.sketch-note[open]) {
-  z-index: 1;
-}
 .sketch-note-panel {
-  position: absolute;
-  z-index: 3;
-  inset-inline: 0;
-  top: calc(100% + 5px);
-  padding: 8px 16px;
-  border: 1px solid var(--line);
-  background: var(--white);
+  margin-block-start: 12px;
+  padding-block-start: 12px;
+  border-block-start: 1px solid var(--line);
 }
 .sketch-note-panel > div[data-slide-note] {
   margin: 0;

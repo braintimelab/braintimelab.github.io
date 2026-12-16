@@ -29,13 +29,14 @@ function initializeResearchSlides(root) {
   const noteDisclosure = root.parentElement?.querySelector('[data-slide-notes]');
   const noteSummary = noteDisclosure?.querySelector('summary');
   const slideNotes = noteDisclosure?.querySelectorAll('[data-slide-note]') ?? [];
+  const figureCredits = noteDisclosure?.querySelector('[data-figure-credits]');
   const {
     playLabel = 'Play slideshow',
     pauseLabel = 'Pause slideshow',
     slideAnnouncement = 'Slide {current} of {total}: {label}',
   } = root.dataset;
   const {
-    sketchNoteLabel = 'Sketch note and figure credits',
+    sketchNoteLabel = 'A note on the sketch',
     figureNoteLabel = 'Figure explanation',
   } = noteDisclosure?.dataset ?? {};
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -76,7 +77,12 @@ function initializeResearchSlides(root) {
       if (hidden && note.contains(document.activeElement)) noteSummary?.focus({preventScroll: true});
       note.hidden = hidden;
     }
-    noteSummary?.setAttribute('aria-label', currentSlide.id === 'mouse-sketch' ? sketchNoteLabel : figureNoteLabel);
+    const isSketch = currentSlide.id === 'mouse-sketch';
+    noteSummary?.setAttribute('aria-label', isSketch ? sketchNoteLabel : figureNoteLabel);
+    if (figureCredits) {
+      if (isSketch && figureCredits.contains(document.activeElement)) noteSummary?.focus({preventScroll: true});
+      figureCredits.hidden = isSketch;
+    }
     if (announce) {
       const values = {
         current: index + 1,
