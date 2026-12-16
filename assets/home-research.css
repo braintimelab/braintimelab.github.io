@@ -1,9 +1,5 @@
-@font-face {
-  font-family: Kalam;
-  src: url(fonts/kalam-latin.woff2) format("woff2");
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 .sketch-open {
   position: absolute;
@@ -155,10 +151,7 @@
 .research-slide figcaption {
   margin-top: 9px;
   color: #767370;
-  font: 400 1.02rem/1.35 Jost, sans-serif;
-}
-.research-slide:not(:has(template[data-slide-media])) figcaption {
-  font-family: Kalam, "Bradley Hand", Jost, sans-serif;
+  font: 400 1.02rem/1.35 "Bradley Hand", "Segoe Print", "Comic Sans MS", system-ui, sans-serif;
 }
 .research-slide figcaption :is(.caption-raised, .caption-lowered) {
   display: inline-block;
