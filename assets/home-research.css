@@ -142,8 +142,6 @@ body {
   place-items: center;
   min-block-size: 0;
   padding: 7px;
-  border: 1px solid var(--line);
-  border-radius: 4px;
 }
 .research-plate-image img {
   width: 100%;
