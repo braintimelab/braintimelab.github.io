@@ -37,36 +37,9 @@
   border-radius: 50%;
   box-shadow: 0 0 0 2px #fff9;
 }
-.sketch-marker span {
-  position: absolute;
-  top: 70%;
-  padding: 2px 5px;
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  background: white;
-  font-size: .68rem;
-  line-height: 1.2;
-}
 .sketch-marker:is(:hover, :focus-visible)::before {
   background: #28628c2b;
   box-shadow: 0 0 0 3px white;
-}
-.sketch-marker:is(:hover, :focus-visible) span {
-  border-color: var(--blue);
-}
-.sketch-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  column-gap: 15px;
-  padding-right: 28px;
-  margin-top: 6px;
-  font-size: .82rem;
-}
-.sketch-controls a {
-  display: inline-flex;
-  min-height: 44px;
-  align-items: center;
 }
 @media (prefers-reduced-motion: no-preference) {
   .clock-explorer[data-slides-playing] .clock-hands {
@@ -115,8 +88,12 @@
   scroll-snap-align: start;
 }
 .research-slide-sketch {
-  align-content: center;
+  align-self: start;
+  min-block-size: 0;
   padding: 0;
+}
+.research-slides[data-slides-ready] .research-slide-track:has(> .research-slide-sketch:not([inert])) {
+  max-block-size: 67.1cqi;
 }
 .research-slide-sketch .sketch-open:focus-visible {
   outline-offset: -4px;
@@ -151,8 +128,7 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
-.research-plate,
-.research-movie {
+.research-plate {
   min-inline-size: 0;
   margin: 0;
 }
@@ -179,7 +155,10 @@
 .research-slide figcaption {
   margin-top: 9px;
   color: #767370;
-  font: 400 1.02rem/1.35 Kalam, "Bradley Hand", Jost, sans-serif;
+  font: 400 1.02rem/1.35 Jost, sans-serif;
+}
+.research-slide:not(:has(template[data-slide-media])) figcaption {
+  font-family: Kalam, "Bradley Hand", Jost, sans-serif;
 }
 .research-slide figcaption :is(.caption-raised, .caption-lowered) {
   display: inline-block;
@@ -190,26 +169,13 @@
 .caption-lowered {
   transform: translateY(.045em) rotate(.85deg);
 }
-.research-movie video {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 4px;
-  background: #182a37;
+.research-credits {
+  margin-block: .6rem 0;
+  color: var(--muted);
+  font-size: .8rem;
 }
-.research-media-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 12px;
-  padding: 0;
-  margin: 7px 0 0;
-  list-style: none;
-}
-@container (max-width: 280px) {
-  .sketch-controls {
-    gap: 0 10px;
-    padding-right: 0;
-  }
+.research-credits a {
+  text-decoration: underline;
 }
 .research-lettered-heading img {
   width: auto;

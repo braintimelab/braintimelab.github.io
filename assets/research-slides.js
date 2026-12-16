@@ -7,6 +7,23 @@ function initializeResearchSlides(root) {
   const slides = [...track.children].filter(slide => slide.hasAttribute('data-slide'));
   if (slides.length < 2) return;
 
+  function makeWrapSlide(slide) {
+    const copy = slide.cloneNode(true);
+    copy.removeAttribute('id');
+    copy.removeAttribute('data-slide');
+    copy.setAttribute('aria-hidden', 'true');
+    copy.inert = true;
+    for (const element of copy.querySelectorAll('[id]')) element.removeAttribute('id');
+    for (const link of copy.querySelectorAll('[data-slide-link]')) link.removeAttribute('data-slide-link');
+    return copy;
+  }
+
+  const leadingWrap = makeWrapSlide(slides.at(-1));
+  const trailingWrap = makeWrapSlide(slides[0]);
+  const snapSlides = [leadingWrap, ...slides, trailingWrap];
+  track.prepend(leadingWrap);
+  track.append(trailingWrap);
+
   const playIcon = toggle.querySelector('[data-slide-play-icon]');
   const pauseIcon = toggle.querySelector('[data-slide-pause-icon]');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -18,6 +35,7 @@ function initializeResearchSlides(root) {
   let inView = false;
   let hovering = false;
   let announceScroll = false;
+  let scriptedScroll = false;
   let scrollTimer;
   let rotationTimer;
   let mouseDrag;
@@ -25,13 +43,19 @@ function initializeResearchSlides(root) {
 
   if (!track.hasAttribute('tabindex')) track.tabIndex = 0;
 
+  function hydrateSlide(slide) {
+    for (const template of slide.querySelectorAll('template[data-slide-media]')) {
+      template.parentElement.replaceChildren(template.content);
+    }
+  }
+
   function activateSlide(index, announce) {
     if (index === activeIndex) return;
     const oldSlide = slides[activeIndex];
     const currentSlide = slides[index];
+    hydrateSlide(currentSlide);
     currentSlide.inert = false;
     if (oldSlide?.contains(document.activeElement)) track.focus({preventScroll: true});
-    for (const video of oldSlide?.querySelectorAll('video') ?? []) video.pause();
     for (const slide of slides) slide.inert = slide !== currentSlide;
 
     activeIndex = index;
@@ -40,12 +64,17 @@ function initializeResearchSlides(root) {
     }
   }
 
+  function scrollToSlide(slide, behavior) {
+    scriptedScroll = true;
+    track.scrollTo({left: slide.offsetLeft, behavior});
+    scheduleScrollSync();
+  }
+
   function goToSlide(index, {behavior = scrollBehavior(), announce = true} = {}) {
     if (index < 0 || index >= slides.length) return;
-    clearTimeout(scrollTimer);
     announceScroll = announce;
     activateSlide(index, announce);
-    track.scrollTo({left: slides[index].offsetLeft, behavior});
+    scrollToSlide(slides[index], behavior);
   }
 
   function indexForId(id) {
@@ -53,15 +82,57 @@ function initializeResearchSlides(root) {
   }
 
   function nearestSlideIndex() {
-    let closest = activeIndex;
-    let distance = Math.abs(slides[closest].offsetLeft - track.scrollLeft);
-    slides.forEach((slide, index) => {
+    let closest = activeIndex + 1;
+    let distance = Math.abs(snapSlides[closest].offsetLeft - track.scrollLeft);
+    snapSlides.forEach((slide, index) => {
       const offset = Math.abs(slide.offsetLeft - track.scrollLeft);
       if (offset >= distance) return;
       closest = index;
       distance = offset;
     });
-    return closest;
+    return closest - 1;
+  }
+
+  function isWrapIndex(index) {
+    return index === -1 || index === slides.length;
+  }
+
+  function realIndexForWrap(index) {
+    return index === -1 ? slides.length - 1 : 0;
+  }
+
+  function syncWithScroll() {
+    scriptedScroll = false;
+    const index = nearestSlideIndex();
+    if (isWrapIndex(index)) {
+      goToSlide(realIndexForWrap(index), {behavior: 'instant', announce: announceScroll});
+    } else {
+      activateSlide(index, announceScroll);
+    }
+  }
+
+  function scheduleScrollSync() {
+    clearTimeout(scrollTimer);
+    if (!scriptedScroll) {
+      const distance = track.scrollLeft - slides[activeIndex].offsetLeft;
+      if (distance && Math.abs(distance) >= track.clientWidth * 0.2) {
+        hydrateSlide(snapSlides[activeIndex + 1 + Math.sign(distance)]);
+      }
+    }
+    if (!mouseDrag?.active) scrollTimer = setTimeout(syncWithScroll, 140);
+  }
+
+  function goToManualSlide(index) {
+    if (!isWrapIndex(index)) {
+      goToSlide(index);
+    } else if (reducedMotion.matches) {
+      goToSlide(realIndexForWrap(index), {behavior: 'instant'});
+    } else {
+      const wrapSlide = snapSlides[index + 1];
+      announceScroll = true;
+      hydrateSlide(wrapSlide);
+      scrollToSlide(wrapSlide, 'smooth');
+    }
   }
 
   function scheduleRotation() {
@@ -91,17 +162,13 @@ function initializeResearchSlides(root) {
     if (playing) setPlaying(false);
   }
 
-  track.addEventListener('scroll', () => {
-    clearTimeout(scrollTimer);
-    if (mouseDrag?.active) return;
-    scrollTimer = setTimeout(() => activateSlide(nearestSlideIndex(), announceScroll), 140);
-  }, {passive: true});
+  track.addEventListener('scroll', scheduleScrollSync, {passive: true});
   track.addEventListener('wheel', event => {
     if (!event.ctrlKey && (Math.abs(event.deltaX) > Math.abs(event.deltaY) || event.shiftKey)) {
+      scriptedScroll = false;
       pauseForInteraction();
     }
   }, {passive: true});
-  track.addEventListener('play', pauseForInteraction, true);
 
   root.addEventListener('pointerenter', event => {
     if (event.pointerType !== 'mouse') return;
@@ -114,7 +181,9 @@ function initializeResearchSlides(root) {
     scheduleRotation();
   });
   root.addEventListener('pointerdown', event => {
-    if (event.pointerType !== 'mouse' && !toggle.contains(event.target)) pauseForInteraction();
+    if (event.pointerType === 'mouse' || toggle.contains(event.target)) return;
+    scriptedScroll = false;
+    pauseForInteraction();
   }, {passive: true});
   root.addEventListener('focusin', event => {
     if (event.target.matches(':focus-visible')) pauseForInteraction();
@@ -141,7 +210,7 @@ function initializeResearchSlides(root) {
     if (!Object.hasOwn(targets, event.key)) return;
     event.preventDefault();
     pauseForInteraction();
-    goToSlide(targets[event.key]);
+    goToManualSlide(targets[event.key]);
   });
 
   for (const link of document.querySelectorAll('[data-slide-link]')) {
@@ -198,6 +267,7 @@ function initializeResearchSlides(root) {
     if (!mouseDrag.active) {
       if (Math.abs(deltaX) < 8 || Math.abs(deltaX) <= Math.abs(event.clientY - mouseDrag.startY)) return;
       mouseDrag.active = true;
+      scriptedScroll = false;
       pauseForInteraction();
       track.setAttribute('data-dragging', '');
       track.setPointerCapture(event.pointerId);
@@ -216,12 +286,12 @@ function initializeResearchSlides(root) {
     const distance = track.scrollLeft - drag.startLeft;
     let index = nearestSlideIndex();
     if (index === drag.index && Math.abs(distance) >= Math.min(64, track.clientWidth * 0.18)) {
-      index = Math.max(0, Math.min(slides.length - 1, index + Math.sign(distance)));
+      index += Math.sign(distance);
     }
     suppressClick = event.type === 'pointerup';
     track.removeAttribute('data-dragging');
     if (track.hasPointerCapture(drag.pointerId)) track.releasePointerCapture(drag.pointerId);
-    goToSlide(index);
+    goToManualSlide(index);
   }
 
   window.addEventListener('pointerup', finishMouseDrag);
