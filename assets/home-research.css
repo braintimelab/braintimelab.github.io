@@ -165,14 +165,6 @@ body {
 .sketch-note-panel .figure-source {
   text-decoration: underline;
 }
-.research-credits {
-  margin-block: .6rem 0;
-  color: var(--muted);
-  font-size: .8rem;
-}
-.research-credits a {
-  text-decoration: underline;
-}
 .research-lettered-heading img {
   width: auto;
   max-width: 100%;

@@ -29,7 +29,6 @@ function initializeResearchSlides(root) {
   const noteDisclosure = root.parentElement?.querySelector('[data-slide-notes]');
   const noteSummary = noteDisclosure?.querySelector('summary');
   const slideNotes = noteDisclosure?.querySelectorAll('[data-slide-note]') ?? [];
-  const figureCredits = noteDisclosure?.querySelector('[data-figure-credits]');
   const {
     playLabel = 'Play slideshow',
     pauseLabel = 'Pause slideshow',
@@ -79,10 +78,6 @@ function initializeResearchSlides(root) {
     }
     const isSketch = currentSlide.id === 'mouse-sketch';
     noteSummary?.setAttribute('aria-label', isSketch ? sketchNoteLabel : figureNoteLabel);
-    if (figureCredits) {
-      if (isSketch && figureCredits.contains(document.activeElement)) noteSummary?.focus({preventScroll: true});
-      figureCredits.hidden = isSketch;
-    }
     if (announce) {
       const values = {
         current: index + 1,
