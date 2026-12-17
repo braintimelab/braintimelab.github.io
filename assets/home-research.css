@@ -54,7 +54,7 @@
   margin-bottom: 0;
 }
 .research-intro {
-  padding-block: var(--section-space) var(--content-space);
+  padding-block: var(--section-space) var(--nav-space);
 }
 .research-intro .eyebrow,
 .research-label .number,
@@ -64,7 +64,7 @@
 .research-intro h2 {
   font-size: calc(var(--title-size) * 1.06);
   text-wrap: balance;
-  margin-bottom: 18px;
+  margin-bottom: 10px;
 }
 .research-block {
   padding-block: var(--section-space);
@@ -120,7 +120,7 @@
     display: grid;
     grid-template-columns: auto auto;
     justify-content: start;
-    gap: 12px min(4vw, 18px);
+    column-gap: min(4vw, 18px);
   }
 }
 .tools-banner {
