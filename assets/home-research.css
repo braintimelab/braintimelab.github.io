@@ -141,6 +141,9 @@ body {
   min-block-size: 0;
   padding: 7px;
 }
+.research-slides[data-slides-ready] .research-slide-track:not([data-dragging]) .research-plate-image {
+  cursor: pointer;
+}
 .research-plate-image img {
   width: 100%;
   height: 100%;

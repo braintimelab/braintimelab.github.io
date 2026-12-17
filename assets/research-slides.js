@@ -287,6 +287,13 @@ function initializeResearchSlides(root) {
     event.preventDefault();
     event.stopImmediatePropagation();
   }, true);
+  track.addEventListener('click', event => {
+    if (event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const figure = event.target.closest('.research-plate-image');
+    if (!figure || !slides[activeIndex].contains(figure)) return;
+    pauseForInteraction();
+    goToManualSlide(activeIndex + 1);
+  });
 
   window.addEventListener('pointermove', event => {
     if (mouseDrag?.pointerId !== event.pointerId) return;
