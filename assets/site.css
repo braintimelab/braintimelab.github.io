@@ -39,7 +39,7 @@ h2 :is(strong, b) { font-weight: inherit; }
 h3 { font-size: 1.3rem; }
 
 .page-heading {
-  padding-block: var(--page-top) var(--content-space);
+  padding-block: min(var(--page-top), 44px) var(--content-space);
   border-bottom: 1px solid var(--line);
 }
 .page-heading h1 { margin-bottom: 20px; }
