@@ -135,6 +135,26 @@
   height: 100%;
   object-fit: contain;
 }
+.project-panel {
+  margin: 6px 0 0;
+  place-self: start center;
+  mix-blend-mode: multiply;
+}
+#emergence .project-panel {
+  width: min(100%, 390px);
+  aspect-ratio: 900 / 513;
+}
+#emergence .project-panel img + img {
+  margin-top: 4%;
+}
+#mood .project-panel {
+  width: min(100%, 258px);
+  aspect-ratio: 630 / 570;
+}
+:is(#emergence, #mood) .source-prose p {
+  margin-block: 12px 0;
+}
+#emergence .source-prose p:first-child { margin-top: 0; }
 .clock-animation {
   margin: 0;
   width: min(100%, 247px);
@@ -143,14 +163,14 @@
   mix-blend-mode: multiply;
 }
 @media (min-width: 851px) {
-  #circuits .research-grid {
+  :is(#circuits, #emergence, #mood) .research-grid {
     grid-template-rows: auto 1fr;
     row-gap: 12px;
   }
-  #circuits .research-label h2 {
+  :is(#circuits, #emergence, #mood) .research-label h2 {
     text-wrap: balance;
   }
-  #circuits .research-body {
+  :is(#circuits, #emergence, #mood) .research-body {
     grid-column: 2;
     grid-row: 1 / 3;
   }
