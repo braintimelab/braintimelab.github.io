@@ -1,8 +1,3 @@
-body {
-  --section-space: clamp(28px, 3.5vw, 44px);
-  --content-space: clamp(20px, 2.3vw, 30px);
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-}
 .sketch-open {
   position: absolute;
   inset: 0;
@@ -47,7 +42,7 @@ body {
 .home-hero .hero-inner {
   align-items: start;
   min-height: 0;
-  padding-block: clamp(36px, 4.5vw, 62px);
+  padding-block: var(--page-top);
 }
 .research-intro {
   padding-block: var(--section-space) var(--content-space);
@@ -75,20 +70,6 @@ body {
 }
 .tools-banner {
   margin-block: 0 var(--content-space);
-}
-.site-footer {
-  padding-top: var(--section-space);
-}
-.footer-main {
-  padding-bottom: var(--content-space);
-}
-.footer-note {
-  padding-block: 14px;
-}
-@media (max-width: 560px) {
-  .footer-links {
-    margin-top: var(--content-space);
-  }
 }
 .research-slides {
   position: relative;
@@ -174,7 +155,6 @@ body {
   margin-bottom: 9px;
   padding-inline-end: 32px;
   font-size: clamp(1rem, 4.6cqi, 1.24rem);
-  font-weight: 600;
   line-height: 1.24;
 }
 .research-plate-image {

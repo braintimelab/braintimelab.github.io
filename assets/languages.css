@@ -57,8 +57,6 @@
 .hero h1:lang(ja) b { white-space: nowrap; }
 .hero h1:lang(ja) br, .hero h1:lang(ko) br { display: inline; }
 :lang(ko):is(h1, h2, h3, p) { word-break: keep-all; overflow-wrap: anywhere; }
-html:not(:lang(en)) .poster-video-frame { max-width: 100%; }
-html:not(:lang(en)) a[href^="https://braintimelab.github.io/posters/"] { overflow-wrap: anywhere; }
 .hero-links span:empty { display: none; }
 
 @media (max-width: 1100px) {
@@ -76,6 +74,11 @@ html:not(:lang(en)) a[href^="https://braintimelab.github.io/posters/"] { overflo
     gap: 0;
     font-size: 0;
   }
+}
+
+@media (max-width: 380px) {
+  .header-inner:lang(en) .brand { gap: 7px; }
+  .header-inner:lang(en) .brand small { letter-spacing: normal; }
 }
 
 @media (max-width: 360px) {
