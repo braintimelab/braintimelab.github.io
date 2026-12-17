@@ -75,8 +75,53 @@
 .research-label h2 {
   margin-bottom: 0;
 }
+#societyTime .research-grid {
+  row-gap: 0;
+}
+#societyTime .research-body > :last-child {
+  margin-bottom: 0;
+}
+#societyTime .project-references {
+  margin-top: 18px;
+  color: var(--muted);
+}
+#societyTime .project-references strong {
+  display: block;
+  color: var(--ink);
+}
+#societyTime .project-references br:first-of-type {
+  display: none;
+}
 .research-figure {
   margin-top: var(--content-space);
+}
+#societyTime .research-figure,
+#societyTime .project-references {
+  grid-column: 2;
+}
+@media (max-width: 850px) {
+  #societyTime .research-label { margin-bottom: 16px; }
+  #societyTime .research-figure,
+  #societyTime .project-references { grid-column: 1; }
+}
+/* Keep the plots at least 536px wide when placed beneath the title. */
+@media (min-width: 1200px) {
+  #societyTime .research-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto 1fr;
+    column-gap: 48px;
+  }
+  #societyTime .research-body {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+  #societyTime .research-subtitle { text-wrap: balance; }
+  #societyTime .research-figure {
+    grid-column: 1;
+    grid-row: 2 / 4;
+    margin-top: 24px;
+  }
+  #societyTime .research-image img { padding: 0; }
 }
 .research-image {
   aspect-ratio: 1376 / 592;
