@@ -415,5 +415,35 @@ function initializeResearchSlides(root) {
   toggle.hidden = false;
 }
 
+// Native lazy loading can fetch both figures while the reader is still at the sketch.
+function observeResearchFigures() {
+  const pictures = document.querySelectorAll('template[data-deferred-picture]');
+
+  function showPicture(template) {
+    template.parentElement.replaceChildren(template.content);
+  }
+
+  if (!('IntersectionObserver' in window)) {
+    pictures.forEach(showPicture);
+    return;
+  }
+
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      observer.unobserve(entry.target);
+      const template = entry.target.querySelector('template[data-deferred-picture]');
+      if (template) showPicture(template);
+    }
+  }, {rootMargin: '80px 0px'});
+
+  for (const picture of pictures) observer.observe(picture.parentElement);
+  window.addEventListener('beforeprint', () => {
+    observer.disconnect();
+    document.querySelectorAll('template[data-deferred-picture]').forEach(showPicture);
+  }, {once: true});
+}
+
+observeResearchFigures();
 const researchSlides = document.querySelector('[data-research-slides]');
 if (researchSlides) initializeResearchSlides(researchSlides);

@@ -114,10 +114,14 @@ class LocalizedPage(HTMLParser):
         if self.page == 'publications.html' and 'li' in self.tags and 'strong' not in self.tags:
             for original, localized in self.publication_fields:
                 data = data.replace(original, localized)
-        elif home_heading and normalize(data) == ',':
-            data = self.copy.get('Home heading separator', data)
-        elif home_heading and normalize(data) in {'At', 'seconds.'}:
-            data = translation(data, self.copy).strip()
+        elif home_heading:
+            # Each language controls spacing around the lab name and the time unit.
+            key = normalize(data)
+            if key == ',':
+                key = 'Home heading separator'
+            elif key == '.':
+                key = 'Home heading ending'
+            data = self.copy.get(key, data)
         else:
             data = translation(data, self.copy)
         self.output.append(escape(data, quote=False))
