@@ -30,7 +30,7 @@ test('public pages have a complete local navigation and no remote executable res
  }
  const css=await readFile(resolve(root,'assets/site.css'),'utf8');assert(!/@import/.test(css));
 });
-test('every public page links to the same page in each language', async () => {
+test('every picker hides Hindi while all translated pages and alternate links remain', async () => {
  const url = (prefix, page) => '/' + (prefix + page).replace(/(^|\/)index\.html$/, '$1');
  for (const page of publicPages) {
   for (const {code, prefix} of languages) {
@@ -40,11 +40,12 @@ test('every public page links to the same page in each language', async () => {
    const picker = html.match(/<details class="language-picker">([\s\S]*?)<\/details>/)?.[1];
    assert(picker, prefix + page);
    const order = [...picker.matchAll(/hreflang="([^"]+)"/g)].map(match => match[1]);
-   assert.deepEqual(order, languages.map(item => item.code), prefix + page);
+   assert.deepEqual(order, languages.filter(item => item.code !== 'hi').map(item => item.code), prefix + page);
    for (const alternate of languages) {
     const current = code === alternate.code ? ' aria-current="page"' : '';
     const path = url(alternate.prefix, page);
-    assert(html.includes('<a href="' + path + '" lang="' + alternate.code + '" hreflang="' + alternate.code + '"' + current + '>' + alternate.label + '</a>'), prefix + page);
+    if (alternate.code === 'hi') assert(!picker.includes('href="' + path + '"'), prefix + page);
+    else assert(picker.includes('<a href="' + path + '" lang="' + alternate.code + '" hreflang="' + alternate.code + '"' + current + '>' + alternate.label + '</a>'), prefix + page);
     assert(html.includes('hreflang="' + alternate.code + '" href="https://braintimelab.github.io' + path + '"'));
    }
   }

@@ -20,6 +20,8 @@ LANGUAGES = {
     'hi': ('hi', 'हिन्दी'),
     'ta': ('ta', 'தமிழ்'),
 }
+# Keep these translations available by URL, but leave them out of the picker.
+UNLISTED_LANGUAGES = {'hi'}
 PUBLIC_PAGES = (
     'index.html', 'members.html', 'previous-members.html', 'publications.html',
     'lectures.html', 'resources.html', 'join.html', 'lab-notes-privacy.html',
@@ -192,6 +194,8 @@ def navigation(page, language, copy):
     label = escape(copy.get('Language', 'Language'), quote=True)
     items = []
     for code, (_, name) in LANGUAGES.items():
+        if code in UNLISTED_LANGUAGES:
+            continue
         current = ' aria-current="page"' if code == language else ''
         items.append(f'  <li><a href="{public_url(page, code)}" lang="{code}" hreflang="{code}"{current}>{name}</a></li>')
     return '\n'.join([
