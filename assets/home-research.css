@@ -167,6 +167,7 @@
     grid-template-rows: auto 1fr;
     row-gap: 12px;
   }
+  .project-panel { margin-top: 18px; }
   :is(#circuits, #emergence, #mood) .research-label h2 {
     text-wrap: balance;
   }
