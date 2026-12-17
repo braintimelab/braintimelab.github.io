@@ -455,7 +455,7 @@ async function publicLinks(){
 }
 test('only the homepages load the fast path in every language and Workspace entry paths are preserved',async()=>{
   const {linking,wired}=await publicLinks();
-  const prefixes=['','ja/','ko/','zh-tw/'];
+  const prefixes=['','zh-tw/','ja/','ko/','vi/','id/','hi/','ta/'];
   const publicPages=['index.html','join.html','lab-notes-privacy.html','lectures.html','members.html','posters/index.html','posters/sfn2026-byer/index.html','posters/sfn2026-truong/index.html','previous-members.html','publications.html','resources.html'];
   assert.deepEqual(wired,prefixes.map(prefix=>prefix+'index.html').sort());
   assert.deepEqual(linking,prefixes.flatMap(prefix=>publicPages.map(page=>prefix+page)).sort());

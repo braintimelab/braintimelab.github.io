@@ -9,6 +9,10 @@ const languages = [
  {code:'zh-TW', prefix:'zh-tw/', label:'繁體中文'},
  {code:'ja', prefix:'ja/', label:'日本語'},
  {code:'ko', prefix:'ko/', label:'한글'},
+ {code:'vi', prefix:'vi/', label:'Tiếng Việt'},
+ {code:'id', prefix:'id/', label:'Bahasa Indonesia'},
+ {code:'hi', prefix:'hi/', label:'हिन्दी'},
+ {code:'ta', prefix:'ta/', label:'தமிழ்'},
 ];
 const pages = [...languages.flatMap(({prefix}) => publicPages.map(page => prefix + page)), 'internal/index.html'];
 test('public pages have a complete local navigation and no remote executable resources',async()=>{
@@ -33,6 +37,10 @@ test('every public page links to the same page in each language', async () => {
    const html = await readFile(resolve(root, prefix + page), 'utf8');
    assert(html.includes('<html lang="' + code + '">'), prefix + page);
    assert(html.includes('<link rel="canonical" href="https://braintimelab.github.io' + url(prefix, page) + '">'));
+   const picker = html.match(/<details class="language-picker">([\s\S]*?)<\/details>/)?.[1];
+   assert(picker, prefix + page);
+   const order = [...picker.matchAll(/hreflang="([^"]+)"/g)].map(match => match[1]);
+   assert.deepEqual(order, languages.map(item => item.code), prefix + page);
    for (const alternate of languages) {
     const current = code === alternate.code ? ' aria-current="page"' : '';
     const path = url(alternate.prefix, page);

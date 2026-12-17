@@ -15,6 +15,10 @@ LANGUAGES = {
     'zh-TW': ('zh-tw', '繁體中文'),
     'ja': ('ja', '日本語'),
     'ko': ('ko', '한글'),
+    'vi': ('vi', 'Tiếng Việt'),
+    'id': ('id', 'Bahasa Indonesia'),
+    'hi': ('hi', 'हिन्दी'),
+    'ta': ('ta', 'தமிழ்'),
 }
 PUBLIC_PAGES = (
     'index.html', 'members.html', 'previous-members.html', 'publications.html',

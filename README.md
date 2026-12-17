@@ -51,7 +51,7 @@ Local previews can verify presentation and mocked authorization tests; username 
 
 ## Public site languages
 
-The English pages supply the structure and links for the Traditional Chinese (Taiwan), Japanese, and Korean editions. After editing public copy, update the matching entries in the three JSON files under `locales/` and run `python3 scripts/localize-site.py`. Commit the generated pages with the source edits. Use `python3 scripts/localize-site.py --check` to verify that the generated pages are current.
+The English pages supply the structure and links for the Traditional Chinese (Taiwan), Japanese, Korean, Vietnamese, Indonesian, Hindi, and Tamil editions. After editing public copy, update the matching entries in the JSON files under `locales/` and run `python3 scripts/localize-site.py`. Commit the generated pages with the source edits. Use `python3 scripts/localize-site.py --check` to verify that the generated pages are current.
 
 The localized pages share the original citation titles, downloads, and application entry points.
 

@@ -30,6 +30,8 @@
   z-index: 13;
   width: max-content;
   min-width: 150px;
+  max-height: calc(100dvh - 96px);
+  overflow-y: auto;
   margin: 0;
   padding: 6px;
   list-style: none;
@@ -37,6 +39,15 @@
   border: 1px solid var(--line);
   border-radius: 8px;
   box-shadow: 0 10px 28px #182a3726;
+}
+
+@media (max-height: 420px) and (min-width: 420px) {
+  .language-picker ul {
+    display: grid;
+    grid-template-rows: repeat(4, auto);
+    grid-auto-flow: column;
+    column-gap: 6px;
+  }
 }
 
 .language-picker a {
@@ -58,6 +69,25 @@
 .hero h1:lang(ja) br, .hero h1:lang(ko) br { display: inline; }
 :lang(ko):is(h1, h2, h3, p) { word-break: keep-all; overflow-wrap: anywhere; }
 
+/* Give long navigation labels room before the mobile menu takes over. */
+@media (min-width: 1101px) and (max-width: 1240px) {
+  :is(.header-inner, .site-nav):is(:lang(vi), :lang(id), :lang(ta)) { gap: 14px; }
+  .site-nav:is(:lang(vi), :lang(id), :lang(ta)) a { font-size: .9rem; }
+}
+
+:is(h1, h2, h3, .eyebrow):is(:lang(hi), :lang(ta)) {
+  letter-spacing: normal;
+  line-height: 1.3;
+}
+:is(h1, h2, h3):lang(ta) { overflow-wrap: anywhere; }
+@media (max-width: 460px) {
+  :root:lang(ta) { --title-size: min(2.08rem, 8vw); }
+  .research-slide h3:is(:lang(vi), :lang(id), :lang(hi), :lang(ta)) {
+    font-size: clamp(.875rem, 5cqi, 1rem);
+    margin-bottom: 4px;
+  }
+}
+
 @media (max-width: 1100px) {
   .header-inner:has(> .language-picker) { gap: 10px; }
   .header-inner:has(> .language-picker) .brand { margin-inline-end: auto; }
@@ -76,8 +106,8 @@
 }
 
 @media (max-width: 380px) {
-  .header-inner:lang(en) .brand { gap: 7px; }
-  .header-inner:lang(en) .brand small { letter-spacing: normal; }
+  .header-inner:is(:lang(en), :lang(vi), :lang(id), :lang(hi), :lang(ta)) .brand { gap: 7px; }
+  .header-inner:is(:lang(en), :lang(vi), :lang(id), :lang(hi), :lang(ta)) .brand small { letter-spacing: normal; }
 }
 
 @media (max-width: 360px) {
