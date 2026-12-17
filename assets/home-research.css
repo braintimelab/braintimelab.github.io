@@ -141,14 +141,14 @@
   mix-blend-mode: multiply;
 }
 #emergence .project-panel {
-  width: min(100%, 390px);
+  width: min(92%, 360px);
   aspect-ratio: 900 / 513;
 }
 #emergence .project-panel img + img {
   margin-top: 4%;
 }
 #mood .project-panel {
-  width: min(100%, 258px);
+  width: min(92%, 238px);
   aspect-ratio: 630 / 570;
 }
 :is(#emergence, #mood) .source-prose p {
