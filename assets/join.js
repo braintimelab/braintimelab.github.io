@@ -12,21 +12,25 @@
   const periods = {slow:25,reference:24,fast:23};
   const message = (name, fallback) => page.dataset?.[name] ?? fallback;
   const format = (text, values) => text.replace(/\{(\w+)\}/g, (_, key) => values[key]);
+  const locale = document.documentElement.lang;
+  const dayCount = new Intl.NumberFormat(locale, {maximumFractionDigits: 1});
+  const hourOffset = new Intl.NumberFormat(locale, {minimumFractionDigits: 1, maximumFractionDigits: 1});
   let paused = reduced.matches;
   let playing = false;
   let frame = 0;
   function render(days) {
     const hours = days * 24;
     clocks.forEach(clock => clock.setAttribute('transform', `rotate(${hours / periods[clock.dataset.clock] * 360} 80 80)`));
-    const elapsed = Number(days.toFixed(1));
-    const dayLabel = days === 1 ? message('dayCountOne', '{days} day') : message('dayCountMany', '{days} days');
+    const roundedDays = Number(days.toFixed(1));
+    const elapsed = dayCount.format(roundedDays);
+    const dayLabel = roundedDays === 1 ? message('dayCountOne', '{days} day') : message('dayCountMany', '{days} days');
     output.value = format(dayLabel, {days: elapsed});
     summary.textContent = days === 0
       ? message('summaryStart', 'All three clocks start at the same phase.')
       : format(message('summaryElapsed', 'At {days} days, the slower clock lags by {lag} hours; the faster clock leads by {lead} hours relative to the daily reference.'), {
           days: elapsed,
-          lag: (hours - hours * 24 / 25).toFixed(1),
-          lead: (hours * 24 / 23 - hours).toFixed(1),
+          lag: hourOffset.format(hours - hours * 24 / 25),
+          lead: hourOffset.format(hours * 24 / 23 - hours),
         });
   }
   function stop() {
