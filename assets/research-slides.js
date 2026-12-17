@@ -1,3 +1,59 @@
+function preserveResearchLanguageView(root, slides) {
+  const picker = document.querySelector('.language-picker');
+  const frame = root.closest('.hero-art');
+  if (!picker || !frame) return -1;
+
+  const transfer = new URLSearchParams(location.hash.slice(1));
+  const requestedIndex = slides.findIndex(slide => slide.id === transfer.get('research-slide'));
+  if (requestedIndex >= 0) {
+    const transferHash = location.hash;
+    const normalizeHash = () => requestAnimationFrame(() => {
+      if (location.hash !== transferHash) return;
+      const active = slides.find(slide => !slide.inert);
+      const clean = new URL(location.href);
+      clean.hash = active && active.id !== 'mouse-sketch' ? active.id : '';
+      history.replaceState(history.state, '', clean);
+    });
+    // Keep a non-target fragment through initial load so the browser won't jump to the slide.
+    if (document.readyState === 'complete') normalizeHash();
+    else window.addEventListener('load', normalizeHash, {once: true});
+
+    const scroll = Number(transfer.get('scroll'));
+    const offset = transfer.has('frame-top') ? Number(transfer.get('frame-top')) : NaN;
+    if (Number.isFinite(scroll) && scroll > 0) {
+      const frameTop = frame.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({top: Number.isFinite(offset) ? Math.max(0, frameTop - offset) : scroll, behavior: 'instant'});
+    }
+  }
+
+  picker.addEventListener('click', event => {
+    const link = event.target.closest('a[hreflang]');
+    if (!link || event.defaultPrevented || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (link.hasAttribute('aria-current')) {
+      event.preventDefault();
+      return;
+    }
+
+    const fragment = location.hash.slice(1);
+    if (fragment && !fragment.startsWith('research-slide=') && !root.contains(document.getElementById(fragment))) return;
+
+    const active = slides.find(slide => !slide.inert);
+    if (!active) return;
+    const target = new URL(link.href);
+    const scroll = Math.round(window.scrollY);
+    const state = new URLSearchParams({'research-slide': active.id, scroll: String(scroll)});
+    const bounds = frame.getBoundingClientRect();
+    if (scroll > 0 && bounds.bottom > 0 && bounds.top < window.innerHeight) {
+      state.set('frame-top', String(Math.round(bounds.top)));
+    }
+    target.hash = state.toString();
+    event.preventDefault();
+    window.location.assign(target.href);
+  });
+
+  return requestedIndex;
+}
+
 function initializeResearchSlides(root) {
   const track = root.querySelector('[data-slide-track]');
   const toggle = root.querySelector('[data-slide-toggle]');
@@ -351,7 +407,8 @@ function initializeResearchSlides(root) {
   }, {threshold: 0.5});
   viewObserver.observe(root);
 
-  const initialIndex = indexForId(location.hash.slice(1));
+  const languageIndex = preserveResearchLanguageView(root, slides);
+  const initialIndex = languageIndex >= 0 ? languageIndex : indexForId(location.hash.slice(1));
   goToSlide(Math.max(0, initialIndex), {behavior: 'instant', announce: false});
   setPlaying(!reducedMotion.matches && initialIndex <= 0 && !noteDisclosure?.open);
   root.setAttribute('data-slides-ready', '');
