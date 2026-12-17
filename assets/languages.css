@@ -76,8 +76,6 @@ html:not(:lang(en)) a[href^="https://braintimelab.github.io/posters/"] { overflo
     gap: 0;
     font-size: 0;
   }
-  .hero h1:lang(ja) { font-size: min(2.08rem, 7.4vw); }
-  .hero h1:lang(ko) { font-size: min(2.08rem, 8.6vw); }
 }
 
 @media (max-width: 360px) {
