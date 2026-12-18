@@ -473,6 +473,8 @@
   "{days} day": "{days}日",
   "{days} days": "{days}日",
   "At {days} days, the slower clock lags by {lag} hours; the faster clock leads by {lead} hours relative to the daily reference.": "{days}日たつと、24時間周期の時計に比べて、遅い時計は{lag}時間遅れ、速い時計は{lead}時間進みます。",
+  "Accepted 18 December 2026.": "2026年12月18日受理。",
+  "Publication name: bioRxiv preprint": "bioRxiv プレプリント",
   "Accepted 10 December 2026.": "2026年12月10日受理。",
   "Posted 3 December 2026.": "2026年12月3日公開。",
   "Posted 31 August 2026.": "2026年8月31日公開。",

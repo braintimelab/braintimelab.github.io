@@ -471,6 +471,8 @@
   "{days} day": "{days} दिन",
   "{days} days": "{days} दिन",
   "At {days} days, the slower clock lags by {lag} hours; the faster clock leads by {lead} hours relative to the daily reference.": "{days} दिन बाद मानक घड़ी की तुलना में धीमी घड़ी {lag} घंटे पीछे है और तेज़ घड़ी {lead} घंटे आगे।",
+  "Accepted 18 December 2026.": "18 दिसंबर 2026 को स्वीकृत।",
+  "Publication name: bioRxiv preprint": "bioRxiv प्रीप्रिंट",
   "Accepted 10 December 2026.": "10 दिसंबर 2026 को स्वीकृत।",
   "Posted 3 December 2026.": "3 दिसंबर 2026 को ऑनलाइन उपलब्ध कराया गया।",
   "Posted 31 August 2026.": "31 अगस्त 2026 को ऑनलाइन उपलब्ध कराया गया।",
