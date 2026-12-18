@@ -30,6 +30,27 @@ test('public pages have a complete local navigation and no remote executable res
  }
  const css=await readFile(resolve(root,'assets/site.css'),'utf8');assert(!/@import/.test(css));
 });
+test('public footers keep one email link and a localized X icon alongside GIMBC', async () => {
+ for (const {code, prefix} of languages) {
+  const copy = code === 'en' ? {} : JSON.parse(await readFile(resolve(root, 'locales', code + '.json'), 'utf8'));
+  const label = code === 'en' ? 'Braintime on X' : copy['Braintime on X'];
+  assert(label, code);
+  for (const page of publicPages) {
+   const html = await readFile(resolve(root, prefix + page), 'utf8');
+   const footer = html.match(/<footer class="site-footer">([\s\S]*?)<\/footer>/)?.[1];
+   assert(footer, prefix + page);
+   assert.equal((footer.match(/href="mailto:/g) || []).length, 1, prefix + page);
+   const links = footer.match(/<div class="footer-links">([\s\S]*?)<\/div>/)?.[1];
+   assert(links, prefix + page);
+   assert.deepEqual([...links.matchAll(/href="([^"]+)"/g)].map(m => m[1]),
+    ['http://gimbc.tmu.edu.tw', 'https://x.com/braintimelab'], prefix + page);
+   assert(links.includes('aria-label="' + label + '"'), prefix + page);
+   assert.match(links, /<svg\b[^>]*aria-hidden="true"/);
+   assert.equal(links.replace(/<[^>]+>/g, '').trim(), copy.GIMBC || 'GIMBC');
+   assert(footer.includes('href="#main"') && footer.includes('href="https://braintime.tmu.edu.tw/"'), prefix + page);
+  }
+ }
+});
 test('every picker hides Hindi while all translated pages and alternate links remain', async () => {
  const url = (prefix, page) => '/' + (prefix + page).replace(/(^|\/)index\.html$/, '$1');
  for (const page of publicPages) {
