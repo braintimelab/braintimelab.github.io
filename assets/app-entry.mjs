@@ -94,8 +94,8 @@ export function probeMain({fetchImpl,timeout=4000,signal=new AbortController().s
 const workspaceMessages={
   'zh-TW':['工作區','選擇伺服器','請選擇伺服器。Recovery 是唯讀備份。','正在開啟 Main。Recovery 是唯讀備份。','Main 無法使用，正在檢查唯讀備份 Recovery…','Main 和 Recovery 皆無法使用，正在開啟 Limited…'],
   ja:['ワークスペース','サーバーを選択','サーバーを選択してください。Recovery は読み取り専用のバックアップです。','Main を開いています。Recovery は読み取り専用のバックアップです。','Main に接続できません。読み取り専用の Recovery を確認中…','Main と Recovery に接続できません。Limited を開いています…'],
-  ko:['작업 공간','서버 선택','서버를 선택하세요. Recovery는 읽기 전용 백업입니다.','Main을 여는 중입니다. Recovery는 읽기 전용 백업입니다.','Main을 사용할 수 없습니다. 읽기 전용 백업인 Recovery를 확인 중입니다…','Main과 Recovery를 사용할 수 없습니다. Limited를 여는 중입니다…'],
-  vi:['Không gian làm việc','Chọn máy chủ','Chọn máy chủ. Recovery là bản sao lưu chỉ đọc.','Đang mở Main. Recovery là bản sao lưu chỉ đọc.','Không thể mở Main. Đang kiểm tra bản sao lưu chỉ đọc Recovery…','Main và Recovery không khả dụng. Đang mở Limited…'],
+  ko:['작업공간','서버 선택','서버를 선택하세요. Recovery는 읽기 전용 백업입니다.','Main을 여는 중입니다. Recovery는 읽기 전용 백업입니다.','Main을 사용할 수 없습니다. 읽기 전용 백업인 Recovery를 확인 중입니다…','Main과 Recovery를 사용할 수 없습니다. Limited를 여는 중입니다…'],
+  vi:['Góc làm việc','Chọn máy chủ','Chọn máy chủ. Recovery là bản sao lưu chỉ đọc.','Đang mở Main. Recovery là bản sao lưu chỉ đọc.','Không thể mở Main. Đang kiểm tra bản sao lưu chỉ đọc Recovery…','Main và Recovery không khả dụng. Đang mở Limited…'],
   id:['Ruang kerja','Pilih server','Pilih server. Recovery adalah cadangan hanya baca.','Membuka Main. Recovery adalah cadangan hanya baca.','Main tidak tersedia. Memeriksa cadangan hanya baca Recovery…','Main dan Recovery tidak tersedia. Membuka Limited…'],
   ta:['பணியிடம்','சேவையகத்தைத் தேர்ந்தெடுக்கவும்','சேவையகத்தைத் தேர்ந்தெடுக்கவும். Recovery என்பது படிக்க மட்டுமே அனுமதிக்கும் காப்பு நகல்.','Main திறக்கப்படுகிறது. Recovery என்பது படிக்க மட்டுமே அனுமதிக்கும் காப்பு நகல்.','Main கிடைக்கவில்லை. படிக்க மட்டுமே அனுமதிக்கும் Recovery சரிபார்க்கப்படுகிறது…','Main மற்றும் Recovery கிடைக்கவில்லை. Limited திறக்கப்படுகிறது…']
 };
