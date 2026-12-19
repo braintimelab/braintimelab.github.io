@@ -90,23 +90,42 @@ export function probeMain({fetchImpl,timeout=4000,signal=new AbortController().s
   return probe(MAIN,{fetchImpl,timeout,signal,now,validate:mainReady});
 }
 
+// Only Workspace receives a UI preference. App deep links retain their own routes.
+const workspaceMessages={
+  'zh-TW':['工作區','選擇伺服器','請選擇伺服器。Recovery 是唯讀備份。','正在開啟 Main。Recovery 是唯讀備份。','Main 無法使用，正在檢查唯讀備份 Recovery…','Main 和 Recovery 皆無法使用，正在開啟 Limited…'],
+  ja:['ワークスペース','サーバーを選択','サーバーを選択してください。Recovery は読み取り専用のバックアップです。','Main を開いています。Recovery は読み取り専用のバックアップです。','Main に接続できません。読み取り専用の Recovery を確認中…','Main と Recovery に接続できません。Limited を開いています…'],
+  ko:['작업 공간','서버 선택','서버를 선택하세요. Recovery는 읽기 전용 백업입니다.','Main을 여는 중입니다. Recovery는 읽기 전용 백업입니다.','Main을 사용할 수 없습니다. 읽기 전용 백업인 Recovery를 확인 중입니다…','Main과 Recovery를 사용할 수 없습니다. Limited를 여는 중입니다…'],
+  vi:['Không gian làm việc','Chọn máy chủ','Chọn máy chủ. Recovery là bản sao lưu chỉ đọc.','Đang mở Main. Recovery là bản sao lưu chỉ đọc.','Không thể mở Main. Đang kiểm tra bản sao lưu chỉ đọc Recovery…','Main và Recovery không khả dụng. Đang mở Limited…'],
+  id:['Ruang kerja','Pilih server','Pilih server. Recovery adalah cadangan hanya baca.','Membuka Main. Recovery adalah cadangan hanya baca.','Main tidak tersedia. Memeriksa cadangan hanya baca Recovery…','Main dan Recovery tidak tersedia. Membuka Limited…'],
+  ta:['பணியிடம்','சேவையகத்தைத் தேர்ந்தெடுக்கவும்','சேவையகத்தைத் தேர்ந்தெடுக்கவும். Recovery என்பது படிக்க மட்டுமே அனுமதிக்கும் காப்பு நகல்.','Main திறக்கப்படுகிறது. Recovery என்பது படிக்க மட்டுமே அனுமதிக்கும் காப்பு நகல்.','Main கிடைக்கவில்லை. படிக்க மட்டுமே அனுமதிக்கும் Recovery சரிபார்க்கப்படுகிறது…','Main மற்றும் Recovery கிடைக்கவில்லை. Limited திறக்கப்படுகிறது…']
+};
+
 export async function openApp({doc,location,fetchImpl,timeout=4000,now=Date.now}) {
   const nav=doc.querySelector('[data-workspace-servers]'), status=doc.getElementById('workspace-entry-status');
   if (!nav || !status) return;
   const app=Object.hasOwn(PATHS,doc.body?.dataset.appEntry) ? doc.body.dataset.appEntry : 'workspace';
   const links=destinations(app,location.hash);
+  const code=app==='workspace' && /^#lang\/([^/]+)$/.exec(location.hash)?.[1];
+  const messages=Object.hasOwn(workspaceMessages,code)?workspaceMessages[code]:null;
+  if(messages&&doc.documentElement){
+    doc.documentElement.lang=code;
+    const heading=doc.querySelector('main h1'),brand=doc.querySelector('main a.brand');
+    if(heading)heading.textContent=doc.title='Braintime '+messages[0];
+    if(brand)brand.href='/'+code.toLowerCase()+'/';
+    nav.setAttribute('aria-label',messages[1]);
+  }
   for (const [server,selector] of [['main','[data-main-entry]'],['recovery','[data-recovery-entry]'],['limited','[data-limited-entry]']]) {
     const link=nav.querySelector(selector); if(link) link.href=links[server];
   }
   const params=new URLSearchParams(location.search);
-  if (params.has('choose')) {status.textContent='Choose a server. Recovery is a read-only backup.';return;}
+  if (params.has('choose')) {status.textContent=messages?.[2]||'Choose a server. Recovery is a read-only backup.';return;}
   const requested=params.get('server');
   if (['main','recovery','limited'].includes(requested)) {location.replace(links[requested]);return;}
 
   const controller=new AbortController();
-  const manual=()=>{controller.abort();status.textContent='Choose a server. Recovery is a read-only backup.';};
+  const manual=()=>{controller.abort();status.textContent=messages?.[2]||'Choose a server. Recovery is a read-only backup.';};
   nav.addEventListener('click',manual,{once:true}); nav.addEventListener('focusin',manual,{once:true});
-  status.textContent='Opening Main. Recovery is a read-only backup.';
+  status.textContent=messages?.[3]||'Opening Main. Recovery is a read-only backup.';
   // Probe in parallel, prefer Main, and bound the entire decision to four seconds.
   const main=probeMain({fetchImpl,timeout,signal:controller.signal,now});
   const recovery=probe(RECOVERY,{fetchImpl,timeout,signal:controller.signal,now,validate:recoveryReady});
@@ -114,11 +133,11 @@ export async function openApp({doc,location,fetchImpl,timeout=4000,now=Date.now}
     const primary=await main;
     if(controller.signal.aborted)return;
     if(primary){location.replace(links.main);return;}
-    status.textContent='Main is unavailable. Checking the read-only Recovery backup…';
+    status.textContent=messages?.[4]||'Main is unavailable. Checking the read-only Recovery backup…';
     const backup=await recovery;
     if(controller.signal.aborted)return;
     if(backup){location.replace(links.recovery);return;}
-    status.textContent='Main and Recovery are unavailable. Opening Limited Workspace…';
+    status.textContent=messages?.[5]||'Main and Recovery are unavailable. Opening Limited Workspace…';
     location.replace(links.limited);
   } finally {
     controller.abort();nav.removeEventListener('click',manual);nav.removeEventListener('focusin',manual);

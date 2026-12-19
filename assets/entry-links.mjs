@@ -95,7 +95,9 @@ export function enhanceEntryLinks({doc, win, location, fetchImpl, permissions, l
   function busy(item) {
     clearTimer(rest); idle();
     item.link.setAttribute('aria-busy', 'true');
-    status.textContent = `Opening ${NAMES[item.app]}…`;
+    const lang=item.app==='workspace' && /^#lang\/([^/]+)$/.exec(item.hash)?.[1];
+    const opening={'zh-TW':'正在開啟工作區…',ja:'ワークスペースを開いています…',ko:'작업 공간 여는 중…',vi:'Đang mở không gian làm việc…',id:'Membuka ruang kerja…',ta:'பணியிடம் திறக்கப்படுகிறது…'};
+    status.textContent = Object.hasOwn(opening,lang)?opening[lang]:`Opening ${NAMES[item.app]}…`;
   }
   function intent() { region(); apply(); warm(); }
   // A hover counts once the pointer itself moves over the link: a link scrolled under a resting cursor is not intent.

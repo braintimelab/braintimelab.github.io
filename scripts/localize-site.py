@@ -266,6 +266,13 @@ def render_site(check):
                     # English word spaces also occur as nonbreaking spaces around emphasis.
                     html = re.sub(r'[ \u00a0]*(</?(?:em|strong|q)>)[ \u00a0]*', r'\1', html)
             result = with_chrome(html, page, language, copy)
+            # Workspace lives on another origin. Both entry pages forward safe
+            # fragments to the selected server. Preserve explicit deep links.
+            if language in UNLISTED_LANGUAGES:
+                result = re.sub(r'href="(/(?:workspace|internal)/)#lang/en"', r'href="\1"', result)
+            else:
+                result = re.sub(r'href="((?:(?:\.\./)*|/)(?:workspace|internal)/)(?:#lang/en)?"',
+                                lambda m: f'href="{m[1]}#lang/{language}"', result)
             destination = ROOT / LANGUAGES[language][0] / page
             if check:
                 if not destination.exists() or destination.read_text() != result:

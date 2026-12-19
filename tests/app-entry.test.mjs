@@ -436,7 +436,7 @@ test('the fast path sends no credentials and never touches cookies or browser st
 test('the homepage loads the fast path as a module, with its links and no inline script or style unchanged',async()=>{
   const home=await readFile(new URL('../index.html',import.meta.url),'utf8');
   assert.match(home,/<script type="module" src="assets\/entry-links\.mjs\?v=1"><\/script>/);
-  assert.equal([...home.matchAll(/href="\/workspace\/"/g)].length,3);
+  assert.equal([...home.matchAll(/href="\/workspace\/#lang\/en"/g)].length,2);
   assert.doesNotMatch(home,/<script(?![^>]*\bsrc=)[^>]*>|<style|\sstyle=|\son[a-z]+=/i);
 });
 // Pages whose links reach an app entry page or /internal/, and those that load the fast path for them.
@@ -482,4 +482,32 @@ test('every importer of app-entry.mjs uses one token, so a cached older copy nev
   for(const file of files)for(const match of (await readFile(new URL(file,root),'utf8')).matchAll(/app-entry\.mjs\?v=(\d+)/g))tokens.set(file,[...(tokens.get(file)||[]),match[1]]);
   assert.deepEqual([...tokens.keys()].sort(),['animals/index.html','assets/entry-links.mjs','boards/index.html','calculator/index.html','internal/workspace-entry.mjs','mouse-data/index.html','mouse/index.html','primers/index.html','reagents/index.html','workspace/index.html']);
   assert.deepEqual([...new Set([...tokens.values()].flat())],['3']);
+});
+
+test('each visible homepage locale survives the Workspace and internal gateways', async()=>{
+  const {linking}=await publicLinks();
+  const seen=new Set();
+  for(const page of linking){
+    const html=await readFile(new URL('../'+page,import.meta.url),'utf8');
+    const lang=html.match(/<html lang="([^"]+)"/)[1];
+    if(lang==='hi')continue;
+    const links=[...html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(m=>new URL(m[1],'https://braintimelab.github.io/'+page))
+      .filter(u=>u.origin==='https://braintimelab.github.io'&&/^\/(?:workspace|internal)\/$/.test(u.pathname));
+    for(const url of links){
+      assert.equal(url.hash,'#lang/'+lang,page);
+      seen.add(lang);
+      for(const target of ['main','recovery'])assert.equal(new URL(destinations('workspace',url.hash)[target]).hash,url.hash);
+    }
+  }
+  assert.deepEqual(seen,new Set(['en','zh-TW','ja','ko','id','vi','ta']));
+});
+
+test('the server choice follows a recognized Workspace locale only',async()=>{
+ for(const lang of ['en','zh-TW','ja','ko','vi','id','ta','bad','constructor']){
+  const f=fixture('workspace',{hash:'#lang/'+lang,search:'?choose'});
+  await run(f);
+  assert.equal(f.status.textContent.startsWith('Choose a server.'),['en','bad','constructor'].includes(lang));
+  const app=fixture('calculator',{hash:'#lang/'+lang,search:'?choose'});
+  await run(app);assert.match(app.status.textContent,/^Choose a server\./);
+ }
 });
