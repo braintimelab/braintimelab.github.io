@@ -36,6 +36,10 @@ jobs:
             for app in workspace labbook mouse reagents primers calculator; do
               base="https://$app.braintime.science"
               check "$base/" 'Braintime'
+              case "$app" in
+                mouse) check "$base/mouse-data/" 'Braintime Mouse Data' ;;
+                reagents|primers) check "$base/$app/" 'Braintime' ;;
+              esac
               check "$base/api/nas-auth/config" "\"origin\":\"$base\""
               check "$base/api/personal/pages" 'error' 401
             done
@@ -79,9 +83,17 @@ jobs:
                 await page.locator('main').waitFor();
               }
               console.log(host,new URL(page.url()).pathname,await page.title(),Date.now()-start,'ms',errors);
-              assert.equal(new URL(page.url()).hostname, host);
+              const url = new URL(page.url());
+              assert.equal(url.hostname, host);
+              const target = {mouse:'mouse-data',reagents:'reagents',primers:'primers'}[name];
+              if(target){
+                assert.equal(url.pathname, '/workspace/');
+                assert.equal(url.hash, '#open=braintime-'+target);
+                console.log('Workspace return destination verified for', target);
+              } else {
+                assert.equal(url.pathname, {workspace:'/workspace/',calculator:'/calculator/'}[name]||'/');
+              }
               if (errors.length) {
-                console.log(host, (await page.locator('body').innerText()).trim().slice(0,170));
                 process.exitCode=1;
               }
               await page.close();
