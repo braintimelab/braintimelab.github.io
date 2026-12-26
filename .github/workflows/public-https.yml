@@ -77,6 +77,16 @@ jobs:
           const browser = await chromium.launch({channel:'chrome'});
           try {
             const apps = ['workspace', 'labbook', 'mouse', 'reagents', 'primers', 'calculator'];
+            const checkCalculator = async page => {
+              const link=page.locator('#calculator-lab-sign-in');
+              await link.waitFor({timeout:15000});
+              assert.equal(await link.getAttribute('href'),'/workspace/#open=braintime-calculator');
+              assert.equal(await page.locator('#calculator-session-panel input[type=password]:visible').count(),0);
+              await page.locator('#bt-calculator-only summary').click();
+              await page.locator('#calculator-password:visible').waitFor({timeout:5000});
+              assert.equal(await link.isVisible(),false);
+              console.log('One lab sign-in and optional Calculator account confirmed');
+            };
             const visit = async name => {
               const page = await browser.newPage();
               const host = (name ? name+'.' : '')+'braintime.science';
@@ -101,6 +111,7 @@ jobs:
               const start = Date.now();
               await page.goto('https://'+host+'/',{waitUntil:'domcontentloaded',timeout:30000});
               if(name){
+                if(name==='calculator')await checkCalculator(page);
                 const field = page.locator('input[type=password]:visible').first();
                 await field.waitFor({timeout:15000}).catch(()=>errors.push('missing sign-in'));
                 if (!await field.isEnabled({timeout:2500}).catch(()=>false)) errors.push('disabled sign-in');
@@ -139,6 +150,29 @@ jobs:
               } else {
                 assert.equal(url.pathname, {workspace:'/workspace/',calculator:'/calculator/'}[name]||'/');
               }
+              if(name==='labbook'){
+                const choice=page.locator('#labbook-language');
+                assert.equal(await choice.locator('option').count(),7);
+                await choice.selectOption('zh-TW');
+                assert.equal(await page.locator('#login-submit').innerText(),'登入');
+                await choice.selectOption('en');
+                await page.locator('#bt-get-started summary').click();
+                assert.match(await page.locator('#bt-get-started a').getAttribute('href'),/^mailto:[^?]+[?]subject=.+setup/i);
+              }
+              if(name==='labbook'||url.pathname==='/workspace/'){
+                const reset=page.locator('details').filter({has:page.locator('#bt-copy')}).last();
+                await reset.locator('summary').first().click();
+                const address=reset.locator('.bt-address');
+                assert.ok(await address.isVisible());
+                assert.equal(await address.innerText(),new URL(await reset.locator('a[href^="mailto:"]').first().getAttribute('href')).pathname);
+                assert.ok(await reset.locator('#bt-copy').isVisible());
+                console.log(host,'setup help and visible reset address verified');
+              }
+              const missing=await page.goto('https://'+host+'/misspelt-public-page',{waitUntil:'domcontentloaded'});
+              assert.equal(missing.status(),404);
+              assert.equal(await page.locator('h1').innerText(),'Page not found');
+              assert.equal(await page.locator('a.primary').getAttribute('href'),name?'https://workspace.braintime.science/workspace/':'https://braintime.science/');
+              console.log(host,'missing page with working return address');
               if (errors.length) {
                 process.exitCode=1;
               }
@@ -164,6 +198,7 @@ jobs:
                 // Exercise the public document navigation for the link without signing in.
                 await page.evaluate(path=>location.assign(path),path);
                 await page.waitForURL('https://'+name+'.braintime.science/**',{timeout:20000});
+                if(name==='calculator')await checkCalculator(page);
                 await page.locator('input[type=password]:visible').first().waitFor({timeout:15000});
                 assert.equal(new URL(page.url()).hostname,name+'.braintime.science');
                 console.log('Mobile Workspace destination confirmed',page.url());
