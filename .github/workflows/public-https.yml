@@ -29,6 +29,12 @@ jobs:
           }
           if [[ "$SCOPE" != applications ]]; then
             check https://braintime.science/ 'Braintime Lab'
+            for path in '/' '/members.html?via=www'; do
+              next=$(curl -sS --max-time 25 --proto '=https' --output /dev/null --write-out '%{http_code} %{redirect_url}' "https://www.braintime.science$path")
+              echo "www$path $next"
+              test "$next" = "301 https://braintime.science$path"
+              check "https://www.braintime.science$path" 'Braintime'
+            done
             check https://braintime.science/members.html 'Braintime'
             check https://braintime.science/workspace/ 'Braintime Workspace'
           fi
