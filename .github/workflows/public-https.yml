@@ -37,6 +37,13 @@ jobs:
             done
             check https://braintime.science/members.html 'Braintime'
             check https://braintime.science/workspace/ 'Braintime Workspace'
+            for path in workspace internal internal/limited boards mouse-data mouse animals reagents primers calculator; do
+              check "https://braintime.science/$path/" 'Braintime'
+              if grep -Eiq 'data-recovery-entry|braintimedisk[.]tail[^/ ]+[.]ts[.]net' "$RUNNER_TEMP/response"; then
+                echo "Unexpected private recovery link at $path"
+                exit 1
+              fi
+            done
           fi
           if [[ "$SCOPE" != homepage ]]; then
             for app in workspace labbook mouse reagents primers calculator; do
@@ -50,6 +57,8 @@ jobs:
               check "$base/api/personal/pages" 'error' 401
             done
             check https://workspace.braintime.science/workspace/ 'Braintime Workspace'
+            check https://workspace.braintime.science/workspace/downloads/ 'Braintime-Workspace-'
+            check https://workspace.braintime.science/account/setup 'Braintime Workspace'
           fi
       - name: Open the public pages in Chrome without a lab session
         shell: bash
@@ -96,6 +105,15 @@ jobs:
               console.log(host,new URL(page.url()).pathname,await page.title(),Date.now()-start,'ms',errors);
               const url = new URL(page.url());
               assert.equal(url.hostname, host);
+              if (url.pathname === '/workspace/') {
+                const setup = page.locator('#sign-in-panel .registration-note a');
+                assert.ok(await setup.isVisible());
+                assert.match(await setup.getAttribute('href'), /^mailto:[^?]+[?]subject=.+setup/i);
+                assert.equal(await page.locator('[data-cloud-id="cloud2"]').count(),0);
+                assert.equal(await page.locator('a[href*=".ts.net:"]').count(),0);
+                assert.equal(await page.locator('.portal-downloads').getAttribute('href'), '/workspace/downloads/');
+                console.log(host,'setup request and public downloads available, no private server button');
+              }
               if(name && name!=='workspace'){
                 assert.deepEqual(lookups,['https://workspace.braintime.science/_braintime/start/'+name]);
                 console.log('Workspace session check returned to',url.host);

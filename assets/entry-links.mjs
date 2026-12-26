@@ -1,7 +1,7 @@
 // Public navigation only. Never read, copy or store a member session here.
 // While Main was verified moments ago, links to the app entry pages go straight to Main.
-// Otherwise they keep their entry page, which still decides Main -> Recovery -> Limited.
-const MAIN = 'https://braintimemain.tail933238.ts.net:10000'; // app-entry.mjs's Main (tested); warmed before it loads
+// Otherwise they keep their entry page, which still decides between Main and Limited.
+const MAIN = 'https://workspace.braintime.science'; // app-entry.mjs's Main (tested); warmed before it loads
 const APPS = Object.freeze({'/workspace/':'workspace','/boards/':'boards','/mouse-data/':'mouse-data','/reagents/':'reagents',
   '/primers/':'primers','/calculator/':'calculator','/internal/':'workspace', // /internal/ routes exactly like /workspace/
   '/mouse/':'mouse-data','/animals/':'mouse-data'}); // the short names route exactly like /mouse-data/ (same page)
@@ -28,7 +28,7 @@ async function allowed(permissions) {
   return true;
 }
 
-export function enhanceEntryLinks({doc, win, location, fetchImpl, permissions, load = () => import('./app-entry.mjs?v=3'),
+export function enhanceEntryLinks({doc, win, location, fetchImpl, permissions, load = () => import('./app-entry.mjs?v=4'),
   clock = () => performance.now(), now = Date.now, setTimer = setTimeout, clearTimer = clearTimeout, timeout = 4000}) {
   const items = [...doc.querySelectorAll('a[href]')].map(link => entryOf(link, doc.baseURI, location.origin)).filter(Boolean);
   if (!items.length) return 0;
