@@ -25,9 +25,9 @@ test('Workspace presents exactly four central apps with accessible names and des
 
 test('Primers is independent and precedes supporting calculators; qPCR stays with Primers',()=>{
  const primer=primary.find(([,a])=>a.includes('id="braintime-primers-tool"'))?.[2];assert.ok(primer);assert.match(primer,/>03<\/span>/);
- assert.match(primer,/id="open-braintime-primers"[^>]*href="https:\/\/braintimedisk\.tail933238\.ts\.net:10000\/primers\/"/);
+ assert.match(primer,/id="open-braintime-primers"[^>]*href="https:\/\/primers\.braintime\.science\/primers\/"/);
  assert.ok(primer.indexOf('/primers/#catalog')<primer.indexOf('/primers/#design'));
- assert.match(primer,/id="open-qpcr-calculator"[^>]*href="https:\/\/braintimedisk\.tail933238\.ts\.net:10000\/qpcr\/"/);
+ assert.match(primer,/id="open-qpcr-calculator"[^>]*href="https:\/\/primers\.braintime\.science\/qpcr\/"/);
  const calc=cards.find(([,a])=>a.includes('id="braintime-calculator-tool"'))?.[2];assert.ok(calc);assert.match(calc,/>04<\/span>/);assert.doesNotMatch(calc,/\/primers\/|open-qpcr-calculator/);
  assert.ok(html.indexOf('id="braintime-primers-tool"')<html.indexOf('id="support-heading"'));
  assert.ok(html.indexOf('id="support-heading"')<html.indexOf('id="braintime-calculator-tool"'));
@@ -38,7 +38,7 @@ test('Primers is independent and precedes supporting calculators; qPCR stays wit
 
 test('Disk is below Experiment sheet inside Boards and is not a standalone card',()=>{
  const board=primary[0][2];assert.ok(board.indexOf('Experiment sheet')<board.indexOf('https://braintimedisk.tw4.quickconnect.to'));
- assert.match(board,/href="https:\/\/braintimedisk\.tail933238\.ts\.net:10000\/"/);
+ assert.match(board,/href="https:\/\/labbook\.braintime\.science\/"/);
  assert.match(board,/data-member-document hidden href="https:\/\/docs\.google\.com\/spreadsheets/);
  assert.ok(!cards.some(([,a])=>a.includes('aria-label="BraintimeDisk"')));
  assert.equal((html.match(/href="https:\/\/braintimedisk.tw4.quickconnect.to"/g)||[]).length,1);
@@ -52,9 +52,10 @@ test('protocol documents remain member-gated and secondary; shortcuts preserve p
  assert.match(html,/<button id="retry-access"[^>]*type="button" hidden>Retry<\/button>/);
  for(const[tool,routes]of [['mouse-data',['cages','mice']],['reagents',['orders','inventory']]]){
   const card=primary.find(([,a])=>a.includes(`id="${tool==='mouse-data'?'mouse-data-tool':'reagents-tool'}"`))?.[2];assert.ok(card);
-  for(const route of routes)assert.match(card,new RegExp(`<a href="\\.\\./${tool}/#${route}" data-portal-tool="${tool}" data-route="${route}">`));
+  const path=tool==='mouse-data'?'../mouse-data/':'https://reagents.braintime.science/reagents/';
+  for(const route of routes)assert.ok(card.includes(`<a href="${path}#${route}" data-portal-tool="${tool}" data-route="${route}">`));
  }
- assert.doesNotMatch(html,/https:\/\/braintimemain\./,'this presentation update must not activate Main');
+ assert.doesNotMatch(html,/href=\"https:\/\/[^\"]+\.ts\.net/,'public navigation must avoid private addresses');
 });
 test('Primers sheet follows its shortcuts and uses the same initially-hidden member-document gate and Sheets link style',()=>{
  const primer=primary.find(([,a])=>a.includes('id="braintime-primers-tool"'))[2],sheet=primer.match(/<a class="tool-link" data-member-document hidden href="https:\/\/docs\.google\.com\/spreadsheets\/d\/1KVkAF8M9D8H1Mu_oidcavflEZY0pivAN2J2qBUlGlxo\/edit\?gid=33983260#gid=33983260"[^>]*>[\s\S]*?<\/a>/)?.[0];assert.ok(sheet);assert.match(sheet,/target="_blank" rel="noopener noreferrer"/);assert.match(sheet,/<img class="google-file-icon" src="\.\.\/assets\/icons\/google\/sheets\.svg" width="18" height="18" alt="Google Sheets">Primers sheet/);assert.match(sheet,/opens in a new tab/);assert.ok(primer.indexOf('Open Primers')<primer.indexOf(sheet));assert.ok(primer.indexOf(sheet)>primer.indexOf('class="tool-shortcuts"'));assert.equal((html.match(/1KVkAF8M9D8H1Mu_oidcavflEZY0pivAN2J2qBUlGlxo/g)||[]).length,1);

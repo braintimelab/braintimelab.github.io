@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 import vm from 'node:vm';
 import {openApp,mainReady,mainValidUntil,destinations,probeMain} from '../assets/app-entry.mjs';
 import {enhanceEntryLinks,FRESH,PATIENCE} from '../assets/entry-links.mjs';
-import {retainedAppEntry} from '../scripts/app-entry-preservation.mjs';
+import {retainedAppEntry,publicBoardsLink} from '../scripts/app-entry-preservation.mjs';
 
 const now=Date.parse('2026-11-08T00:00:00Z');
 const primary={format:'braintime-public-service-status-v2',deploymentId:'61af3893-f1cb-417c-8c7c-2b7cfb0a89fd',cloudId:'cloud1',mode:'primary',generation:'current-primary-generation',captureSha256:'a'.repeat(64),observedAt:new Date(now).toISOString(),service:'ready',authReady:true,dataReady:true,writable:true,acceptances:{identity:'b'.repeat(64),projection:'c'.repeat(64),service:'d'.repeat(64)}};
@@ -90,7 +90,14 @@ test('public entry pages have usable manual links and no legacy app startup or a
     assert(html.includes('data-app-entry="'+app+'"'),folder);assert.match(html,/data-main-entry>Main/);assert.doesNotMatch(html,/data-recovery-entry|\.ts\.net|Recovery/);assert.match(html,/data-limited-entry>Limited/);
     assert(!html.includes('app.js?'));assert(!/<input|<form/.test(html));assert.match(html,/assets\/app-entry.mjs\?v=4/);
   }
-  for(const app of ['mouse-data','reagents'])assert.match(await readFile(new URL('../'+app+'/legacy.html',import.meta.url),'utf8'),/app.js\?v=/);
+  for(const app of ['mouse-data','reagents']){
+    const html=await readFile(new URL('../'+app+'/legacy.html',import.meta.url),'utf8');
+    assert.match(html,/app.js\?v=/);
+    assert.ok(html.includes('href="https://labbook.braintime.science/"'));
+    assert.doesNotMatch(html,/<a\b[^>]*href="https:\/\/braintimedisk[^"]*\.ts\.net/);
+    const previous=html.replace('href="https://labbook.braintime.science/"','href="https://braintimedisk.tail933238.ts.net:10000/"');
+    assert.equal(publicBoardsLink(Buffer.from(previous)).toString(),html);
+  }
 });
 
 test('the already-installed legacy Mouse worker fetches the new gateway before a saved HTML shell',async()=>{

@@ -268,11 +268,11 @@ test('published page starts with tools hidden, accessible labels and a Reagents 
   assert.match(html, /role="status"/);
   const csp = html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)?.[1];
   assert(csp);
-  for (const directive of ["default-src 'none'", "script-src 'self'", "style-src 'self'", "img-src 'self'", "object-src 'none'", "base-uri 'self'", "form-action 'none'", 'connect-src https://njhetwortngnniyrhcfk.supabase.co']) assert(csp.includes(directive));
+  for (const directive of ["default-src 'none'", "script-src 'self'", "style-src 'self'", "img-src 'self'", "object-src 'none'", "base-uri 'self'", "form-action 'none'", 'connect-src https://workspace.braintime.science;']) assert(csp.includes(directive));
   assert(!csp.includes("'unsafe-inline'"));
   const reagentCard = [...html.matchAll(/<article class="tool-card"[\s\S]*?<\/article>/g)].map(match => match[0]).find(card => card.includes('<h3>Reagents</h3>'));
   assert(reagentCard);
-  assert.match(reagentCard, /id="open-reagents"[^>]+href="..\/reagents\/"/);
+  assert.match(reagentCard, /id="open-reagents"[^>]+href="https:\/\/reagents\.braintime\.science\/reagents\/"/);
   assert(!reagentCard.includes('aria-disabled'));
   assert(!html.includes('Coming soon'));
 });
@@ -282,7 +282,7 @@ test('Lab tools presents one service card per app without the cloud-links banner
   assert(!/id="cloud[12]-entry"|class="cloud-options"/.test(html));
   assert.match(html, /<h3>Braintime Boards<\/h3>/);
   assert.match(html, /id="lab-notes-tool"/);
-  assert.match(html, /href="https:\/\/braintimedisk\.tail933238\.ts\.net:10000\/">Open Boards /);
+  assert.match(html, /href="https:\/\/labbook\.braintime\.science\/">Open Boards /);
 });
 
 test('the portal and apps use the same maintained versioned store entrypoint', async () => {
@@ -301,7 +301,7 @@ test('the portal and apps use the same maintained versioned store entrypoint', a
   assert.match(shared, /export (?:async )?function verifyCloudMembership/);
   assert.match(shared, /export (?:async )?function subscribeVerifiedMembership/);
   const html = await readFile(new URL('../internal/index.html', import.meta.url), 'utf8');
-  assert.match(html, /portal\.js\?v=\d+/);
+  assert.match(html, /workspace-entry\.mjs\?v=\d+/);
 });
 
 test('opening Reagents independently rechecks live access and fails closed after revocation', async () => {
@@ -314,7 +314,7 @@ test('opening Reagents independently rechecks live access and fails closed after
   assert.deepEqual(f.navigation, []);
   permitted = true;
   await f.controller.openReagents();
-  assert.deepEqual(f.navigation, [{url: 'https://braintime.example/reagents/', replace: false}]);
+  assert.deepEqual(f.navigation, [{url: 'https://reagents.braintime.science/reagents/', replace: false}]);
   assert.equal(f.calls.filter(([action]) => action === 'verify').length, 3);
 });
 

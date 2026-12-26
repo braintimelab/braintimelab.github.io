@@ -165,7 +165,7 @@ test('shortcut navigation rechecks the current grant and rejects revoked or unsu
   assert.deepEqual(f.navigation, []);
   waiting = null; current = member({role: 'viewer', guestLevel: 'guest1', guestPermissions: {'reagents.inventory.read': true}});
   await f.controller.openReagents('inventory');
-  assert.deepEqual(f.navigation, [{url: 'https://braintime.example/reagents/#inventory', replace: false}]);
+  assert.deepEqual(f.navigation, [{url: 'https://reagents.braintime.science/reagents/#inventory', replace: false}]);
   assert.throws(() => f.controller.openMouseData('settings'), /supported lab tool/);
   assert.throws(() => f.controller.openReagents('inventory#settings'), /supported lab tool/);
 });

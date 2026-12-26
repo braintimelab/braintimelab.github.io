@@ -14,3 +14,11 @@ export async function retainedAppEntry(directory,app) {
     return bytes.includes(Buffer.from(`<body data-app-entry="${app}">`))?bytes:null;
   } catch(error) {if(error.code==='ENOENT')return null;throw error;}
 }
+
+/** Keep the Boards shortcut public when a Limited shell is refreshed. */
+export function publicBoardsLink(bytes) {
+  return Buffer.from(bytes.toString('utf8').replaceAll(
+    'href="https://braintimedisk.tail933238.ts.net:10000/"',
+    'href="https://labbook.braintime.science/"'
+  ));
+}

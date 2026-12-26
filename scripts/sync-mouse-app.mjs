@@ -4,7 +4,7 @@ import {resolve,dirname} from 'node:path';
 import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
-import {retainedAppEntry} from './app-entry-preservation.mjs';
+import {retainedAppEntry,publicBoardsLink} from './app-entry-preservation.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 if(!process.argv[2])throw new Error('Usage: node scripts/sync-mouse-app.mjs /path/to/colony-app');
 const source=resolve(process.argv[2]);
@@ -25,7 +25,10 @@ expected.sort();
 const oldListPath=resolve(root,'mouse-data-files.txt');let oldList=[];try{oldList=(await readFile(oldListPath,'utf8')).trim().split('\n');}catch(e){if(e.code!=='ENOENT')throw e;}
 for(const path of await files(output))if(!expected.includes(path)&&!oldList.includes(path))throw Error('Unexpected file in mouse-data: '+path);
 for(const path of oldList){if(!path||path.startsWith('/')||path.split('/').includes('..'))throw Error('Invalid previous public file list');if(!expected.includes(path))await rm(resolve(output,path),{force:true});}
-for(const path of expected){const dest=resolve(output,path);await mkdir(dirname(dest),{recursive:true});if(entry&&path==='index.html')continue;await copyFile(resolve(temp,'_site',entry&&path==='legacy.html'?'index.html':path),dest);}
+for(const path of expected){const dest=resolve(output,path);await mkdir(dirname(dest),{recursive:true});if(entry&&path==='index.html')continue;
+  if(entry&&path==='legacy.html')await writeFile(dest,publicBoardsLink(await readFile(resolve(temp,'_site','index.html'))));
+  else await copyFile(resolve(temp,'_site',path),dest);
+}
 await writeFile(oldListPath,expected.join('\n')+'\n');
 console.log(`Updated mouse-data with ${expected.length} approved assets. Review and test before committing.`);
 console.log(`Reviewed standalone package: ${resolve(temp,'_site')}`);

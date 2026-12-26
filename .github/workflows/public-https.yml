@@ -44,6 +44,10 @@ jobs:
                 exit 1
               fi
             done
+            for path in mouse-data/legacy.html reagents/legacy.html; do
+              check "https://braintime.science/$path" 'href="https://labbook.braintime.science/"'
+            done
+            check https://braintime.science/qpcr-calculator/ 'href="https://primers.braintime.science/qpcr/"'
           fi
           if [[ "$SCOPE" != homepage ]]; then
             for app in workspace labbook mouse reagents primers calculator; do
@@ -59,6 +63,7 @@ jobs:
             check https://workspace.braintime.science/workspace/ 'Braintime Workspace'
             check https://workspace.braintime.science/workspace/downloads/ 'Braintime-Workspace-'
             check https://workspace.braintime.science/account/setup 'Braintime Workspace'
+            check https://primers.braintime.science/qpcr/ 'Braintime qPCR Calculator'
           fi
       - name: Open the public pages in Chrome without a lab session
         shell: bash
@@ -103,6 +108,14 @@ jobs:
                 await page.locator('main').waitFor();
               }
               console.log(host,new URL(page.url()).pathname,await page.title(),Date.now()-start,'ms',errors);
+              const timing = await page.evaluate(() => {
+                const n = performance.getEntriesByType('navigation')[0];
+                if (!n) return null;
+                const session = performance.getEntriesByType('resource').find(e => new URL(e.name).pathname==='/api/nas-auth/session');
+                return [n.requestStart,n.responseStart,n.responseEnd,session?.startTime,session?.responseEnd]
+                  .map(value => value==null ? null : Math.round(value));
+              });
+              console.log(host, 'navigation request, first byte, last byte, session start and end (ms)', JSON.stringify(timing));
               const url = new URL(page.url());
               assert.equal(url.hostname, host);
               if (url.pathname === '/workspace/') {

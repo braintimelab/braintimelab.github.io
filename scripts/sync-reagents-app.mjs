@@ -2,7 +2,7 @@
 import {readFile,writeFile,readdir,lstat,realpath,mkdir} from 'node:fs/promises';
 import {resolve,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {retainedAppEntry} from './app-entry-preservation.mjs';
+import {retainedAppEntry,publicBoardsLink} from './app-entry-preservation.mjs';
 
 export const REAGENTS_PUBLIC_FILES = Object.freeze([
   'app.js', 'index.html', 'inventory-export.js', 'manifest.webmanifest', 'model.js', 'orders.js', 'styles.css', 'table-sort.js', 'usage.js'
@@ -53,7 +53,7 @@ export async function syncReagentsApp({source,destinationRoot=defaultRoot}) {
     assets.set(name,bytes);
   }
   const entry=await retainedAppEntry(output,'reagents');
-  if(entry){assets.set('legacy.html',assets.get('index.html'));assets.set('index.html',entry);}
+  if(entry){assets.set('legacy.html',publicBoardsLink(assets.get('index.html')));assets.set('index.html',entry);}
   const publicFiles=[...assets.keys()].sort();
   try {
     await ordinary(output,'directory');

@@ -5,9 +5,9 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
-const canonical='https://braintimedisk.tail933238.ts.net:10000/qpcr/';
+const canonical='https://primers.braintime.science/qpcr/';
 // A public-only release checkout keeps NAS sources in the enclosing workspace.
-const sourceRoot=await (async()=>{for(const relative of ['../../','../../../../']){const candidate=new URL(relative,import.meta.url);try{if((await stat(new URL('braintime-lab-notes/public/qpcr.html',candidate))).isFile())return candidate;}catch{}}throw Error('The maintained NAS qPCR source is unavailable to this check.');})();
+const sourceRoot=await (async()=>{for(const relative of ['../../','../../../../','../../../../../../']){const candidate=new URL(relative,import.meta.url);try{if((await stat(new URL('braintime-lab-notes/public/qpcr.html',candidate))).isFile())return candidate;}catch{}}throw Error('The maintained NAS qPCR source is unavailable to this check.');})();
 
 test('retired qPCR entry is a static moved notice with no executable legacy assets or automatic forwarding',async()=>{
   const directory=path.join(root,'qpcr-calculator');
@@ -32,7 +32,7 @@ test('retired qPCR entry is a static moved notice with no executable legacy asse
 
 test('Lab tools and the current qPCR source retain the NAS calculator and its 96-well designer',async()=>{
   const portal=await readFile(path.join(root,'internal/index.html'),'utf8');
-  assert.match(portal,/id="open-qpcr-calculator"[^>]*href="https:\/\/braintimedisk\.tail933238\.ts\.net:10000\/qpcr\/"/);
+  assert.match(portal,/id="open-qpcr-calculator"[^>]*href="https:\/\/primers\.braintime\.science\/qpcr\/"/);
   const current=await readFile(new URL('braintime-lab-notes/public/qpcr.html',sourceRoot),'utf8');
   assert.match(current,/data-tab="plate"/);
   assert.match(current,/id="plate-print"/);
