@@ -61,6 +61,11 @@ jobs:
               const page = await browser.newPage();
               const host = (name ? name+'.' : '')+'braintime.science';
               const errors = [];
+              const lookups = [];
+              page.on('request', req => {
+                const u=new URL(req.url());
+                if(req.isNavigationRequest() && u.pathname.startsWith('/_braintime/start/')) lookups.push(u.href);
+              });
               page.on('pageerror', err => errors.push(err.name));
               page.on('console', msg => {
                 if (/Refused to execute|violates the following Content Security Policy/i.test(msg.text())) {
@@ -85,6 +90,10 @@ jobs:
               console.log(host,new URL(page.url()).pathname,await page.title(),Date.now()-start,'ms',errors);
               const url = new URL(page.url());
               assert.equal(url.hostname, host);
+              if(name && name!=='workspace'){
+                assert.deepEqual(lookups,['https://workspace.braintime.science/_braintime/start/'+name]);
+                console.log('Workspace session check returned to',url.host);
+              }
               const target = {mouse:'mouse-data',reagents:'reagents',primers:'primers'}[name];
               if(target){
                 assert.equal(url.pathname, '/workspace/');
@@ -111,6 +120,18 @@ jobs:
               await page.waitForURL('https://workspace.braintime.science/workspace/**',{timeout:20000});
               await page.locator('input[type=password]:visible').first().waitFor({timeout:15000});
               console.log('Mobile homepage to Workspace confirmed');
+              const launches = await page.locator('a.launch').evaluateAll(items=>items.map(a=>a.getAttribute('href')));
+              const routes = {labbook:'/',mouse:'/mouse-data/',reagents:'/reagents/',primers:'/primers/',calculator:'/calculator/'};
+              for(const [name,path] of Object.entries(routes)){
+                assert.ok(launches.includes(path));
+                // Exercise the public document navigation for the link without signing in.
+                await page.evaluate(path=>location.assign(path),path);
+                await page.waitForURL('https://'+name+'.braintime.science/**',{timeout:20000});
+                await page.locator('input[type=password]:visible').first().waitFor({timeout:15000});
+                assert.equal(new URL(page.url()).hostname,name+'.braintime.science');
+                console.log('Mobile Workspace destination confirmed',page.url());
+                await page.goto('https://workspace.braintime.science/workspace/',{waitUntil:'domcontentloaded'});
+              }
               await page.close();
             }
           } finally { await browser.close(); }
