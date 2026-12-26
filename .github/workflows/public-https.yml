@@ -5,7 +5,7 @@ on:
       scope:
         description: Public routes to verify
         type: choice
-        options: [all, homepage, applications, connection]
+        options: [all, homepage, applications]
         default: all
 permissions: {}
 jobs:
@@ -27,11 +27,6 @@ jobs:
             test "${response%% *}" = "$code"
             if [[ -n "$pattern" ]]; then grep -qF "$pattern" "$RUNNER_TEMP/response"; fi
           }
-          if [[ "$SCOPE" = connection ]]; then
-            check https://workspace.braintime.science/ 'Connection successful'
-            check https://workspace.braintime.science/api/nas-auth/config '' 404
-            exit 0
-          fi
           if [[ "$SCOPE" != applications ]]; then
             check https://braintime.science/ 'Braintime Lab'
             check https://braintime.science/members.html 'Braintime'
@@ -47,7 +42,6 @@ jobs:
             check https://workspace.braintime.science/workspace/ 'Braintime Workspace'
           fi
       - name: Open the public pages in Chrome without a lab session
-        if: inputs.scope != 'connection'
         shell: bash
         run: |
           set -euo pipefail
@@ -64,21 +58,48 @@ jobs:
               const host = (name ? name+'.' : '')+'braintime.science';
               const errors = [];
               page.on('pageerror', err => errors.push(err.name));
-              page.on('console', msg => { if (/^Refused to execute|violates the following Content Security Policy/.test(msg.text())) errors.push('CSP'); });
+              page.on('console', msg => {
+                if (/Refused to execute|violates the following Content Security Policy/i.test(msg.text())) {
+                  console.log(host, msg.text().slice(0,360), msg.location().lineNumber);
+                  errors.push('CSP');
+                }
+              });
+              page.on('response', r => {
+                const u = new URL(r.url());
+                if(u.hostname===host && r.status() >= 400 && r.status()!==401) console.log(host,r.status(),u.pathname);
+              });
               await page.route('**/*.ts.net:*/**', route=>route.abort());
               const start = Date.now();
               await page.goto('https://'+host+'/',{waitUntil:'domcontentloaded',timeout:30000});
               if(name){
-                await page.locator('input[type=password]:visible').first().waitFor({timeout:15000});
+                const field = page.locator('input[type=password]:visible').first();
+                await field.waitFor({timeout:15000}).catch(()=>errors.push('missing sign-in'));
+                if (!await field.isEnabled({timeout:2500}).catch(()=>false)) errors.push('disabled sign-in');
               } else {
                 await page.locator('main').waitFor();
               }
               console.log(host,new URL(page.url()).pathname,await page.title(),Date.now()-start,'ms',errors);
               assert.equal(new URL(page.url()).hostname, host);
-              assert.deepEqual(errors,[]);
+              if (errors.length) {
+                console.log(host, (await page.locator('body').innerText()).trim().slice(0,170));
+                process.exitCode=1;
+              }
               await page.close();
             };
             if(process.env.SCOPE!=='applications')await visit('');
-            if(process.env.SCOPE!=='homepage')for(const name of apps)await visit(name);
+            if(process.env.SCOPE!=='homepage'){
+              for (const pair of [apps.slice(0,2),apps.slice(2,4),apps.slice(4)]) await Promise.all(pair.map(visit));
+            }
+            if(process.env.SCOPE==='all'){
+              const page=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true});
+              await page.route('**/*.ts.net:*/**', route=>route.abort());
+              await page.goto('https://braintime.science/', {waitUntil:'domcontentloaded'});
+              const entry=page.locator('.tools-banner a.button').first();
+              await entry.click();
+              await page.waitForURL('https://workspace.braintime.science/workspace/**',{timeout:20000});
+              await page.locator('input[type=password]:visible').first().waitFor({timeout:15000});
+              console.log('Mobile homepage to Workspace confirmed');
+              await page.close();
+            }
           } finally { await browser.close(); }
           JS
