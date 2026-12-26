@@ -1,0 +1,84 @@
+name: Public HTTPS
+on:
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: Public routes to verify
+        type: choice
+        options: [all, homepage, applications, connection]
+        default: all
+permissions: {}
+jobs:
+  outside-network:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SCOPE: ${{ inputs.scope }}
+    steps:
+      - name: Verify public TLS and routes without lab credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          check() {
+            local url=$1 pattern=$2 code=${3:-200}
+            local response
+            response=$(curl --silent --show-error --max-time 20 --location --max-redirs 5 --proto '=https' --output "$RUNNER_TEMP/response" --write-out '%{http_code} %{time_starttransfer}s %{url_effective}' "$url")
+            echo "$response"
+            test "${response%% *}" = "$code"
+            if [[ -n "$pattern" ]]; then grep -qF "$pattern" "$RUNNER_TEMP/response"; fi
+          }
+          if [[ "$SCOPE" = connection ]]; then
+            check https://workspace.braintime.science/ 'Connection successful'
+            check https://workspace.braintime.science/api/nas-auth/config '' 404
+            exit 0
+          fi
+          if [[ "$SCOPE" != applications ]]; then
+            check https://braintime.science/ 'Braintime Lab'
+            check https://braintime.science/members.html 'Braintime'
+            check https://braintime.science/workspace/ 'Braintime Workspace'
+          fi
+          if [[ "$SCOPE" != homepage ]]; then
+            for app in workspace labbook mouse reagents primers calculator; do
+              base="https://$app.braintime.science"
+              check "$base/" 'Braintime'
+              check "$base/api/nas-auth/config" "\"origin\":\"$base\""
+              check "$base/api/personal/pages" 'error' 401
+            done
+            check https://workspace.braintime.science/workspace/ 'Braintime Workspace'
+          fi
+      - name: Open the public pages in Chrome without a lab session
+        if: inputs.scope != 'connection'
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          npm install --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
+          node --input-type=module <<'JS'
+          import {chromium} from 'playwright-core';
+          import assert from 'node:assert/strict';
+          const browser = await chromium.launch({channel:'chrome'});
+          try {
+            const apps = ['workspace', 'labbook', 'mouse', 'reagents', 'primers', 'calculator'];
+            const visit = async name => {
+              const page = await browser.newPage();
+              const host = (name ? name+'.' : '')+'braintime.science';
+              const errors = [];
+              page.on('pageerror', err => errors.push(err.name));
+              page.on('console', msg => { if (/^Refused to execute|violates the following Content Security Policy/.test(msg.text())) errors.push('CSP'); });
+              await page.route('**/*.ts.net:*/**', route=>route.abort());
+              const start = Date.now();
+              await page.goto('https://'+host+'/',{waitUntil:'domcontentloaded',timeout:30000});
+              if(name){
+                await page.locator('input[type=password]:visible').first().waitFor({timeout:15000});
+              } else {
+                await page.locator('main').waitFor();
+              }
+              console.log(host,new URL(page.url()).pathname,await page.title(),Date.now()-start,'ms',errors);
+              assert.equal(new URL(page.url()).hostname, host);
+              assert.deepEqual(errors,[]);
+              await page.close();
+            };
+            if(process.env.SCOPE!=='applications')await visit('');
+            if(process.env.SCOPE!=='homepage')for(const name of apps)await visit(name);
+          } finally { await browser.close(); }
+          JS
