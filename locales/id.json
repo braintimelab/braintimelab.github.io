@@ -514,9 +514,14 @@
   "Plan circadian sampling, convert between ZT and clock time, or calculate dilutions and molarity.": "Jadwalkan pengambilan sampel sirkadian, konversikan ZT dan waktu jam, atau hitung pengenceran dan molaritas.",
   "Open calculator": "Buka kalkulator",
   "Runs in your browser. No sign-in required.": "Berjalan di peramban tanpa perlu masuk.",
-  "SCN slice culture and luciferase recording": "Kultur irisan SCN dan perekaman sinyal lusiferase",
   "Co-culture of the choroid plexus and SCN": "Kokultur pleksus koroid dan SCN",
   "Bioluminescence imaging of tissue explants": "Pencitraan bioluminesensi eksplan jaringan",
-  "Published protocol": "Protokol terbitan",
-  "Research article": "Artikel penelitian"
+  "Research article": "Artikel penelitian",
+  "SCN culture, Bmal1-ELuc imaging and rhythm analysis": "Kultur SCN, pencitraan Bmal1-ELuc dan analisis ritme",
+  "Raw image": "Citra asli",
+  "Phase clusters": "Klaster fase",
+  "View full analysis": "Lihat analisis lengkap",
+  "The left image shows one frame. The map groups regions by the timing of their rhythms after detrending and normalizing the full recording.": "Gambar kiri menunjukkan satu bingkai. Peta kanan mengelompokkan wilayah menurut fase ritmenya setelah tren dihilangkan dan sinyal dinormalisasi di seluruh rekaman.",
+  "Close": "Tutup",
+  "Each grid square yields a time series. After detrending and normalization, regions with similar rhythms form the leading, middle and lagging clusters.": "Setiap petak menghasilkan deret waktu. Setelah tren dihilangkan dan data dinormalisasi, wilayah dengan ritme serupa membentuk klaster fase awal, tengah, dan akhir."
 }

@@ -514,9 +514,14 @@
   "Plan circadian sampling, convert between ZT and clock time, or calculate dilutions and molarity.": "일주기 리듬 시료 채취 일정을 짜고, ZT와 시각을 서로 변환하거나 희석과 몰 농도를 계산할 수 있습니다.",
   "Open calculator": "계산기 열기",
   "Runs in your browser. No sign-in required.": "로그인 없이 브라우저에서 계산합니다.",
-  "SCN slice culture and luciferase recording": "시교차상핵(SCN) 절편 배양과 루시페라아제 발광 기록",
   "Co-culture of the choroid plexus and SCN": "맥락얼기와 시교차상핵의 공동 배양",
   "Bioluminescence imaging of tissue explants": "조직 절편의 생물 발광 이미징",
-  "Published protocol": "발표된 프로토콜",
-  "Research article": "연구 논문"
+  "Research article": "연구 논문",
+  "SCN culture, Bmal1-ELuc imaging and rhythm analysis": "시교차상핵(SCN) 배양, Bmal1-ELuc 영상과 리듬 분석",
+  "Raw image": "원본 영상",
+  "Phase clusters": "위상 군집",
+  "View full analysis": "전체 분석 보기",
+  "The left image shows one frame. The map groups regions by the timing of their rhythms after detrending and normalizing the full recording.": "왼쪽은 한 시점의 영상입니다. 오른쪽은 전체 기록에서 각 영역의 추세를 제거하고 정규화한 뒤 리듬의 위상에 따라 분류한 지도입니다.",
+  "Close": "닫기",
+  "Each grid square yields a time series. After detrending and normalization, regions with similar rhythms form the leading, middle and lagging clusters.": "각 격자에서 시계열을 얻습니다. 추세를 제거하고 정규화한 뒤 리듬의 유사성에 따라 위상이 앞선 군집, 중간 군집, 뒤처진 군집으로 나눕니다."
 }

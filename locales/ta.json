@@ -514,9 +514,14 @@
   "Plan circadian sampling, convert between ZT and clock time, or calculate dilutions and molarity.": "நாள்சுழற்சிக்கு ஏற்ப மாதிரி எடுக்கும் நேரத்தைத் திட்டமிடலாம், ZT நேரத்தையும் கடிகார நேரத்தையும் ஒன்றிலிருந்து மற்றொன்றுக்கு மாற்றலாம். நீர்த்தலையும் மோலார் செறிவையும் கணக்கிடலாம்.",
   "Open calculator": "கணிப்பானைத் திறக்கவும்",
   "Runs in your browser. No sign-in required.": "உலாவியிலேயே இயங்கும். உள்நுழையத் தேவையில்லை.",
-  "SCN slice culture and luciferase recording": "SCN திசுத் துண்டு வளர்ப்பும் லூசிஃபரேஸ் ஒளிப்பதிவும்",
   "Co-culture of the choroid plexus and SCN": "கோராய்டு பிளெக்சஸ் மற்றும் SCN இணை வளர்ப்பு",
   "Bioluminescence imaging of tissue explants": "வளர்க்கப்பட்ட திசுத் துண்டுகளின் உயிரொளிப் படமெடுப்பு",
-  "Published protocol": "வெளியிடப்பட்ட செய்முறை",
-  "Research article": "ஆய்வுக் கட்டுரை"
+  "Research article": "ஆய்வுக் கட்டுரை",
+  "SCN culture, Bmal1-ELuc imaging and rhythm analysis": "SCN வளர்ப்பு, Bmal1-ELuc படமெடுப்பும் தாளப் பகுப்பாய்வும்",
+  "Raw image": "மூலப் படம்",
+  "Phase clusters": "கட்டக் குழுக்கள்",
+  "View full analysis": "முழுப் பகுப்பாய்வைப் பார்க்கவும்",
+  "The left image shows one frame. The map groups regions by the timing of their rhythms after detrending and normalizing the full recording.": "இடப்புறத்தில் ஒரு நேரத்தில் எடுத்த படம் உள்ளது. முழுப் பதிவிலும் உள்ள போக்கை நீக்கிச் சமனாக்கிய பின், தாளத்தின் கட்டத்தைப் பொறுத்துப் பகுதிகளை வலப்புற வரைபடம் தொகுக்கிறது.",
+  "Close": "மூடு",
+  "Each grid square yields a time series. After detrending and normalization, regions with similar rhythms form the leading, middle and lagging clusters.": "ஒவ்வொரு கட்டத்திலிருந்தும் ஒரு காலத்தொடர் கிடைக்கிறது. போக்கை நீக்கிச் சமனாக்கியபின் ஒத்த தாளமுள்ள பகுதிகள் அவற்றின் கட்டத்தின் அடிப்படையில் முன்னணி, நடுநிலை, பின்தங்கிய குழுக்களாக அமைகின்றன."
 }

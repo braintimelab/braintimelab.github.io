@@ -514,9 +514,14 @@
   "Plan circadian sampling, convert between ZT and clock time, or calculate dilutions and molarity.": "सर्केडियन नमूनों का समय तय करें, ZT और घड़ी के समय को एक-दूसरे में बदलें या तनुकरण और मोलरता की गणना करें।",
   "Open calculator": "कैलकुलेटर खोलें",
   "Runs in your browser. No sign-in required.": "गणना ब्राउज़र में ही होती है। साइन इन की ज़रूरत नहीं है।",
-  "SCN slice culture and luciferase recording": "SCN स्लाइस का संवर्धन और लूसिफ़रेज़ संकेतों की रिकॉर्डिंग",
   "Co-culture of the choroid plexus and SCN": "कोरॉइड प्लेक्सस और SCN का सह-संवर्धन",
   "Bioluminescence imaging of tissue explants": "ऊतक एक्सप्लांट की जैवदीप्ति इमेजिंग",
-  "Published protocol": "प्रकाशित प्रोटोकॉल",
-  "Research article": "शोध लेख"
+  "Research article": "शोध लेख",
+  "SCN culture, Bmal1-ELuc imaging and rhythm analysis": "SCN संवर्धन, Bmal1-ELuc इमेजिंग और लय का विश्लेषण",
+  "Raw image": "मूल चित्र",
+  "Phase clusters": "फ़ेज़ समूह",
+  "View full analysis": "पूरा विश्लेषण देखें",
+  "The left image shows one frame. The map groups regions by the timing of their rhythms after detrending and normalizing the full recording.": "बाईं ओर एक फ़्रेम है। दाईं ओर के मानचित्र में पूरी रिकॉर्डिंग से रुझान हटाकर और संकेतों का सामान्यीकरण कर क्षेत्रों को उनकी लय के फ़ेज़ के अनुसार बाँटा गया है।",
+  "Close": "बंद करें",
+  "Each grid square yields a time series. After detrending and normalization, regions with similar rhythms form the leading, middle and lagging clusters.": "ग्रिड के हर खाने से एक समय श्रृंखला मिलती है। रुझान हटाने और सामान्यीकरण के बाद मिलती-जुलती लय वाले क्षेत्रों को उनके फ़ेज़ के अनुसार अग्रणी, मध्य और पश्चगामी समूहों में बाँटा जाता है।"
 }

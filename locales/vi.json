@@ -514,9 +514,14 @@
   "Plan circadian sampling, convert between ZT and clock time, or calculate dilutions and molarity.": "Lập lịch lấy mẫu theo nhịp sinh học ngày đêm, chuyển đổi giữa ZT và giờ đồng hồ, tính độ pha loãng và nồng độ mol.",
   "Open calculator": "Mở công cụ tính",
   "Runs in your browser. No sign-in required.": "Tính trực tiếp trên trình duyệt, không cần đăng nhập.",
-  "SCN slice culture and luciferase recording": "Nuôi cấy lát cắt SCN và ghi tín hiệu phát quang luciferase",
   "Co-culture of the choroid plexus and SCN": "Đồng nuôi cấy đám rối màng mạch và SCN",
   "Bioluminescence imaging of tissue explants": "Ghi hình phát quang sinh học của mẫu mô nuôi cấy",
-  "Published protocol": "Quy trình đã công bố",
-  "Research article": "Bài báo nghiên cứu"
+  "Research article": "Bài báo nghiên cứu",
+  "SCN culture, Bmal1-ELuc imaging and rhythm analysis": "Nuôi cấy SCN, ghi hình Bmal1-ELuc và phân tích nhịp",
+  "Raw image": "Ảnh gốc",
+  "Phase clusters": "Cụm theo pha",
+  "View full analysis": "Xem toàn bộ phân tích",
+  "The left image shows one frame. The map groups regions by the timing of their rhythms after detrending and normalizing the full recording.": "Ảnh bên trái là một khung hình. Bản đồ bên phải phân nhóm các vùng theo pha dao động sau khi loại bỏ xu hướng và chuẩn hóa tín hiệu trong toàn bộ bản ghi.",
+  "Close": "Đóng",
+  "Each grid square yields a time series. After detrending and normalization, regions with similar rhythms form the leading, middle and lagging clusters.": "Mỗi ô lưới cho một chuỗi thời gian. Sau khi loại bỏ xu hướng và chuẩn hóa, các vùng có nhịp tương tự tạo thành ba cụm có pha sớm, trung gian và muộn."
 }

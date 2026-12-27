@@ -9,7 +9,8 @@
 <link rel="icon" href="assets/images/braintime-121x138.png">
 <link rel="stylesheet" href="assets/site.css?v=compact-footer">
 <script src="assets/site.js" defer></script>
-<link rel="stylesheet" href="assets/resources.css">
+<link rel="stylesheet" href="assets/resources.css?v=2">
+<script src="assets/resources.js" defer></script>
 <!-- language metadata -->
 <link rel="stylesheet" href="/assets/languages.css">
 <script src="/assets/languages.js" defer></script>
@@ -90,12 +91,31 @@
     <section class="resource-section methods" id="culture">
       <div>
         <h2>Culture techniques and protocols</h2>
-        <img src="assets/research/vitet-brain-slice.webp" alt="Embryonic mouse brain slices and isolated fourth ventricle choroid plexus tissue are imaged in culture." width="900" height="235" decoding="async">
+        <figure class="scn-pair">
+          <a class="scn-open" href="assets/research/scn-bmal1-analysis.png">
+            <span class="scn-panels">
+              <span><img alt="" src="assets/research/scn-bmal1-raw.png" width="167" height="166">Raw image</span>
+              <span class="scn-arrow" aria-hidden="true">→</span>
+              <span><img alt="" src="assets/research/scn-bmal1-clusters.png" width="280" height="166">Phase clusters</span>
+            </span>
+            <span class="scn-expand">View full analysis<span aria-hidden="true"> ⤢</span></span>
+          </a>
+          <figcaption>Bmal1-ELuc · Fig. 3B · 100 µm</figcaption>
+        </figure>
+        <dialog class="scn-view" aria-labelledby="scn-title">
+          <div class="scn-bar">
+            <strong id="scn-title">Myung et al. · J. Neurosci. 2012 · Fig. 3B</strong>
+            <button type="button" aria-label="Close" autofocus>×</button>
+          </div>
+          <a href="assets/research/scn-bmal1-analysis.png"><img alt="SCN culture, Bmal1-ELuc imaging and rhythm analysis" width="1515" height="815"></a>
+          <p>Each grid square yields a time series. After detrending and normalization, regions with similar rhythms form the leading, middle and lagging clusters.</p>
+        </dialog>
       </div>
       <ul class="method-links">
-        <li><a href="https://doi.org/10.3791/2439">
-          <strong>SCN slice culture and luciferase recording</strong>
-          <small><span>Published protocol</span> · Savelyev et al. · JoVE, 2011</small>
+        <li><a href="https://doi.org/10.1523/JNEUROSCI.5586-11.2012">
+          <strong>SCN culture, Bmal1-ELuc imaging and rhythm analysis</strong>
+          <small><span>Research article</span> · Myung et al. · Journal of Neuroscience, 2012</small>
+          <span class="scn-note">The left image shows one frame. The map groups regions by the timing of their rhythms after detrending and normalizing the full recording.</span>
         </a></li>
         <li><a href="https://doi.org/10.1038/s41467-018-03507-2">
           <strong>Co-culture of the choroid plexus and SCN</strong>
