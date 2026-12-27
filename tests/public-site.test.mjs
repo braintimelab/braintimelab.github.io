@@ -42,12 +42,19 @@ test('public footers keep one email link and a localized X icon alongside GIMBC'
    assert.equal((footer.match(/href="mailto:/g) || []).length, 1, prefix + page);
    const links = footer.match(/<div class="footer-links">([\s\S]*?)<\/div>/)?.[1];
    assert(links, prefix + page);
-   assert.deepEqual([...links.matchAll(/href="([^"]+)"/g)].map(m => m[1]),
-    ['http://gimbc.tmu.edu.tw', 'https://x.com/braintimelab'], prefix + page);
+   const home = footer.match(/<div class="footer-lab">([\s\S]*?)<\/div>/)?.[1];
+   assert(home, prefix + page);
+   assert.match(home, /class="footer-brand"[\s\S]*href="https:\/\/gimbc\.tmu\.edu\.tw\/">[^<]+<\/a>\s*<p>/);
+   assert(home.includes('>' + (copy.GIMBC || 'GIMBC') + '</a>'), prefix + page);
+   const join = new URL('https://example.org/' + prefix + 'join.html').href;
+   const base = 'https://example.org/' + prefix + page;
+   assert.deepEqual([...links.matchAll(/href="([^"]+)"/g)].map(m => new URL(m[1],base).href),
+    [join, 'mailto:jihwan@tmu.edu.tw', 'https://x.com/braintimelab'], prefix + page);
    assert(links.includes('aria-label="' + label + '"'), prefix + page);
    assert.match(links, /<svg\b[^>]*aria-hidden="true"/);
-   assert.equal(links.replace(/<[^>]+>/g, '').trim(), copy.GIMBC || 'GIMBC');
-   assert(footer.includes('href="#main"') && footer.includes('href="https://braintime.tmu.edu.tw/"'), prefix + page);
+   assert(links.includes('>'+(copy['Why join?'] || 'Why join?')+'</a>'));
+   assert(links.includes('>'+(copy.Contact || 'Contact')+'</a>'));
+   assert(footer.includes('href="#main"') && !footer.includes('braintime.tmu.edu.tw'), prefix + page);
   }
  }
 });

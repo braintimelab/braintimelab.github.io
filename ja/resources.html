@@ -7,9 +7,9 @@
 <meta name="description" content="台北医学大学のブレインタイム研究室では、Jihwan Myungを中心に、概日リズムを神経科学の視点から研究しています。">
 <meta name="theme-color" content="#28628c">
 <link rel="icon" href="/assets/images/braintime-121x138.png">
-<link rel="stylesheet" href="/assets/site.css?v=compact-footer">
+<link rel="stylesheet" href="/assets/site.css?v=lab-footer-2">
 <script src="/assets/site.js?v=languages" defer></script>
-<link rel="stylesheet" href="/assets/resources.css?v=5">
+<link rel="stylesheet" href="/assets/resources.css?v=6">
 <script src="/assets/resources.js" defer></script>
 <!-- language metadata -->
 <link rel="stylesheet" href="/assets/languages.css">
@@ -90,50 +90,104 @@
       </svg>
     </section>
     <section class="resource-section methods" id="culture">
-      <div>
-        <h2>培養技術と実験プロトコル</h2>
-        <figure class="scn-pair">
-          <a class="scn-open" href="/assets/research/scn-bmal1-analysis.png">
-            <span class="scn-panels">
-              <span><img alt="" src="/assets/research/scn-bmal1-raw.png" width="167" height="166">原画像</span>
-              <span class="scn-arrow" aria-hidden="true">→</span>
-              <span>
-                <span class="scn-processed">
-                  <img class="scn-map" alt="" src="/assets/research/scn-bmal1-clusters.png" width="157" height="166">
-                  <img class="scn-key" alt="Lead · Mid · Lag" src="/assets/research/scn-bmal1-clusters.png" width="123" height="166">
+      <h2>培養技術と実験プロトコル</h2>
+      <article class="method-guide" id="scn-phase">
+        <div>
+          <h3>SCN の位相マップはどう読む？</h3>
+          <figure class="scn-pair">
+            <a class="scn-open" href="/assets/research/scn-bmal1-analysis.png">
+              <span class="scn-panels">
+                <span><img alt="" src="/assets/research/scn-bmal1-raw.png" width="167" height="166">原画像</span>
+                <span class="scn-arrow" aria-hidden="true">→</span>
+                <span>
+                  <span class="scn-processed">
+                    <img class="scn-map" alt="" src="/assets/research/scn-bmal1-clusters.png" width="157" height="166">
+                    <img class="scn-key" alt="Lead · Mid · Lag" src="/assets/research/scn-bmal1-clusters.png" width="123" height="166">
+                  </span>
+                  位相クラスター
                 </span>
-                位相クラスター
               </span>
-            </span>
-            <span class="scn-expand">解析の全体図を見る<span aria-hidden="true"> ⤢</span></span>
-          </a>
-          <figcaption>Bmal1-ELuc · Fig. 3B · 100 µm</figcaption>
-        </figure>
-        <dialog class="scn-view" aria-labelledby="scn-title">
-          <div class="scn-bar">
-            <strong id="scn-title">Myung et al. · J. Neurosci. 2012 · Fig. 3B</strong>
-            <button type="button" aria-label="閉じる" autofocus>×</button>
-          </div>
-          <a href="/assets/research/scn-bmal1-analysis.png"><img alt="視交叉上核（SCN）の培養、Bmal1-ELuc イメージングとリズム解析" width="1515" height="815"></a>
-          <p>格子ごとに時系列を抽出し、トレンドを除去して正規化します。リズムの類似性から、位相が進んだ群、中間の群、遅れた群に分かれます。</p>
-        </dialog>
-      </div>
-      <div class="resource-content">
-        <ul class="method-findings">
-          <li>この視交叉上核（SCN）切片では、赤の領域で最初に発光がピークを迎え、次に緑、最後に紫の領域が続きます。<sup>1</sup></li>
-          <li>脈絡叢と共培養すると、SCN の時計は速く進みます。脈絡叢の時計はもとの周期を保ちます。<sup>2</sup></li>
-          <li>リレーレンズで光をカメラの少数の画素に集めると、組織切片の微弱な生物発光を捉えやすくなります。<sup>3</sup></li>
-          <li>マウスの胚では、PER2 の概日リズムが SCN よりも先に第四脳室の脈絡叢に現れます。<sup>4</sup></li>
-        </ul>
-        <div class="method-footnotes" role="note">
-          <ol class="method-links">
-            <li><a href="https://doi.org/10.1523/JNEUROSCI.5586-11.2012">Myung et al. · J. Neurosci. 2012</a></li>
-            <li><a href="https://doi.org/10.1038/s41467-018-03507-2">Myung et al. · Nat. Commun. 2018</a></li>
-            <li><a href="https://doi.org/10.3390/s24186041">Myung · Sensors 2024</a></li>
-            <li id="pregnancy-weight"><a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v5">Vitet et al. · bioRxiv · <span>プレプリント</span></a><span class="method-credit"><span>母体重からの胎生日齢の推定</span> · Hélène Vitet</span></li>
-          </ol>
+              <span class="scn-expand">解析の全体図を見る<span aria-hidden="true"> ⤢</span></span>
+            </a>
+            <figcaption>Bmal1-ELuc · Fig. 3B · 100 µm</figcaption>
+          </figure>
+          <dialog class="scn-view" aria-labelledby="scn-title">
+            <div class="scn-bar">
+              <strong id="scn-title">Myung et al. · J. Neurosci. 2012 · Fig. 3B</strong>
+              <button type="button" aria-label="閉じる" autofocus>×</button>
+            </div>
+            <a href="/assets/research/scn-bmal1-analysis.png"><img alt="視交叉上核（SCN）の培養、Bmal1-ELuc イメージングとリズム解析" width="1515" height="815"></a>
+            <p>格子ごとに時系列を抽出し、トレンドを除去して正規化します。リズムの類似性から、位相が進んだ群、中間の群、遅れた群に分かれます。</p>
+          </dialog>
         </div>
-      </div>
+        <div class="resource-content">
+          <ul class="method-findings">
+            <li>視交叉上核（SCN）は脳の中枢時計です。薄い切片にして培養しても、時を刻み続けます。Bmal1-ELuc というレポーターの発光から、時計遺伝子 Bmal1 の活性の変化を追えます。</li>
+            <li>1 枚の画像が示すのは、ある瞬間の明るさです。記録全体にわたって同じ小さな区画の明るさを追うと、リズムが描けます。ベースラインの緩やかな変動を除き、波形を正規化すると、タイミングを比較しやすくなります。</li>
+            <li>リズムが似た領域をまとめます。この図では赤の領域が最初にピークを迎え、緑、紫の順に続きます。このタイミングの違いが位相差です。ある瞬間に最も明るい場所が最初にピークを迎えるとは限りません。</li>
+          </ul>
+          <small class="method-links" role="note"><a href="https://doi.org/10.1523/JNEUROSCI.5586-11.2012">Myung et al. · J. Neurosci. 2012</a></small>
+        </div>
+      </article>
+      <article class="method-guide" id="scn-pace">
+        <div>
+          <h3>脈絡叢は SCN の時計の進み方を変える？</h3>
+          <table class="method-example">
+            <thead><tr><th scope="col">例 · 連続するピークの時刻（時間）</th><th scope="col">周期</th></tr></thead>
+            <tbody>
+            <tr><td>0 → 24 → 48</td><td>24 h</td></tr>
+            <tr><td>0 → 23 → 46</td><td>23 h</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="resource-content">
+          <ul class="method-findings">
+            <li>脳脊髄液を作る脈絡叢（CP）には独自の時計があります。SCN への影響を調べるため、同じ SCN の片側を単独で、もう片側を脈絡叢と一緒に培養して比較しました。</li>
+            <li>この比較では、発光レポーター PER2::LUC を持つのは SCN だけです。培養皿の中に 2 種類の組織があっても、記録したリズムの変化が SCN に由来するとわかります。</li>
+            <li>あるピークから次のピークまでの時間が周期です。脈絡叢との共培養で SCN の周期は短くなりました。逆に脈絡叢だけが発光する条件では、脈絡叢の周期に明らかな変化は見られませんでした。</li>
+          </ul>
+          <small class="method-links" role="note"><a href="https://doi.org/10.1038/s41467-018-03507-2">Myung et al. · Nat. Commun. 2018</a></small>
+        </div>
+      </article>
+      <article class="method-guide" id="relay-lens">
+        <div>
+          <h3>顕微鏡にリレーレンズを加えるのはなぜ？</h3>
+          <table class="method-example">
+            <thead><tr><th scope="col">対物レンズの倍率 × リレーレンズの倍率</th><th scope="col">実効倍率</th></tr></thead>
+            <tbody>
+            <tr><td>20 × 0.55</td><td>11×</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="resource-content">
+          <ul class="method-findings">
+            <li>組織切片の発光は非常に微弱です。露光を長くすれば多くの光を集められますが、1 枚の画像に長い時間の信号が平均され、速い変化を捉えにくくなります。</li>
+            <li>開口数の大きい対物レンズは、より広い角度から光を集めます。縮小リレーレンズでその光をカメラの少数の画素に集めます。例はこの研究で使った実効倍率です。</li>
+            <li>同じ露光時間で組織の信号と背景を比べます。この研究では信号がカメラのノイズを上回り、露光時間を短縮できました。領域の大きさを比べる前に画像のスケールを確認しましょう。</li>
+          </ul>
+          <small class="method-links" role="note"><a href="https://doi.org/10.3390/s24186041">Myung · Sensors 2024</a></small>
+        </div>
+      </article>
+      <article class="method-guide" id="pregnancy-weight">
+        <div>
+          <h3>母マウスの体重から胎生日齢をどう推定する？</h3>
+          <table class="method-example">
+            <thead><tr><th scope="col">例 · 交配前 → 今日</th><th scope="col">増加量</th></tr></thead>
+            <tbody>
+            <tr><td>22 g → 26 g</td><td>+4 g</td></tr>
+            <tr><td>25 g → 26 g</td><td>+1 g</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="resource-content">
+          <ul class="method-findings">
+            <li>E14.5 は胎生 14 日半を表します。マウスの胚では PER2 の概日リズムが SCN よりも先に第四脳室の脈絡叢に現れました。両組織の比較には採取時の胎生日齢が重要です。</li>
+            <li>それぞれの母マウスについて交配前の体重と比較します。例では現在の体重はどちらも 26 g ですが、一方は 4 g、もう一方は 1 g しか増えていません。繰り返し測ると増加の経過がわかります。</li>
+            <li>同じ体重増加に複数の胎生日齢が当てはまることがあります。交配記録と体重の推移を併せて判断し、時期が不確かな場合は日齢に幅を持たせます。体重だけで妊娠の有無や正確な発生段階は確定できません。</li>
+          </ul>
+          <small class="method-links" role="note"><a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v5">Vitet et al. · bioRxiv · <span>プレプリント</span></a><span class="method-credit"><span>母体重からの胎生日齢の推定</span> · Hélène Vitet</span></small>
+        </div>
+      </article>
     </section>
     <section id="software" class="resource-section"><h2>ソフトウェア・データ</h2><div class="resource-content"><p class="repo-links"><a href="https://github.com/JihwanMyung">GitHub</a> · <a href="https://sourceforge.net/u/jihwan/profile/">SourceForge</a></p><h3>画像・発光測定データの解析</h3><p>
                 ·   <a href="https://github.com/JihwanMyung/ImagingAnalysis">ImagingAnalysis</a> （Mathematica用）
@@ -181,11 +235,15 @@
   </div>
 </main>
 <footer class="site-footer"><div class="footer-main wrap">
-  <div class="footer-lab"><a class="footer-brand" href="/ja/">ブレインタイム研究室</a><p>台北医学大学</p></div>
-  <a class="footer-email" href="mailto:jihwan@tmu.edu.tw">jihwan@tmu.edu.tw</a>
+  <div class="footer-lab">
+    <a class="footer-brand" href="/ja/">ブレインタイム研究室</a>
+    <a class="footer-institute" href="https://gimbc.tmu.edu.tw/">GIMBC</a>
+    <p>台北医学大学</p>
+  </div>
   <div class="footer-links">
-    <a href="http://gimbc.tmu.edu.tw">GIMBC</a>
+    <a href="/ja/join.html">研究室案内</a>
+    <a class="footer-email" href="mailto:jihwan@tmu.edu.tw">お問い合わせ</a>
     <a class="footer-x" href="https://x.com/braintimelab" aria-label="研究室のXアカウント" title="研究室のXアカウント"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.9 2H22l-7.46 8.52L23.3 22h-6.86l-5.38-7.04L4.9 22H1.8l7.84-8.96L1.2 2h7.04l4.86 6.42L18.9 2Zm-1.1 18h1.72L7.19 3.9H5.36L17.8 20Z"/></svg></a>
   </div>
-</div><div class="footer-note wrap"><a href="https://braintime.tmu.edu.tw/">研究室の旧サイト（台北医学大学）</a><a href="#main">ページ上部へ ↑</a></div></footer>
+</div><div class="footer-note wrap"><a href="#main">ページ上部へ ↑</a></div></footer>
 </body></html>

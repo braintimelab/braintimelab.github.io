@@ -134,28 +134,31 @@ h3 { font-size: 1.3rem; }
 .site-footer{background:#182a37;color:#eaf0f3;line-height:1.45}
 .site-footer a{color:inherit;text-decoration:none}
 .site-footer a:hover{text-decoration:underline}
-.footer-main{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:4px clamp(18px,3vw,38px);padding-block:16px;font-size:.93rem}
-.footer-lab{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px}
+.footer-main{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 28px;padding-block:14px;font-size:.93rem}
+.footer-lab,.footer-links{display:flex;flex-wrap:wrap;align-items:center}
+.footer-lab{gap:0 16px}
 .footer-brand{font-size:1.4rem;font-weight:500}
 .footer-lab p{margin:0;font-size:.9rem;color:#b9c8d0}
-.footer-links{display:flex;align-items:center;gap:clamp(12px,2vw,24px)}
-.footer-email,.footer-links a{display:inline-flex;align-items:center;min-height:44px;justify-self:start}
+.footer-links{gap:0 clamp(14px,2vw,24px)}
+.footer-main a{display:inline-flex;align-items:center;min-height:44px}
 .footer-x{justify-content:center;width:44px;margin-right:-12px;border-radius:50%}
 .footer-x:is(:hover,:focus-visible){background:#334956}
-.footer-note{border-top:1px solid #3c4a54;padding-block:11px;display:flex;align-items:center;justify-content:space-between;gap:18px;font-size:.8rem;color:#b9c8d0}
-.footer-note a{text-wrap:balance}
-.footer-note a:last-child{text-align:right}
-@media(max-width:680px){
- .footer-main{grid-template-columns:1fr auto;gap:4px 10px;padding-block:16px 6px}
- .footer-lab{grid-column:1/-1}
- .footer-email{overflow-wrap:break-word}
- .footer-links{gap:8px}
- .footer-links a:first-child{text-align:center;word-break:keep-all}
- .footer-x{flex-shrink:0}
- .footer-note{gap:12px}
+.footer-note{border-top:1px solid #3c4a54;display:flex;align-items:center;gap:18px;font-size:.8rem;color:#b9c8d0}
+.footer-note a{display:inline-flex;align-items:center;min-height:40px;text-wrap:balance}
+.footer-note a:last-child{margin-left:auto;text-align:right}
+@media(max-width:880px){
+ .footer-main{padding-block:12px 6px}
+ .footer-lab,.footer-links{width:100%}
+ .footer-links{gap:0 16px}
+ .footer-x{margin-left:auto;flex-shrink:0}
+}
+@media(max-width:560px){
+ .footer-lab p{width:100%;margin-bottom:6px}
+ .footer-lab{gap:0 12px}
 }
 @media(max-width:350px){
- .footer-main:lang(ko){font-size:.85rem}
+ .footer-main{font-size:.86rem}
+ .footer-links{gap:0 12px}
 }
 
 @media(min-width:1440px){.hero-inner{min-height:780px}}

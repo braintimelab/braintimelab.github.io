@@ -28,21 +28,38 @@
 .library small { display: inline-block; vertical-align: middle; font-size: .89rem; line-height: 1.5; color: var(--muted); }
 .library .calculator-feature small { padding-block: 7px 0; }
 .library .rhythm { display: block; width: 100%; }
-.library .methods { align-items: start; }
+.library .methods { display: block; }
+.library .method-guide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.72fr);
+  gap: 5%;
+  padding-top: 26px;
+}
+.library .method-guide + .method-guide { margin-top: 26px; border-top: 1px solid var(--line); }
+.library .method-guide h3 { margin: 0; font-size: 1.12rem; line-height: 1.42; font-weight: 570; text-wrap: balance; }
+.library .method-example {
+  width: 100%; max-width: 26rem; margin: 18px 0 0;
+  border-collapse: collapse; text-align: left; font-variant-numeric: tabular-nums;
+}
+.library .method-example :is(th, td) { padding: 6px 10px; }
+.library .method-example th { background: var(--cream); color: var(--muted); font-size: .84rem; font-weight: 500; line-height: 1.45; vertical-align: bottom; }
+.library .method-example td { border-bottom: 1px solid var(--line); font-size: .96rem; white-space: nowrap; }
+.library .method-example tr > :last-child { text-align: right; }
+.library .method-example td:last-child { color: var(--blue); font-weight: 550; }
 .library .method-findings { margin: 0; padding-inline-start: 1.12em; }
 .library .method-findings li { padding-inline-start: .24em; text-wrap: pretty; }
 .library .method-findings li + li { margin-top: 10px; }
 .library .method-findings li::marker { color: var(--blue); }
-.library .method-findings sup { margin-inline-start: .18em; font-size: .72em; line-height: 0; color: var(--blue); }
-.library .method-footnotes { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 10px; color: var(--muted); font-size: .825rem; line-height: 1.5; }
-.library .method-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 22px; padding-inline-start: 1.4em; margin: 0; }
+.library .method-links { display: block; margin: 8px 0 0 1.36rem; font-size: .825rem; }
 .library .method-links a { display: inline-block; padding-block: 3px; text-underline-offset: .18em; }
 .library .loco-links { margin: 4px 0 0 1.36em; }
 .library .loco-links small { display: block; font-size: .825rem; }
 .library .loco-links small a { display: inline-block; padding-block: 3px; }
 .library .method-credit { display: block; text-wrap: pretty; }
-@media(max-width:560px) {
-  .library .method-links { grid-template-columns: 1fr; }
+@media(max-width:850px) {
+  .library .method-guide { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-top: 20px; }
+  .library .method-guide + .method-guide { margin-top: 20px; }
+  .library .method-example { margin-top: 12px; }
 }
 .library h2 small { display: block; margin-top: 6px; }
 .library .repo-links { margin: 0; font-size: 1rem; }

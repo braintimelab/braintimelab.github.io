@@ -7,9 +7,9 @@
 <meta name="description" content="Braintime Lab is a circadian neuroscience laboratory run by Jihwan Myung and colleagues.">
 <meta name="theme-color" content="#28628c">
 <link rel="icon" href="assets/images/braintime-121x138.png">
-<link rel="stylesheet" href="assets/site.css?v=compact-footer">
+<link rel="stylesheet" href="assets/site.css?v=lab-footer-2">
 <script src="assets/site.js" defer></script>
-<link rel="stylesheet" href="assets/resources.css?v=5">
+<link rel="stylesheet" href="assets/resources.css?v=6">
 <script src="assets/resources.js" defer></script>
 <!-- language metadata -->
 <link rel="stylesheet" href="/assets/languages.css">
@@ -90,50 +90,104 @@
       </svg>
     </section>
     <section class="resource-section methods" id="culture">
-      <div>
-        <h2>Culture techniques and protocols</h2>
-        <figure class="scn-pair">
-          <a class="scn-open" href="assets/research/scn-bmal1-analysis.png">
-            <span class="scn-panels">
-              <span><img alt="" src="assets/research/scn-bmal1-raw.png" width="167" height="166">Raw image</span>
-              <span class="scn-arrow" aria-hidden="true">→</span>
-              <span>
-                <span class="scn-processed">
-                  <img class="scn-map" alt="" src="assets/research/scn-bmal1-clusters.png" width="157" height="166">
-                  <img class="scn-key" alt="Lead · Mid · Lag" src="assets/research/scn-bmal1-clusters.png" width="123" height="166">
+      <h2>Culture techniques and protocols</h2>
+      <article class="method-guide" id="scn-phase">
+        <div>
+          <h3>How do you read an SCN phase map?</h3>
+          <figure class="scn-pair">
+            <a class="scn-open" href="assets/research/scn-bmal1-analysis.png">
+              <span class="scn-panels">
+                <span><img alt="" src="assets/research/scn-bmal1-raw.png" width="167" height="166">Raw image</span>
+                <span class="scn-arrow" aria-hidden="true">→</span>
+                <span>
+                  <span class="scn-processed">
+                    <img class="scn-map" alt="" src="assets/research/scn-bmal1-clusters.png" width="157" height="166">
+                    <img class="scn-key" alt="Lead · Mid · Lag" src="assets/research/scn-bmal1-clusters.png" width="123" height="166">
+                  </span>
+                  Phase clusters
                 </span>
-                Phase clusters
               </span>
-            </span>
-            <span class="scn-expand">View full analysis<span aria-hidden="true"> ⤢</span></span>
-          </a>
-          <figcaption>Bmal1-ELuc · Fig. 3B · 100 µm</figcaption>
-        </figure>
-        <dialog class="scn-view" aria-labelledby="scn-title">
-          <div class="scn-bar">
-            <strong id="scn-title">Myung et al. · J. Neurosci. 2012 · Fig. 3B</strong>
-            <button type="button" aria-label="Close" autofocus>×</button>
-          </div>
-          <a href="assets/research/scn-bmal1-analysis.png"><img alt="SCN culture, Bmal1-ELuc imaging and rhythm analysis" width="1515" height="815"></a>
-          <p>Each grid square yields a time series. After detrending and normalization, regions with similar rhythms form the leading, middle and lagging clusters.</p>
-        </dialog>
-      </div>
-      <div class="resource-content">
-        <ul class="method-findings">
-          <li>In this slice of the suprachiasmatic nucleus (SCN), the red regions reach peak brightness first, followed by the green and then the purple regions.<sup>1</sup></li>
-          <li>The SCN clock runs faster when cultured with the choroid plexus. The choroid plexus keeps its own pace.<sup>2</sup></li>
-          <li>A relay lens concentrates light onto fewer camera pixels, making faint bioluminescence in tissue slices easier to see.<sup>3</sup></li>
-          <li>In mouse embryos, daily PER2 rhythms appear in the choroid plexus of the fourth ventricle before they appear in the SCN.<sup>4</sup></li>
-        </ul>
-        <div class="method-footnotes" role="note">
-          <ol class="method-links">
-            <li><a href="https://doi.org/10.1523/JNEUROSCI.5586-11.2012">Myung et al. · J. Neurosci. 2012</a></li>
-            <li><a href="https://doi.org/10.1038/s41467-018-03507-2">Myung et al. · Nat. Commun. 2018</a></li>
-            <li><a href="https://doi.org/10.3390/s24186041">Myung · Sensors 2024</a></li>
-            <li id="pregnancy-weight"><a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v5">Vitet et al. · bioRxiv · <span>Preprint</span></a><span class="method-credit"><span>Embryonic age from maternal weight</span> · Hélène Vitet</span></li>
-          </ol>
+              <span class="scn-expand">View full analysis<span aria-hidden="true"> ⤢</span></span>
+            </a>
+            <figcaption>Bmal1-ELuc · Fig. 3B · 100 µm</figcaption>
+          </figure>
+          <dialog class="scn-view" aria-labelledby="scn-title">
+            <div class="scn-bar">
+              <strong id="scn-title">Myung et al. · J. Neurosci. 2012 · Fig. 3B</strong>
+              <button type="button" aria-label="Close" autofocus>×</button>
+            </div>
+            <a href="assets/research/scn-bmal1-analysis.png"><img alt="SCN culture, Bmal1-ELuc imaging and rhythm analysis" width="1515" height="815"></a>
+            <p>Each grid square yields a time series. After detrending and normalization, regions with similar rhythms form the leading, middle and lagging clusters.</p>
+          </dialog>
         </div>
-      </div>
+        <div class="resource-content">
+          <ul class="method-findings">
+            <li>The suprachiasmatic nucleus (SCN) is the brain’s central circadian clock. A thin slice of SCN keeps its daily rhythm in culture. Light from a reporter called Bmal1-ELuc tracks changes in the activity of the clock gene Bmal1.</li>
+            <li>A single frame shows brightness at one instant. Follow the same small square across the recording to plot its rhythm. Remove slow drift in the baseline, then scale the traces so you can compare their timing.</li>
+            <li>Group regions with similar rhythms. Here, red regions peak first, green next and purple last. This timing is called phase. The brightest spot in a single frame need not be the first to peak.</li>
+          </ul>
+          <small class="method-links" role="note"><a href="https://doi.org/10.1523/JNEUROSCI.5586-11.2012">Myung et al. · J. Neurosci. 2012</a></small>
+        </div>
+      </article>
+      <article class="method-guide" id="scn-pace">
+        <div>
+          <h3>Can the choroid plexus change the pace of the SCN?</h3>
+          <table class="method-example">
+            <thead><tr><th scope="col">Example · peak times in hours</th><th scope="col">Period</th></tr></thead>
+            <tbody>
+            <tr><td>0 → 24 → 48</td><td>24 h</td></tr>
+            <tr><td>0 → 23 → 46</td><td>23 h</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="resource-content">
+          <ul class="method-findings">
+            <li>The choroid plexus (CP) produces cerebrospinal fluid and has its own clock. To test whether it affects the SCN, the researchers compared two halves of the same SCN, one alone and one cultured with CP.</li>
+            <li>Only the SCN carried the light-emitting PER2::LUC reporter in this comparison. That way, a change in the recorded rhythm could be traced to the SCN even with both tissues in the dish.</li>
+            <li>The interval between successive peaks is the period. With CP, the SCN’s period shortened. When only the CP emitted light, the researchers detected no change in its period.</li>
+          </ul>
+          <small class="method-links" role="note"><a href="https://doi.org/10.1038/s41467-018-03507-2">Myung et al. · Nat. Commun. 2018</a></small>
+        </div>
+      </article>
+      <article class="method-guide" id="relay-lens">
+        <div>
+          <h3>Why add a relay lens to the microscope?</h3>
+          <table class="method-example">
+            <thead><tr><th scope="col">Objective × relay lens</th><th scope="col">Effective magnification</th></tr></thead>
+            <tbody>
+            <tr><td>20 × 0.55</td><td>11×</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="resource-content">
+          <ul class="method-findings">
+            <li>A tissue slice emits very little light. A longer exposure collects more of it, but each frame then averages over a longer time. Rapid changes become harder to see.</li>
+            <li>An objective with a high numerical aperture collects light from a wider angle. A reducing relay lens concentrates that light onto fewer camera pixels. The example shows the effective magnification used in the study.</li>
+            <li>Compare the tissue signal with the background at the same exposure. In this study the signal rose above the camera noise, allowing shorter exposures. Check the image scale before comparing the size of two regions.</li>
+          </ul>
+          <small class="method-links" role="note"><a href="https://doi.org/10.3390/s24186041">Myung · Sensors 2024</a></small>
+        </div>
+      </article>
+      <article class="method-guide" id="pregnancy-weight">
+        <div>
+          <h3>How can maternal weight help estimate embryonic day?</h3>
+          <table class="method-example">
+            <thead><tr><th scope="col">Example · before mating → today</th><th scope="col">Gain</th></tr></thead>
+            <tbody>
+            <tr><td>22 g → 26 g</td><td>+4 g</td></tr>
+            <tr><td>25 g → 26 g</td><td>+1 g</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="resource-content">
+          <ul class="method-findings">
+            <li>E14.5 means embryonic day 14½. In mouse embryos, daily PER2 rhythms appeared in the choroid plexus of the fourth ventricle earlier than in the SCN. Comparing the two tissues therefore depends on knowing their age at sampling.</li>
+            <li>Compare each female’s weight with her own pre-mating weight. In the example, both mice weigh 26 g today, but one gained 4 g and the other only 1 g. Repeated measurements show how the gain changes over time.</li>
+            <li>Several embryonic ages can fit the same weight gain. Use the mating record and the weight trend together. Keep a range of possible days when the timing is uncertain. Weight alone cannot confirm pregnancy or establish an exact stage.</li>
+          </ul>
+          <small class="method-links" role="note"><a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v5">Vitet et al. · bioRxiv · <span>Preprint</span></a><span class="method-credit"><span>Embryonic age from maternal weight</span> · Hélène Vitet</span></small>
+        </div>
+      </article>
     </section>
     <section id="software" class="resource-section"><h2>Software and data</h2><div class="resource-content"><p class="repo-links"><a href="https://github.com/JihwanMyung">GitHub</a> · <a href="https://sourceforge.net/u/jihwan/profile/">SourceForge</a></p><h3>Imaging and luminometry data analysis</h3><p>
                 ·   <a href="https://github.com/JihwanMyung/ImagingAnalysis">ImagingAnalysis</a> for Mathematica
@@ -181,11 +235,15 @@
   </div>
 </main>
 <footer class="site-footer"><div class="footer-main wrap">
-  <div class="footer-lab"><a class="footer-brand" href="index.html">Braintime Lab</a><p>Taipei Medical University</p></div>
-  <a class="footer-email" href="mailto:jihwan@tmu.edu.tw">jihwan@tmu.edu.tw</a>
+  <div class="footer-lab">
+    <a class="footer-brand" href="index.html">Braintime Lab</a>
+    <a class="footer-institute" href="https://gimbc.tmu.edu.tw/">GIMBC</a>
+    <p>Taipei Medical University</p>
+  </div>
   <div class="footer-links">
-    <a href="http://gimbc.tmu.edu.tw">GIMBC</a>
+    <a href="join.html">Why join?</a>
+    <a class="footer-email" href="mailto:jihwan@tmu.edu.tw">Contact</a>
     <a class="footer-x" href="https://x.com/braintimelab" aria-label="Braintime on X" title="Braintime on X"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.9 2H22l-7.46 8.52L23.3 22h-6.86l-5.38-7.04L4.9 22H1.8l7.84-8.96L1.2 2h7.04l4.86 6.42L18.9 2Zm-1.1 18h1.72L7.19 3.9H5.36L17.8 20Z"/></svg></a>
   </div>
-</div><div class="footer-note wrap"><a href="https://braintime.tmu.edu.tw/">Original TMU lab website</a><a href="#main">Back to top ↑</a></div></footer>
+</div><div class="footer-note wrap"><a href="#main">Back to top ↑</a></div></footer>
 </body></html>

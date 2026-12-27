@@ -531,11 +531,16 @@ test('Resources links to the public calculator and published methods in every la
     assert(body.includes('https://doi.org/10.1523/JNEUROSCI.5586-11.2012'));
     assert.match(body,/scn-bmal1-raw\.png[\s\S]*scn-bmal1-clusters\.png/);
     assert.equal(body.match(/href="https:\/\/doi.org\//g)?.length,3);
-    const findings=body.split('<ul class="method-findings">')[1].split('</ul>')[0];
-    assert.doesNotMatch(findings,/<a |<strong>/);
-    assert.deepEqual([...findings.matchAll(/<sup>([1-4])<\/sup>/g)].map(m=>m[1]),['1','2','3','4']);
-    const references=body.split('<ol class="method-links">')[1].split('</ol>')[0];
-    assert.equal(references.match(/<a href=/g)?.length,4);
+    const guides=[...body.matchAll(/<article class="method-guide" id="([^"]+)">([\s\S]*?)<\/article>/g)];
+    assert.deepEqual(guides.map(m=>m[1]),['scn-phase','scn-pace','relay-lens','pregnancy-weight']);
+    for (const [,id,guide] of guides) {
+      assert.match(guide,/<h3>[^<]+<\/h3>/);
+      const findings=guide.split('<ul class="method-findings">')[1].split('</ul>')[0];
+      assert.doesNotMatch(findings,/<a |<strong>/);
+      assert.equal(findings.match(/<li>[^<]+<\/li>/g)?.length,3,id);
+      assert.match(guide,/<small class="method-links" role="note"><a href="https:\/\//);
+      if (id!=='scn-phase') assert.match(guide,/<table class="method-example">/);
+    }
     assert.match(body,/<small role="note"><a href="https:\/\/www\.mdpi\.com\/1424-8220\/23\/23\/9469"/);
     assert.doesNotMatch(body,/href="(?:\/calculator\/|https:\/\/(?:labbook|calculator|workspace)\.)/);
     for(const [,hash] of body.matchAll(/href="#([^"]+)"/g))assert(body.includes('id="'+hash+'"'),hash);

@@ -7,9 +7,9 @@
 <meta name="description" content="臺北醫學大學腦時間研究室的明智煥（Jihwan Myung）教授和研究團隊，從神經科學的角度研究晝夜節律。">
 <meta name="theme-color" content="#28628c">
 <link rel="icon" href="/assets/images/braintime-121x138.png">
-<link rel="stylesheet" href="/assets/site.css?v=compact-footer">
+<link rel="stylesheet" href="/assets/site.css?v=lab-footer-2">
 <script src="/assets/site.js?v=languages" defer></script>
-<link rel="stylesheet" href="/assets/resources.css?v=5">
+<link rel="stylesheet" href="/assets/resources.css?v=6">
 <script src="/assets/resources.js" defer></script>
 <!-- language metadata -->
 <link rel="stylesheet" href="/assets/languages.css">
@@ -90,50 +90,104 @@
       </svg>
     </section>
     <section class="resource-section methods" id="culture">
-      <div>
-        <h2>培養技術與實驗流程</h2>
-        <figure class="scn-pair">
-          <a class="scn-open" href="/assets/research/scn-bmal1-analysis.png">
-            <span class="scn-panels">
-              <span><img alt="" src="/assets/research/scn-bmal1-raw.png" width="167" height="166">原始影像</span>
-              <span class="scn-arrow" aria-hidden="true">→</span>
-              <span>
-                <span class="scn-processed">
-                  <img class="scn-map" alt="" src="/assets/research/scn-bmal1-clusters.png" width="157" height="166">
-                  <img class="scn-key" alt="Lead · Mid · Lag" src="/assets/research/scn-bmal1-clusters.png" width="123" height="166">
+      <h2>培養技術與實驗流程</h2>
+      <article class="method-guide" id="scn-phase">
+        <div>
+          <h3>如何解讀 SCN 相位圖？</h3>
+          <figure class="scn-pair">
+            <a class="scn-open" href="/assets/research/scn-bmal1-analysis.png">
+              <span class="scn-panels">
+                <span><img alt="" src="/assets/research/scn-bmal1-raw.png" width="167" height="166">原始影像</span>
+                <span class="scn-arrow" aria-hidden="true">→</span>
+                <span>
+                  <span class="scn-processed">
+                    <img class="scn-map" alt="" src="/assets/research/scn-bmal1-clusters.png" width="157" height="166">
+                    <img class="scn-key" alt="Lead · Mid · Lag" src="/assets/research/scn-bmal1-clusters.png" width="123" height="166">
+                  </span>
+                  相位分群
                 </span>
-                相位分群
               </span>
-            </span>
-            <span class="scn-expand">查看完整分析<span aria-hidden="true"> ⤢</span></span>
-          </a>
-          <figcaption>Bmal1-ELuc · Fig. 3B · 100 µm</figcaption>
-        </figure>
-        <dialog class="scn-view" aria-labelledby="scn-title">
-          <div class="scn-bar">
-            <strong id="scn-title">Myung et al. · J. Neurosci. 2012 · Fig. 3B</strong>
-            <button type="button" aria-label="關閉" autofocus>×</button>
-          </div>
-          <a href="/assets/research/scn-bmal1-analysis.png"><img alt="視交叉上核（SCN）培養、Bmal1-ELuc 成像與節律分析" width="1515" height="815"></a>
-          <p>每個網格都會產生一組時間序列。經過去趨勢化與正規化後，根據各區域的節律相似度，將它們分為相位領先、中間與落後三群。</p>
-        </dialog>
-      </div>
-      <div class="resource-content">
-        <ul class="method-findings">
-          <li>在這片視交叉上核（SCN）切片中，紅色區域的發光強度最先達到高峰，接著是綠色區域，最後是紫色區域。<sup>1</sup></li>
-          <li>與脈絡叢共同培養時，SCN 的生理時鐘走得更快，脈絡叢則維持原來的節奏。<sup>2</sup></li>
-          <li>中繼鏡頭將光線集中在相機較少的像素上，讓組織切片微弱的生物發光更容易辨識。<sup>3</sup></li>
-          <li>在小鼠胚胎中，第四腦室脈絡叢比 SCN 更早出現 PER2 的晝夜節律。<sup>4</sup></li>
-        </ul>
-        <div class="method-footnotes" role="note">
-          <ol class="method-links">
-            <li><a href="https://doi.org/10.1523/JNEUROSCI.5586-11.2012">Myung et al. · J. Neurosci. 2012</a></li>
-            <li><a href="https://doi.org/10.1038/s41467-018-03507-2">Myung et al. · Nat. Commun. 2018</a></li>
-            <li><a href="https://doi.org/10.3390/s24186041">Myung · Sensors 2024</a></li>
-            <li id="pregnancy-weight"><a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v5">Vitet et al. · bioRxiv · <span>預印本</span></a><span class="method-credit"><span>由母鼠體重推估胚胎日齡</span> · Hélène Vitet</span></li>
-          </ol>
+              <span class="scn-expand">查看完整分析<span aria-hidden="true"> ⤢</span></span>
+            </a>
+            <figcaption>Bmal1-ELuc · Fig. 3B · 100 µm</figcaption>
+          </figure>
+          <dialog class="scn-view" aria-labelledby="scn-title">
+            <div class="scn-bar">
+              <strong id="scn-title">Myung et al. · J. Neurosci. 2012 · Fig. 3B</strong>
+              <button type="button" aria-label="關閉" autofocus>×</button>
+            </div>
+            <a href="/assets/research/scn-bmal1-analysis.png"><img alt="視交叉上核（SCN）培養、Bmal1-ELuc 成像與節律分析" width="1515" height="815"></a>
+            <p>每個網格都會產生一組時間序列。經過去趨勢化與正規化後，根據各區域的節律相似度，將它們分為相位領先、中間與落後三群。</p>
+          </dialog>
         </div>
-      </div>
+        <div class="resource-content">
+          <ul class="method-findings">
+            <li>視交叉上核（SCN）是大腦的晝夜節律中樞。將薄切片放在體外培養，它仍會維持自身的節律。透過 Bmal1-ELuc 報導系統發出的光，可以追蹤時鐘基因 Bmal1 的活性變化。</li>
+            <li>一張影像只顯示某一瞬間的亮度。追蹤整段影像中同一小格的亮度，就能畫出節律曲線。先去除基線的緩慢漂移，再將曲線正規化，方便比較時間上的差異。</li>
+            <li>將節律相似的區域分組。圖中紅色區域最先達到高峰，接著是綠色，最後是紫色。這種時間上的先後反映了相位差。單張影像中最亮的地方未必最早達到高峰。</li>
+          </ul>
+          <small class="method-links" role="note"><a href="https://doi.org/10.1523/JNEUROSCI.5586-11.2012">Myung et al. · J. Neurosci. 2012</a></small>
+        </div>
+      </article>
+      <article class="method-guide" id="scn-pace">
+        <div>
+          <h3>脈絡叢能改變 SCN 時鐘的快慢嗎？</h3>
+          <table class="method-example">
+            <thead><tr><th scope="col">範例 · 連續高峰出現的時間（小時）</th><th scope="col">週期</th></tr></thead>
+            <tbody>
+            <tr><td>0 → 24 → 48</td><td>24 h</td></tr>
+            <tr><td>0 → 23 → 46</td><td>23 h</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="resource-content">
+          <ul class="method-findings">
+            <li>脈絡叢（CP）會分泌腦脊髓液，也有自己的生理時鐘。為了檢驗它對 SCN 的影響，研究團隊將同一個 SCN 分成兩半，一半單獨培養，另一半與脈絡叢共同培養。</li>
+            <li>在這組比較中，只有 SCN 帶有會發光的 PER2::LUC 報導系統。因此，即使培養皿裡有兩種組織，記錄到的節律變化仍可歸因於 SCN。</li>
+            <li>相鄰兩個高峰的時間間隔就是週期。與脈絡叢共同培養時，SCN 的週期縮短了。改由脈絡叢發光時，研究團隊並未測得脈絡叢的週期有明顯變化。</li>
+          </ul>
+          <small class="method-links" role="note"><a href="https://doi.org/10.1038/s41467-018-03507-2">Myung et al. · Nat. Commun. 2018</a></small>
+        </div>
+      </article>
+      <article class="method-guide" id="relay-lens">
+        <div>
+          <h3>顯微鏡為什麼要加裝中繼鏡頭？</h3>
+          <table class="method-example">
+            <thead><tr><th scope="col">物鏡倍率 × 中繼鏡頭倍率</th><th scope="col">實際放大倍率</th></tr></thead>
+            <tbody>
+            <tr><td>20 × 0.55</td><td>11×</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="resource-content">
+          <ul class="method-findings">
+            <li>組織切片發出的光非常微弱。延長曝光時間雖能收集更多光，但每張影像也會將更長時間內的訊號平均，較難看出快速變化。</li>
+            <li>數值孔徑較大的物鏡能接收更大角度範圍的光。縮小影像的中繼鏡頭再將光集中到較少的相機像素上。圖例顯示研究所用的實際放大倍率。</li>
+            <li>在相同的曝光時間下比較組織訊號與背景。本研究的訊號高於相機雜訊，因此能縮短曝光時間。比較兩個區域的大小之前，請先確認影像比例尺。</li>
+          </ul>
+          <small class="method-links" role="note"><a href="https://doi.org/10.3390/s24186041">Myung · Sensors 2024</a></small>
+        </div>
+      </article>
+      <article class="method-guide" id="pregnancy-weight">
+        <div>
+          <h3>如何用母鼠體重推估胚胎日齡？</h3>
+          <table class="method-example">
+            <thead><tr><th scope="col">範例 · 交配前 → 今天</th><th scope="col">增加</th></tr></thead>
+            <tbody>
+            <tr><td>22 g → 26 g</td><td>+4 g</td></tr>
+            <tr><td>25 g → 26 g</td><td>+1 g</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="resource-content">
+          <ul class="method-findings">
+            <li>E14.5 代表胚胎第 14 天半。在小鼠胚胎中，第四腦室脈絡叢比 SCN 更早出現 PER2 的晝夜節律。因此，比較兩種組織時，必須知道取樣時的胚胎日齡。</li>
+            <li>將每隻母鼠的體重與牠自己交配前的體重比較。範例中兩隻母鼠今天都是 26 g，但一隻增加了 4 g，另一隻只增加了 1 g。持續測量才能看出體重增加的趨勢。</li>
+            <li>同樣的增重可能對應不同的胚胎日齡。請合併參考交配紀錄和體重趨勢。若時間不確定，請保留可能的日齡範圍。單憑體重無法確認懷孕或判定確切的發育階段。</li>
+          </ul>
+          <small class="method-links" role="note"><a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v5">Vitet et al. · bioRxiv · <span>預印本</span></a><span class="method-credit"><span>由母鼠體重推估胚胎日齡</span> · Hélène Vitet</span></small>
+        </div>
+      </article>
     </section>
     <section id="software" class="resource-section"><h2>軟體與資料</h2><div class="resource-content"><p class="repo-links"><a href="https://github.com/JihwanMyung">GitHub</a> · <a href="https://sourceforge.net/u/jihwan/profile/">SourceForge</a></p><h3>影像與發光資料分析</h3><p>
                 ·   <a href="https://github.com/JihwanMyung/ImagingAnalysis">ImagingAnalysis</a> （適用於 Mathematica）
@@ -181,11 +235,15 @@
   </div>
 </main>
 <footer class="site-footer"><div class="footer-main wrap">
-  <div class="footer-lab"><a class="footer-brand" href="/zh-tw/">腦時間研究室</a><p>臺北醫學大學</p></div>
-  <a class="footer-email" href="mailto:jihwan@tmu.edu.tw">jihwan@tmu.edu.tw</a>
+  <div class="footer-lab">
+    <a class="footer-brand" href="/zh-tw/">腦時間研究室</a>
+    <a class="footer-institute" href="https://gimbc.tmu.edu.tw/">GIMBC</a>
+    <p>臺北醫學大學</p>
+  </div>
   <div class="footer-links">
-    <a href="http://gimbc.tmu.edu.tw">GIMBC</a>
+    <a href="/zh-tw/join.html">加入研究室</a>
+    <a class="footer-email" href="mailto:jihwan@tmu.edu.tw">聯絡我們</a>
     <a class="footer-x" href="https://x.com/braintimelab" aria-label="腦時間研究室的 X 專頁" title="腦時間研究室的 X 專頁"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.9 2H22l-7.46 8.52L23.3 22h-6.86l-5.38-7.04L4.9 22H1.8l7.84-8.96L1.2 2h7.04l4.86 6.42L18.9 2Zm-1.1 18h1.72L7.19 3.9H5.36L17.8 20Z"/></svg></a>
   </div>
-</div><div class="footer-note wrap"><a href="https://braintime.tmu.edu.tw/">研究室舊網站（北醫）</a><a href="#main">回到頁首 ↑</a></div></footer>
+</div><div class="footer-note wrap"><a href="#main">回到頁首 ↑</a></div></footer>
 </body></html>
