@@ -9,7 +9,7 @@
 <link rel="icon" href="/assets/images/braintime-121x138.png">
 <link rel="stylesheet" href="/assets/site.css?v=compact-footer">
 <script src="/assets/site.js?v=languages" defer></script>
-<link rel="stylesheet" href="/assets/resources.css?v=4">
+<link rel="stylesheet" href="/assets/resources.css?v=5">
 <script src="/assets/resources.js" defer></script>
 <!-- language metadata -->
 <link rel="stylesheet" href="/assets/languages.css">
@@ -118,31 +118,33 @@
           <p>Setiap petak menghasilkan deret waktu. Setelah tren dihilangkan dan data dinormalisasi, wilayah dengan ritme serupa membentuk klaster fase awal, tengah, dan akhir.</p>
         </dialog>
       </div>
-      <ul class="method-links">
-        <li><a href="https://doi.org/10.1523/JNEUROSCI.5586-11.2012">
-          <strong>Kultur SCN, pencitraan Bmal1-ELuc dan analisis ritme</strong>
-          <small><span>Artikel penelitian</span> · Myung et al. · Journal of Neuroscience, 2012</small>
-          <span class="scn-note">Gambar kiri menunjukkan satu bingkai. Peta kanan mengelompokkan wilayah menurut fase ritmenya setelah tren dihilangkan dan sinyal dinormalisasi di seluruh rekaman.</span>
-        </a></li>
-        <li><a href="https://doi.org/10.1038/s41467-018-03507-2">
-          <strong>Kokultur pleksus koroid dan SCN</strong>
-          <small><span>Artikel penelitian</span> · Myung et al. · Nature Communications, 2018</small>
-        </a></li>
-        <li><a href="https://doi.org/10.3390/s24186041">
-          <strong>Pencitraan bioluminesensi eksplan jaringan</strong>
-          <small><span>Artikel penelitian</span> · Myung · Sensors, 2024</small>
-        </a></li>
-        <li id="pregnancy-weight"><a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v5">
-          <strong>Bobot saat bunting dan prediksi usia embrio (E)</strong>
-          <small><span>Hélène Vitet</span> · <span class="preprint">Pracetak terkait</span> · Vitet, Truong &amp; Myung · bioRxiv</small>
-        </a></li>
-      </ul>
+      <div class="resource-content">
+        <ul class="method-findings">
+          <li>Pada irisan nukleus suprakiasmatik (SCN) ini, wilayah merah mencapai puncak intensitas cahaya lebih dahulu, diikuti wilayah hijau lalu ungu.<sup>1</sup></li>
+          <li>Jam biologis SCN berjalan lebih cepat saat dikultur bersama pleksus koroid. Pleksus koroid mempertahankan periodenya sendiri.<sup>2</sup></li>
+          <li>Lensa relai memusatkan cahaya pada lebih sedikit piksel kamera sehingga bioluminesensi yang lemah pada irisan jaringan lebih mudah terlihat.<sup>3</sup></li>
+          <li>Pada embrio mencit, ritme harian PER2 muncul di pleksus koroid ventrikel keempat lebih dahulu daripada di SCN.<sup>4</sup></li>
+        </ul>
+        <div class="method-footnotes" role="note">
+          <ol class="method-links">
+            <li><a href="https://doi.org/10.1523/JNEUROSCI.5586-11.2012">Myung et al. · J. Neurosci. 2012</a></li>
+            <li><a href="https://doi.org/10.1038/s41467-018-03507-2">Myung et al. · Nat. Commun. 2018</a></li>
+            <li><a href="https://doi.org/10.3390/s24186041">Myung · Sensors 2024</a></li>
+            <li id="pregnancy-weight"><a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v5">Vitet et al. · bioRxiv · <span>Pracetak</span></a><span class="method-credit"><span>Usia embrio dari berat induk</span> · Hélène Vitet</span></li>
+          </ol>
+        </div>
+      </div>
     </section>
     <section id="software" class="resource-section"><h2>Perangkat lunak dan data</h2><div class="resource-content"><p class="repo-links"><a href="https://github.com/JihwanMyung">GitHub</a> · <a href="https://sourceforge.net/u/jihwan/profile/">SourceForge</a></p><h3>Analisis data pencitraan dan luminometri</h3><p>
                 ·   <a href="https://github.com/JihwanMyung/ImagingAnalysis">ImagingAnalysis</a> untuk Mathematica
-                </p><h3>Pengumpulan data perilaku</h3><p>
-                ·   <a href="https://github.com/JihwanMyung/LocoBox">LocoBox</a> untuk Python dan Arduino | <a href="https://www.mdpi.com/1424-8220/23/23/9469">Publikasi</a> (termasuk gambar rancangan)
-                </p></div></section>
+                </p><h3>Pengumpulan data perilaku</h3>
+      <ul class="method-findings">
+        <li>LocoBox menggunakan Arduino untuk mengatur siklus terang dan gelap di kandang. Python menampilkan grafik aktivitas hewan beserta jadwal pencahayaan.</li>
+      </ul>
+      <p class="loco-links">
+        <a href="https://github.com/JihwanMyung/LocoBox">LocoBox</a> · Python / Arduino
+        <small role="note"><a href="https://www.mdpi.com/1424-8220/23/23/9469">Truong &amp; Myung · Sensors 2023</a> <span>(termasuk gambar rancangan)</span></small>
+      </p></div></section>
     <section id="models" class="resource-section"><h2>Model 3D<small>untuk dicetak dengan bahan PLA</small></h2><div class="resource-content"><p>
                 · Cetakan kecil untuk pembekuan jaringan otak mencit <a href="/assets/downloads/OCT_brain_holder.stl">STL</a> | <a href="/assets/downloads/OCTcase.png">PNG</a> (dimensi model)<br/>
 </p><p>

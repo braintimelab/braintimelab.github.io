@@ -525,5 +525,11 @@
   "Close": "மூடு",
   "Each grid square yields a time series. After detrending and normalization, regions with similar rhythms form the leading, middle and lagging clusters.": "ஒவ்வொரு கட்டத்திலிருந்தும் ஒரு காலத்தொடர் கிடைக்கிறது. போக்கை நீக்கிச் சமனாக்கியபின் ஒத்த தாளமுள்ள பகுதிகள் அவற்றின் கட்டத்தின் அடிப்படையில் முன்னணி, நடுநிலை, பின்தங்கிய குழுக்களாக அமைகின்றன.",
   "Pregnancy weight and embryonic day (E) prediction": "கர்ப்பகால எடையும் கருவின் வளர்ச்சி நாளைக் (E) கணித்தலும்",
-  "Related preprint": "தொடர்புடைய முன்பதிப்பு"
+  "Related preprint": "தொடர்புடைய முன்பதிப்பு",
+  "In this slice of the suprachiasmatic nucleus (SCN), the red regions reach peak brightness first, followed by the green and then the purple regions.": "இந்த சுப்ராகியாஸ்மாட்டிக் நியூக்ளியஸ் (SCN) திசுத் துண்டில் முதலில் சிவப்பு, அடுத்து பச்சை, இறுதியாக ஊதா நிறப் பகுதிகளில் ஒளிர்வு உச்சத்தை அடைகிறது.",
+  "The SCN clock runs faster when cultured with the choroid plexus. The choroid plexus keeps its own pace.": "கோராய்டு பிளெக்சஸுடன் சேர்த்து வளர்க்கும்போது SCN உயிரியல் கடிகாரம் வேகமாக இயங்குகிறது. கோராய்டு பிளெக்சஸ் தனது இயல்பான வேகத்தைத் தக்கவைக்கிறது.",
+  "A relay lens concentrates light onto fewer camera pixels, making faint bioluminescence in tissue slices easier to see.": "ரிலே லென்ஸ் ஒளியைக் கேமராவின் குறைந்த எண்ணிக்கையிலான பிக்சல்களில் குவிக்கிறது. இதனால் திசுத் துண்டுகளின் மங்கலான உயிரொளியை எளிதில் காணலாம்.",
+  "In mouse embryos, daily PER2 rhythms appear in the choroid plexus of the fourth ventricle before they appear in the SCN.": "சுண்டெலிக் கருவில் PER2 இன் தினசரி தாளம் SCN இல் தோன்றுவதற்கு முன்பே நான்காம் மூளை வென்ட்ரிக்கிளின் கோராய்டு பிளெக்சஸில் தோன்றுகிறது.",
+  "LocoBox uses Arduino to control light cycles in the home cage. Python plots the animal’s activity against the light schedule.": "LocoBox அமைப்பில் Arduino கூண்டின் ஒளி மற்றும் இருள் சுழற்சியைக் கட்டுப்படுத்துகிறது. Python வரைபடத்தில் விலங்கின் செயல்பாட்டையும் ஒளி அட்டவணையையும் ஒப்பிடலாம்.",
+  "Embryonic age from maternal weight": "தாயின் எடையிலிருந்து கருவின் வயதைக் கணித்தல்"
 }

@@ -9,7 +9,7 @@
 <link rel="icon" href="/assets/images/braintime-121x138.png">
 <link rel="stylesheet" href="/assets/site.css?v=compact-footer">
 <script src="/assets/site.js?v=languages" defer></script>
-<link rel="stylesheet" href="/assets/resources.css?v=4">
+<link rel="stylesheet" href="/assets/resources.css?v=5">
 <script src="/assets/resources.js" defer></script>
 <!-- language metadata -->
 <link rel="stylesheet" href="/assets/languages.css">
@@ -118,31 +118,33 @@
           <p>格子ごとに時系列を抽出し、トレンドを除去して正規化します。リズムの類似性から、位相が進んだ群、中間の群、遅れた群に分かれます。</p>
         </dialog>
       </div>
-      <ul class="method-links">
-        <li><a href="https://doi.org/10.1523/JNEUROSCI.5586-11.2012">
-          <strong>視交叉上核（SCN）の培養、Bmal1-ELuc イメージングとリズム解析</strong>
-          <small><span>研究論文</span> · Myung et al. · Journal of Neuroscience, 2012</small>
-          <span class="scn-note">左はある時点の画像です。右は記録全体から各領域のトレンドを除去し、正規化した後、リズムの位相に基づいて分類したものです。</span>
-        </a></li>
-        <li><a href="https://doi.org/10.1038/s41467-018-03507-2">
-          <strong>脈絡叢と視交叉上核の共培養</strong>
-          <small><span>研究論文</span> · Myung et al. · Nature Communications, 2018</small>
-        </a></li>
-        <li><a href="https://doi.org/10.3390/s24186041">
-          <strong>組織片の生物発光イメージング</strong>
-          <small><span>研究論文</span> · Myung · Sensors, 2024</small>
-        </a></li>
-        <li id="pregnancy-weight"><a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v5">
-          <strong>妊娠中の体重と胎生日齢（E）の予測</strong>
-          <small><span>Hélène Vitet</span> · <span class="preprint">関連プレプリント</span> · Vitet, Truong &amp; Myung · bioRxiv</small>
-        </a></li>
-      </ul>
+      <div class="resource-content">
+        <ul class="method-findings">
+          <li>この視交叉上核（SCN）切片では、赤の領域で最初に発光がピークを迎え、次に緑、最後に紫の領域が続きます。<sup>1</sup></li>
+          <li>脈絡叢と共培養すると、SCN の時計は速く進みます。脈絡叢の時計はもとの周期を保ちます。<sup>2</sup></li>
+          <li>リレーレンズで光をカメラの少数の画素に集めると、組織切片の微弱な生物発光を捉えやすくなります。<sup>3</sup></li>
+          <li>マウスの胚では、PER2 の概日リズムが SCN よりも先に第四脳室の脈絡叢に現れます。<sup>4</sup></li>
+        </ul>
+        <div class="method-footnotes" role="note">
+          <ol class="method-links">
+            <li><a href="https://doi.org/10.1523/JNEUROSCI.5586-11.2012">Myung et al. · J. Neurosci. 2012</a></li>
+            <li><a href="https://doi.org/10.1038/s41467-018-03507-2">Myung et al. · Nat. Commun. 2018</a></li>
+            <li><a href="https://doi.org/10.3390/s24186041">Myung · Sensors 2024</a></li>
+            <li id="pregnancy-weight"><a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v5">Vitet et al. · bioRxiv · <span>プレプリント</span></a><span class="method-credit"><span>母体重からの胎生日齢の推定</span> · Hélène Vitet</span></li>
+          </ol>
+        </div>
+      </div>
     </section>
     <section id="software" class="resource-section"><h2>ソフトウェア・データ</h2><div class="resource-content"><p class="repo-links"><a href="https://github.com/JihwanMyung">GitHub</a> · <a href="https://sourceforge.net/u/jihwan/profile/">SourceForge</a></p><h3>画像・発光測定データの解析</h3><p>
                 ·   <a href="https://github.com/JihwanMyung/ImagingAnalysis">ImagingAnalysis</a> （Mathematica用）
-                </p><h3>行動データの収集</h3><p>
-                ·   <a href="https://github.com/JihwanMyung/LocoBox">LocoBox</a> （Python・Arduino用）｜ <a href="https://www.mdpi.com/1424-8220/23/23/9469">関連論文</a> （設計図付き）
-                </p></div></section>
+                </p><h3>行動データの収集</h3>
+      <ul class="method-findings">
+        <li>LocoBox は Arduino で飼育ケージの明暗周期を制御し、Python で動物の活動と照明スケジュールを重ねて表示します。</li>
+      </ul>
+      <p class="loco-links">
+        <a href="https://github.com/JihwanMyung/LocoBox">LocoBox</a> · Python / Arduino
+        <small role="note"><a href="https://www.mdpi.com/1424-8220/23/23/9469">Truong &amp; Myung · Sensors 2023</a> <span>（設計図付き）</span></small>
+      </p></div></section>
     <section id="models" class="resource-section"><h2>3Dモデル<small>（PLAでの3Dプリント用）</small></h2><div class="resource-content"><p>
                 · マウス脳用の小型凍結包埋モールド <a href="/assets/downloads/OCT_brain_holder.stl">STL</a> | <a href="/assets/downloads/OCTcase.png">PNG</a> （モデル寸法）<br/>
 </p><p>

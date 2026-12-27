@@ -527,5 +527,11 @@
   "Close": "關閉",
   "Each grid square yields a time series. After detrending and normalization, regions with similar rhythms form the leading, middle and lagging clusters.": "每個網格都會產生一組時間序列。經過去趨勢化與正規化後，根據各區域的節律相似度，將它們分為相位領先、中間與落後三群。",
   "Pregnancy weight and embryonic day (E) prediction": "妊娠體重與胚胎日齡（E）預測",
-  "Related preprint": "相關預印本"
+  "Related preprint": "相關預印本",
+  "In this slice of the suprachiasmatic nucleus (SCN), the red regions reach peak brightness first, followed by the green and then the purple regions.": "在這片視交叉上核（SCN）切片中，紅色區域的發光強度最先達到高峰，接著是綠色區域，最後是紫色區域。",
+  "The SCN clock runs faster when cultured with the choroid plexus. The choroid plexus keeps its own pace.": "與脈絡叢共同培養時，SCN 的生理時鐘走得更快，脈絡叢則維持原來的節奏。",
+  "A relay lens concentrates light onto fewer camera pixels, making faint bioluminescence in tissue slices easier to see.": "中繼鏡頭將光線集中在相機較少的像素上，讓組織切片微弱的生物發光更容易辨識。",
+  "In mouse embryos, daily PER2 rhythms appear in the choroid plexus of the fourth ventricle before they appear in the SCN.": "在小鼠胚胎中，第四腦室脈絡叢比 SCN 更早出現 PER2 的晝夜節律。",
+  "LocoBox uses Arduino to control light cycles in the home cage. Python plots the animal’s activity against the light schedule.": "LocoBox 透過 Arduino 控制飼養籠的明暗週期，再以 Python 繪圖，對照動物的活動與光照時間。",
+  "Embryonic age from maternal weight": "由母鼠體重推估胚胎日齡"
 }

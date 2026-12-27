@@ -525,5 +525,11 @@
   "Close": "Tutup",
   "Each grid square yields a time series. After detrending and normalization, regions with similar rhythms form the leading, middle and lagging clusters.": "Setiap petak menghasilkan deret waktu. Setelah tren dihilangkan dan data dinormalisasi, wilayah dengan ritme serupa membentuk klaster fase awal, tengah, dan akhir.",
   "Pregnancy weight and embryonic day (E) prediction": "Bobot saat bunting dan prediksi usia embrio (E)",
-  "Related preprint": "Pracetak terkait"
+  "Related preprint": "Pracetak terkait",
+  "In this slice of the suprachiasmatic nucleus (SCN), the red regions reach peak brightness first, followed by the green and then the purple regions.": "Pada irisan nukleus suprakiasmatik (SCN) ini, wilayah merah mencapai puncak intensitas cahaya lebih dahulu, diikuti wilayah hijau lalu ungu.",
+  "The SCN clock runs faster when cultured with the choroid plexus. The choroid plexus keeps its own pace.": "Jam biologis SCN berjalan lebih cepat saat dikultur bersama pleksus koroid. Pleksus koroid mempertahankan periodenya sendiri.",
+  "A relay lens concentrates light onto fewer camera pixels, making faint bioluminescence in tissue slices easier to see.": "Lensa relai memusatkan cahaya pada lebih sedikit piksel kamera sehingga bioluminesensi yang lemah pada irisan jaringan lebih mudah terlihat.",
+  "In mouse embryos, daily PER2 rhythms appear in the choroid plexus of the fourth ventricle before they appear in the SCN.": "Pada embrio mencit, ritme harian PER2 muncul di pleksus koroid ventrikel keempat lebih dahulu daripada di SCN.",
+  "LocoBox uses Arduino to control light cycles in the home cage. Python plots the animal’s activity against the light schedule.": "LocoBox menggunakan Arduino untuk mengatur siklus terang dan gelap di kandang. Python menampilkan grafik aktivitas hewan beserta jadwal pencahayaan.",
+  "Embryonic age from maternal weight": "Usia embrio dari berat induk"
 }

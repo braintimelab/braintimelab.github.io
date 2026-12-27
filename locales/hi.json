@@ -525,5 +525,11 @@
   "Close": "बंद करें",
   "Each grid square yields a time series. After detrending and normalization, regions with similar rhythms form the leading, middle and lagging clusters.": "ग्रिड के हर खाने से एक समय श्रृंखला मिलती है। रुझान हटाने और सामान्यीकरण के बाद मिलती-जुलती लय वाले क्षेत्रों को उनके फ़ेज़ के अनुसार अग्रणी, मध्य और पश्चगामी समूहों में बाँटा जाता है।",
   "Pregnancy weight and embryonic day (E) prediction": "गर्भावस्था में वज़न और भ्रूण की आयु (E) का अनुमान",
-  "Related preprint": "संबंधित प्रीप्रिंट"
+  "Related preprint": "संबंधित प्रीप्रिंट",
+  "In this slice of the suprachiasmatic nucleus (SCN), the red regions reach peak brightness first, followed by the green and then the purple regions.": "सुप्राकायज़्मैटिक नाभिक (SCN) के इस ऊतक खंड में पहले लाल, फिर हरे और अंत में बैंगनी क्षेत्रों की चमक अपने शिखर पर पहुँचती है।",
+  "The SCN clock runs faster when cultured with the choroid plexus. The choroid plexus keeps its own pace.": "कोरॉइड प्लेक्सस के साथ संवर्धन करने पर SCN की जैविक घड़ी तेज़ चलती है। कोरॉइड प्लेक्सस की घड़ी अपनी गति बनाए रखती है।",
+  "A relay lens concentrates light onto fewer camera pixels, making faint bioluminescence in tissue slices easier to see.": "रिले लेंस प्रकाश को कैमरे के कम पिक्सेल पर केंद्रित करता है। इससे ऊतक खंडों की हल्की जैवदीप्ति देखना आसान हो जाता है।",
+  "In mouse embryos, daily PER2 rhythms appear in the choroid plexus of the fourth ventricle before they appear in the SCN.": "चूहे के भ्रूण में PER2 की दैनिक लय SCN से पहले चौथे निलय के कोरॉइड प्लेक्सस में दिखती है।",
+  "LocoBox uses Arduino to control light cycles in the home cage. Python plots the animal’s activity against the light schedule.": "LocoBox में Arduino पिंजरे के प्रकाश और अंधकार चक्र को नियंत्रित करता है। Python से बने ग्राफ़ में रोशनी के समय के साथ पशु की गतिविधि देखी जा सकती है।",
+  "Embryonic age from maternal weight": "माँ के वज़न से भ्रूण की आयु का अनुमान"
 }

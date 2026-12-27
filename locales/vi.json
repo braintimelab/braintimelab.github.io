@@ -525,5 +525,11 @@
   "Close": "Đóng",
   "Each grid square yields a time series. After detrending and normalization, regions with similar rhythms form the leading, middle and lagging clusters.": "Mỗi ô lưới cho một chuỗi thời gian. Sau khi loại bỏ xu hướng và chuẩn hóa, các vùng có nhịp tương tự tạo thành ba cụm có pha sớm, trung gian và muộn.",
   "Pregnancy weight and embryonic day (E) prediction": "Cân nặng khi mang thai và dự đoán ngày tuổi phôi (E)",
-  "Related preprint": "Bản thảo liên quan"
+  "Related preprint": "Bản thảo liên quan",
+  "In this slice of the suprachiasmatic nucleus (SCN), the red regions reach peak brightness first, followed by the green and then the purple regions.": "Trong lát cắt nhân trên giao thoa thị giác (SCN) này, các vùng màu đỏ đạt đỉnh phát sáng trước, tiếp đến là các vùng màu xanh lá và cuối cùng là các vùng màu tím.",
+  "The SCN clock runs faster when cultured with the choroid plexus. The choroid plexus keeps its own pace.": "Khi nuôi cấy chung với đám rối màng mạch, đồng hồ sinh học của SCN chạy nhanh hơn. Đám rối màng mạch vẫn giữ chu kỳ riêng.",
+  "A relay lens concentrates light onto fewer camera pixels, making faint bioluminescence in tissue slices easier to see.": "Thấu kính chuyển tiếp tập trung ánh sáng lên ít điểm ảnh hơn của máy ảnh, giúp quan sát tín hiệu phát quang sinh học yếu trong lát cắt mô.",
+  "In mouse embryos, daily PER2 rhythms appear in the choroid plexus of the fourth ventricle before they appear in the SCN.": "Ở phôi chuột, nhịp ngày đêm của PER2 xuất hiện ở đám rối màng mạch não thất tư trước khi xuất hiện ở SCN.",
+  "LocoBox uses Arduino to control light cycles in the home cage. Python plots the animal’s activity against the light schedule.": "LocoBox dùng Arduino để điều khiển chu kỳ sáng tối trong lồng nuôi. Python vẽ biểu đồ hoạt động của động vật theo lịch chiếu sáng.",
+  "Embryonic age from maternal weight": "Ước tính tuổi phôi từ cân nặng của chuột mẹ"
 }

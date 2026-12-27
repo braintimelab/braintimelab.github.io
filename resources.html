@@ -9,7 +9,7 @@
 <link rel="icon" href="assets/images/braintime-121x138.png">
 <link rel="stylesheet" href="assets/site.css?v=compact-footer">
 <script src="assets/site.js" defer></script>
-<link rel="stylesheet" href="assets/resources.css?v=4">
+<link rel="stylesheet" href="assets/resources.css?v=5">
 <script src="assets/resources.js" defer></script>
 <!-- language metadata -->
 <link rel="stylesheet" href="/assets/languages.css">
@@ -118,31 +118,33 @@
           <p>Each grid square yields a time series. After detrending and normalization, regions with similar rhythms form the leading, middle and lagging clusters.</p>
         </dialog>
       </div>
-      <ul class="method-links">
-        <li><a href="https://doi.org/10.1523/JNEUROSCI.5586-11.2012">
-          <strong>SCN culture, Bmal1-ELuc imaging and rhythm analysis</strong>
-          <small><span>Research article</span> · Myung et al. · Journal of Neuroscience, 2012</small>
-          <span class="scn-note">The left image shows one frame. The map groups regions by the timing of their rhythms after detrending and normalizing the full recording.</span>
-        </a></li>
-        <li><a href="https://doi.org/10.1038/s41467-018-03507-2">
-          <strong>Co-culture of the choroid plexus and SCN</strong>
-          <small><span>Research article</span> · Myung et al. · Nature Communications, 2018</small>
-        </a></li>
-        <li><a href="https://doi.org/10.3390/s24186041">
-          <strong>Bioluminescence imaging of tissue explants</strong>
-          <small><span>Research article</span> · Myung · Sensors, 2024</small>
-        </a></li>
-        <li id="pregnancy-weight"><a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v5">
-          <strong>Pregnancy weight and embryonic day (E) prediction</strong>
-          <small><span>Hélène Vitet</span> · <span class="preprint">Related preprint</span> · Vitet, Truong &amp; Myung · bioRxiv</small>
-        </a></li>
-      </ul>
+      <div class="resource-content">
+        <ul class="method-findings">
+          <li>In this slice of the suprachiasmatic nucleus (SCN), the red regions reach peak brightness first, followed by the green and then the purple regions.<sup>1</sup></li>
+          <li>The SCN clock runs faster when cultured with the choroid plexus. The choroid plexus keeps its own pace.<sup>2</sup></li>
+          <li>A relay lens concentrates light onto fewer camera pixels, making faint bioluminescence in tissue slices easier to see.<sup>3</sup></li>
+          <li>In mouse embryos, daily PER2 rhythms appear in the choroid plexus of the fourth ventricle before they appear in the SCN.<sup>4</sup></li>
+        </ul>
+        <div class="method-footnotes" role="note">
+          <ol class="method-links">
+            <li><a href="https://doi.org/10.1523/JNEUROSCI.5586-11.2012">Myung et al. · J. Neurosci. 2012</a></li>
+            <li><a href="https://doi.org/10.1038/s41467-018-03507-2">Myung et al. · Nat. Commun. 2018</a></li>
+            <li><a href="https://doi.org/10.3390/s24186041">Myung · Sensors 2024</a></li>
+            <li id="pregnancy-weight"><a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v5">Vitet et al. · bioRxiv · <span>Preprint</span></a><span class="method-credit"><span>Embryonic age from maternal weight</span> · Hélène Vitet</span></li>
+          </ol>
+        </div>
+      </div>
     </section>
     <section id="software" class="resource-section"><h2>Software and data</h2><div class="resource-content"><p class="repo-links"><a href="https://github.com/JihwanMyung">GitHub</a> · <a href="https://sourceforge.net/u/jihwan/profile/">SourceForge</a></p><h3>Imaging and luminometry data analysis</h3><p>
                 ·   <a href="https://github.com/JihwanMyung/ImagingAnalysis">ImagingAnalysis</a> for Mathematica
-                </p><h3>Behavioral data acquisition</h3><p>
-                ·   <a href="https://github.com/JihwanMyung/LocoBox">LocoBox</a> for Python and Arduino | <a href="https://www.mdpi.com/1424-8220/23/23/9469">Publication</a> (with blueprints)
-                </p></div></section>
+                </p><h3>Behavioral data acquisition</h3>
+      <ul class="method-findings">
+        <li>LocoBox uses Arduino to control light cycles in the home cage. Python plots the animal’s activity against the light schedule.</li>
+      </ul>
+      <p class="loco-links">
+        <a href="https://github.com/JihwanMyung/LocoBox">LocoBox</a> · Python / Arduino
+        <small role="note"><a href="https://www.mdpi.com/1424-8220/23/23/9469">Truong &amp; Myung · Sensors 2023</a> <span>(with blueprints)</span></small>
+      </p></div></section>
     <section id="models" class="resource-section"><h2>3D models<small>for PLA printing</small></h2><div class="resource-content"><p>
                 ·   Compact cryomold for mouse brain <a href="assets/downloads/OCT_brain_holder.stl">STL</a> | <a href="assets/downloads/OCTcase.png">PNG</a> (model dimensions)<br/>
 </p><p>

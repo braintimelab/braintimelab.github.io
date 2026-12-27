@@ -9,7 +9,7 @@
 <link rel="icon" href="/assets/images/braintime-121x138.png">
 <link rel="stylesheet" href="/assets/site.css?v=compact-footer">
 <script src="/assets/site.js?v=languages" defer></script>
-<link rel="stylesheet" href="/assets/resources.css?v=4">
+<link rel="stylesheet" href="/assets/resources.css?v=5">
 <script src="/assets/resources.js" defer></script>
 <!-- language metadata -->
 <link rel="stylesheet" href="/assets/languages.css">
@@ -118,31 +118,33 @@
           <p>Mỗi ô lưới cho một chuỗi thời gian. Sau khi loại bỏ xu hướng và chuẩn hóa, các vùng có nhịp tương tự tạo thành ba cụm có pha sớm, trung gian và muộn.</p>
         </dialog>
       </div>
-      <ul class="method-links">
-        <li><a href="https://doi.org/10.1523/JNEUROSCI.5586-11.2012">
-          <strong>Nuôi cấy SCN, ghi hình Bmal1-ELuc và phân tích nhịp</strong>
-          <small><span>Bài báo nghiên cứu</span> · Myung et al. · Journal of Neuroscience, 2012</small>
-          <span class="scn-note">Ảnh bên trái là một khung hình. Bản đồ bên phải phân nhóm các vùng theo pha dao động sau khi loại bỏ xu hướng và chuẩn hóa tín hiệu trong toàn bộ bản ghi.</span>
-        </a></li>
-        <li><a href="https://doi.org/10.1038/s41467-018-03507-2">
-          <strong>Đồng nuôi cấy đám rối màng mạch và SCN</strong>
-          <small><span>Bài báo nghiên cứu</span> · Myung et al. · Nature Communications, 2018</small>
-        </a></li>
-        <li><a href="https://doi.org/10.3390/s24186041">
-          <strong>Ghi hình phát quang sinh học của mẫu mô nuôi cấy</strong>
-          <small><span>Bài báo nghiên cứu</span> · Myung · Sensors, 2024</small>
-        </a></li>
-        <li id="pregnancy-weight"><a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v5">
-          <strong>Cân nặng khi mang thai và dự đoán ngày tuổi phôi (E)</strong>
-          <small><span>Hélène Vitet</span> · <span class="preprint">Bản thảo liên quan</span> · Vitet, Truong &amp; Myung · bioRxiv</small>
-        </a></li>
-      </ul>
+      <div class="resource-content">
+        <ul class="method-findings">
+          <li>Trong lát cắt nhân trên giao thoa thị giác (SCN) này, các vùng màu đỏ đạt đỉnh phát sáng trước, tiếp đến là các vùng màu xanh lá và cuối cùng là các vùng màu tím.<sup>1</sup></li>
+          <li>Khi nuôi cấy chung với đám rối màng mạch, đồng hồ sinh học của SCN chạy nhanh hơn. Đám rối màng mạch vẫn giữ chu kỳ riêng.<sup>2</sup></li>
+          <li>Thấu kính chuyển tiếp tập trung ánh sáng lên ít điểm ảnh hơn của máy ảnh, giúp quan sát tín hiệu phát quang sinh học yếu trong lát cắt mô.<sup>3</sup></li>
+          <li>Ở phôi chuột, nhịp ngày đêm của PER2 xuất hiện ở đám rối màng mạch não thất tư trước khi xuất hiện ở SCN.<sup>4</sup></li>
+        </ul>
+        <div class="method-footnotes" role="note">
+          <ol class="method-links">
+            <li><a href="https://doi.org/10.1523/JNEUROSCI.5586-11.2012">Myung et al. · J. Neurosci. 2012</a></li>
+            <li><a href="https://doi.org/10.1038/s41467-018-03507-2">Myung et al. · Nat. Commun. 2018</a></li>
+            <li><a href="https://doi.org/10.3390/s24186041">Myung · Sensors 2024</a></li>
+            <li id="pregnancy-weight"><a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v5">Vitet et al. · bioRxiv · <span>Bản thảo trước xuất bản</span></a><span class="method-credit"><span>Ước tính tuổi phôi từ cân nặng của chuột mẹ</span> · Hélène Vitet</span></li>
+          </ol>
+        </div>
+      </div>
     </section>
     <section id="software" class="resource-section"><h2>Phần mềm và dữ liệu</h2><div class="resource-content"><p class="repo-links"><a href="https://github.com/JihwanMyung">GitHub</a> · <a href="https://sourceforge.net/u/jihwan/profile/">SourceForge</a></p><h3>Phân tích hình ảnh và dữ liệu đo cường độ phát quang</h3><p>
                 ·   <a href="https://github.com/JihwanMyung/ImagingAnalysis">ImagingAnalysis</a> dùng với Mathematica
-                </p><h3>Thu thập dữ liệu hành vi</h3><p>
-                ·   <a href="https://github.com/JihwanMyung/LocoBox">LocoBox</a> dùng với Python và Arduino | <a href="https://www.mdpi.com/1424-8220/23/23/9469">Bài báo</a> (kèm bản vẽ kỹ thuật)
-                </p></div></section>
+                </p><h3>Thu thập dữ liệu hành vi</h3>
+      <ul class="method-findings">
+        <li>LocoBox dùng Arduino để điều khiển chu kỳ sáng tối trong lồng nuôi. Python vẽ biểu đồ hoạt động của động vật theo lịch chiếu sáng.</li>
+      </ul>
+      <p class="loco-links">
+        <a href="https://github.com/JihwanMyung/LocoBox">LocoBox</a> · Python / Arduino
+        <small role="note"><a href="https://www.mdpi.com/1424-8220/23/23/9469">Truong &amp; Myung · Sensors 2023</a> <span>(kèm bản vẽ kỹ thuật)</span></small>
+      </p></div></section>
     <section id="models" class="resource-section"><h2>Mô hình 3D<small>dùng để in bằng nhựa PLA</small></h2><div class="resource-content"><p>
                 · Khuôn đúc mẫu đông lạnh cỡ nhỏ cho não chuột <a href="/assets/downloads/OCT_brain_holder.stl">STL</a> | <a href="/assets/downloads/OCTcase.png">PNG</a> (kích thước mô hình)<br/>
 </p><p>

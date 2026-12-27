@@ -9,7 +9,7 @@
 <link rel="icon" href="/assets/images/braintime-121x138.png">
 <link rel="stylesheet" href="/assets/site.css?v=compact-footer">
 <script src="/assets/site.js?v=languages" defer></script>
-<link rel="stylesheet" href="/assets/resources.css?v=4">
+<link rel="stylesheet" href="/assets/resources.css?v=5">
 <script src="/assets/resources.js" defer></script>
 <!-- language metadata -->
 <link rel="stylesheet" href="/assets/languages.css">
@@ -118,31 +118,33 @@
           <p>每個網格都會產生一組時間序列。經過去趨勢化與正規化後，根據各區域的節律相似度，將它們分為相位領先、中間與落後三群。</p>
         </dialog>
       </div>
-      <ul class="method-links">
-        <li><a href="https://doi.org/10.1523/JNEUROSCI.5586-11.2012">
-          <strong>視交叉上核（SCN）培養、Bmal1-ELuc 成像與節律分析</strong>
-          <small><span>研究論文</span> · Myung et al. · Journal of Neuroscience, 2012</small>
-          <span class="scn-note">左圖為單一時間點的影像。右圖將完整記錄中各區域的訊號去趨勢化並正規化，再依節律相位分群。</span>
-        </a></li>
-        <li><a href="https://doi.org/10.1038/s41467-018-03507-2">
-          <strong>脈絡叢與視交叉上核的共培養</strong>
-          <small><span>研究論文</span> · Myung et al. · Nature Communications, 2018</small>
-        </a></li>
-        <li><a href="https://doi.org/10.3390/s24186041">
-          <strong>離體組織的生物發光成像</strong>
-          <small><span>研究論文</span> · Myung · Sensors, 2024</small>
-        </a></li>
-        <li id="pregnancy-weight"><a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v5">
-          <strong>妊娠體重與胚胎日齡（E）預測</strong>
-          <small><span>Hélène Vitet</span> · <span class="preprint">相關預印本</span> · Vitet, Truong &amp; Myung · bioRxiv</small>
-        </a></li>
-      </ul>
+      <div class="resource-content">
+        <ul class="method-findings">
+          <li>在這片視交叉上核（SCN）切片中，紅色區域的發光強度最先達到高峰，接著是綠色區域，最後是紫色區域。<sup>1</sup></li>
+          <li>與脈絡叢共同培養時，SCN 的生理時鐘走得更快，脈絡叢則維持原來的節奏。<sup>2</sup></li>
+          <li>中繼鏡頭將光線集中在相機較少的像素上，讓組織切片微弱的生物發光更容易辨識。<sup>3</sup></li>
+          <li>在小鼠胚胎中，第四腦室脈絡叢比 SCN 更早出現 PER2 的晝夜節律。<sup>4</sup></li>
+        </ul>
+        <div class="method-footnotes" role="note">
+          <ol class="method-links">
+            <li><a href="https://doi.org/10.1523/JNEUROSCI.5586-11.2012">Myung et al. · J. Neurosci. 2012</a></li>
+            <li><a href="https://doi.org/10.1038/s41467-018-03507-2">Myung et al. · Nat. Commun. 2018</a></li>
+            <li><a href="https://doi.org/10.3390/s24186041">Myung · Sensors 2024</a></li>
+            <li id="pregnancy-weight"><a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v5">Vitet et al. · bioRxiv · <span>預印本</span></a><span class="method-credit"><span>由母鼠體重推估胚胎日齡</span> · Hélène Vitet</span></li>
+          </ol>
+        </div>
+      </div>
     </section>
     <section id="software" class="resource-section"><h2>軟體與資料</h2><div class="resource-content"><p class="repo-links"><a href="https://github.com/JihwanMyung">GitHub</a> · <a href="https://sourceforge.net/u/jihwan/profile/">SourceForge</a></p><h3>影像與發光資料分析</h3><p>
                 ·   <a href="https://github.com/JihwanMyung/ImagingAnalysis">ImagingAnalysis</a> （適用於 Mathematica）
-                </p><h3>行為資料擷取</h3><p>
-                ·   <a href="https://github.com/JihwanMyung/LocoBox">LocoBox</a> （適用於 Python 和 Arduino） | <a href="https://www.mdpi.com/1424-8220/23/23/9469">研究論文</a> （附設計圖）
-                </p></div></section>
+                </p><h3>行為資料擷取</h3>
+      <ul class="method-findings">
+        <li>LocoBox 透過 Arduino 控制飼養籠的明暗週期，再以 Python 繪圖，對照動物的活動與光照時間。</li>
+      </ul>
+      <p class="loco-links">
+        <a href="https://github.com/JihwanMyung/LocoBox">LocoBox</a> · Python / Arduino
+        <small role="note"><a href="https://www.mdpi.com/1424-8220/23/23/9469">Truong &amp; Myung · Sensors 2023</a> <span>（附設計圖）</span></small>
+      </p></div></section>
     <section id="models" class="resource-section"><h2>3D 模型<small>（適用於 PLA 3D 列印）</small></h2><div class="resource-content"><p>
                 · 小鼠腦組織用的小型冷凍包埋模具 <a href="/assets/downloads/OCT_brain_holder.stl">STL</a> | <a href="/assets/downloads/OCTcase.png">PNG</a> （模型尺寸）<br/>
 </p><p>

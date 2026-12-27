@@ -9,7 +9,7 @@
 <link rel="icon" href="/assets/images/braintime-121x138.png">
 <link rel="stylesheet" href="/assets/site.css?v=compact-footer">
 <script src="/assets/site.js?v=languages" defer></script>
-<link rel="stylesheet" href="/assets/resources.css?v=4">
+<link rel="stylesheet" href="/assets/resources.css?v=5">
 <script src="/assets/resources.js" defer></script>
 <!-- language metadata -->
 <link rel="stylesheet" href="/assets/languages.css">
@@ -118,31 +118,33 @@
           <p>각 격자에서 시계열을 얻습니다. 추세를 제거하고 정규화한 뒤 리듬의 유사성에 따라 위상이 앞선 군집, 중간 군집, 뒤처진 군집으로 나눕니다.</p>
         </dialog>
       </div>
-      <ul class="method-links">
-        <li><a href="https://doi.org/10.1523/JNEUROSCI.5586-11.2012">
-          <strong>시교차상핵(SCN) 배양, Bmal1-ELuc 영상과 리듬 분석</strong>
-          <small><span>연구 논문</span> · Myung et al. · Journal of Neuroscience, 2012</small>
-          <span class="scn-note">왼쪽은 한 시점의 영상입니다. 오른쪽은 전체 기록에서 각 영역의 추세를 제거하고 정규화한 뒤 리듬의 위상에 따라 분류한 지도입니다.</span>
-        </a></li>
-        <li><a href="https://doi.org/10.1038/s41467-018-03507-2">
-          <strong>맥락얼기와 시교차상핵의 공동 배양</strong>
-          <small><span>연구 논문</span> · Myung et al. · Nature Communications, 2018</small>
-        </a></li>
-        <li><a href="https://doi.org/10.3390/s24186041">
-          <strong>조직 절편의 생물 발광 이미징</strong>
-          <small><span>연구 논문</span> · Myung · Sensors, 2024</small>
-        </a></li>
-        <li id="pregnancy-weight"><a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v5">
-          <strong>임신 중 체중과 배아 일령(E) 예측</strong>
-          <small><span>Hélène Vitet</span> · <span class="preprint">관련 프리프린트</span> · Vitet, Truong &amp; Myung · bioRxiv</small>
-        </a></li>
-      </ul>
+      <div class="resource-content">
+        <ul class="method-findings">
+          <li>이 시교차상핵(SCN) 절편에서는 빨간색 영역의 발광이 가장 먼저 정점에 이르고 녹색, 보라색 영역이 차례로 뒤따릅니다.<sup>1</sup></li>
+          <li>맥락얼기와 함께 배양하면 SCN의 생체시계는 더 빨리 갑니다. 맥락얼기의 생체시계는 원래 주기를 유지합니다.<sup>2</sup></li>
+          <li>릴레이 렌즈로 빛을 카메라의 더 적은 수의 픽셀에 모으면 조직 절편의 미약한 생물발광을 더 쉽게 관찰할 수 있습니다.<sup>3</sup></li>
+          <li>생쥐 배아에서는 제4뇌실 맥락얼기에서 SCN보다 먼저 PER2의 일주기 리듬이 나타납니다.<sup>4</sup></li>
+        </ul>
+        <div class="method-footnotes" role="note">
+          <ol class="method-links">
+            <li><a href="https://doi.org/10.1523/JNEUROSCI.5586-11.2012">Myung et al. · J. Neurosci. 2012</a></li>
+            <li><a href="https://doi.org/10.1038/s41467-018-03507-2">Myung et al. · Nat. Commun. 2018</a></li>
+            <li><a href="https://doi.org/10.3390/s24186041">Myung · Sensors 2024</a></li>
+            <li id="pregnancy-weight"><a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v5">Vitet et al. · bioRxiv · <span>사전 공개 논문</span></a><span class="method-credit"><span>어미 체중으로 배아 일령 추정</span> · Hélène Vitet</span></li>
+          </ol>
+        </div>
+      </div>
     </section>
     <section id="software" class="resource-section"><h2>소프트웨어·데이터</h2><div class="resource-content"><p class="repo-links"><a href="https://github.com/JihwanMyung">GitHub</a> · <a href="https://sourceforge.net/u/jihwan/profile/">SourceForge</a></p><h3>영상·발광 측정 데이터 분석</h3><p>
                 ·   <a href="https://github.com/JihwanMyung/ImagingAnalysis">ImagingAnalysis</a> (Mathematica용)
-                </p><h3>행동 데이터 수집</h3><p>
-                ·   <a href="https://github.com/JihwanMyung/LocoBox">LocoBox</a> (Python·Arduino용) | <a href="https://www.mdpi.com/1424-8220/23/23/9469">논문</a> (설계도 포함)
-                </p></div></section>
+                </p><h3>행동 데이터 수집</h3>
+      <ul class="method-findings">
+        <li>LocoBox는 Arduino로 사육장의 명암 주기를 제어하고 Python으로 동물의 활동과 조명 일정을 한 그래프에 표시합니다.</li>
+      </ul>
+      <p class="loco-links">
+        <a href="https://github.com/JihwanMyung/LocoBox">LocoBox</a> · Python / Arduino
+        <small role="note"><a href="https://www.mdpi.com/1424-8220/23/23/9469">Truong &amp; Myung · Sensors 2023</a> <span>(설계도 포함)</span></small>
+      </p></div></section>
     <section id="models" class="resource-section"><h2>3D 모델<small>(PLA 3D 프린터용)</small></h2><div class="resource-content"><p>
                 · 생쥐 뇌 동결용 소형 몰드 <a href="/assets/downloads/OCT_brain_holder.stl">STL</a> | <a href="/assets/downloads/OCTcase.png">PNG</a> (모델 치수)<br/>
 </p><p>
