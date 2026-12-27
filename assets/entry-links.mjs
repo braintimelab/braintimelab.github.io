@@ -1,11 +1,11 @@
 // Public navigation only. Never read, copy or store a member session here.
 // While Main was verified moments ago, links to the app entry pages go straight to Main.
-// Otherwise they keep their entry page, which still decides between Main and Limited.
+// Otherwise they keep their entry page, which can offer a direct retry.
 const MAIN = 'https://workspace.braintime.science'; // app-entry.mjs's Main (tested); warmed before it loads
 const APPS = Object.freeze({'/workspace/':'workspace','/boards/':'boards','/mouse-data/':'mouse-data','/reagents/':'reagents',
   '/primers/':'primers','/calculator/':'calculator','/internal/':'workspace', // /internal/ routes exactly like /workspace/
   '/mouse/':'mouse-data','/animals/':'mouse-data'}); // the short names route exactly like /mouse-data/ (same page)
-const NAMES = Object.freeze({workspace:'Workspace',boards:'Boards','mouse-data':'Mouse Data',reagents:'Reagents',primers:'Primers',calculator:'Calculator'});
+const NAMES = Object.freeze({workspace:'Workspace',boards:'Labbook','mouse-data':'Mouse Data',reagents:'Reagents',primers:'Primers',calculator:'Calculator'});
 export const FRESH = 45_000; // a verified Main is used for at most 45 s, and never past its status' own 60 s window
 export const PATIENCE = 800; // a plain click waits for the shared probe only while it is younger than this
 
@@ -28,7 +28,7 @@ async function allowed(permissions) {
   return true;
 }
 
-export function enhanceEntryLinks({doc, win, location, fetchImpl, permissions, load = () => import('./app-entry.mjs?v=4'),
+export function enhanceEntryLinks({doc, win, location, fetchImpl, permissions, load = () => import('./app-entry.mjs?v=5'),
   clock = () => performance.now(), now = Date.now, setTimer = setTimeout, clearTimer = clearTimeout, timeout = 4000}) {
   const items = [...doc.querySelectorAll('a[href]')].map(link => entryOf(link, doc.baseURI, location.origin)).filter(Boolean);
   if (!items.length) return 0;

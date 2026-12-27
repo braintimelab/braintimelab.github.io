@@ -36,7 +36,7 @@ function appHash(value = '') {
 export function destinations(app, hash = '') {
   const path = Object.hasOwn(PATHS, app) ? PATHS[app] : PATHS.workspace;
   const host = Object.hasOwn(HOSTS, app) ? HOSTS[app] : 'workspace';
-  return {main:'https://'+host+'.braintime.science'+path+appHash(hash), limited:'/internal/limited/'};
+  return {main:'https://'+host+'.braintime.science'+path+appHash(hash)};
 }
 
 async function readBoundedJson(response) {
@@ -84,45 +84,48 @@ export function probeMain({fetchImpl,timeout=4000,signal=new AbortController().s
 
 // Only Workspace receives a UI preference. App deep links retain their own routes.
 const workspaceMessages={
- 'zh-TW':['工作區','選擇伺服器','正在開啟主伺服器…'],
- ja:['ワークスペース','サーバーを選択','メインに接続しています…'],
- ko:['워크스페이스','서버 선택','메인 서버를 여는 중…'],
- vi:['Không gian làm việc','Chọn máy chủ','Đang mở máy chủ chính…'],
- id:['Ruang kerja','Pilih server','Membuka server utama…'],
- ta:['பணியிடம்','சேவையகத்தைத் தேர்வு செய்யவும்','முதன்மை சேவையகத்தைத் திறக்கிறது…']
+ 'zh-TW':['工作區','開啟工作區','正在開啟工作區…','無法連線至工作區。請檢查網路連線或稍後再試。','再試一次'],
+ ja:['ワークスペース','ワークスペースを開く','ワークスペースを開いています…','ワークスペースに接続できません。接続を確認するか、しばらくしてからもう一度お試しください。','再試行'],
+ ko:['워크스페이스','워크스페이스 열기','워크스페이스를 여는 중…','워크스페이스에 연결할 수 없습니다. 인터넷 연결을 확인하거나 잠시 후 다시 시도하세요.','다시 시도'],
+ vi:['Không gian làm việc','Mở không gian làm việc','Đang mở không gian làm việc…','Không thể kết nối. Hãy kiểm tra kết nối mạng hoặc thử lại sau.','Thử lại'],
+ id:['Ruang kerja','Buka ruang kerja','Membuka ruang kerja…','Tidak dapat terhubung. Periksa koneksi internet atau coba lagi nanti.','Coba lagi'],
+ ta:['பணியிடம்','பணியிடத்தைத் திற','பணியிடம் திறக்கப்படுகிறது…','இணைக்க முடியவில்லை. இணைய இணைப்பைச் சரிபார்க்கவும் அல்லது சிறிது நேரம் கழித்து மீண்டும் முயலவும்.','மீண்டும் முயலவும்']
 };
 
 export async function openApp({doc,location,fetchImpl,timeout=4000,now=Date.now}) {
-  const nav=doc.querySelector('[data-workspace-servers]'), status=doc.getElementById('workspace-entry-status');
-  if (!nav || !status) return;
+  const link=doc.querySelector('[data-main-entry]'), status=doc.getElementById('workspace-entry-status');
+  if (!link || !status) return;
   const app=Object.hasOwn(PATHS,doc.body?.dataset.appEntry) ? doc.body.dataset.appEntry : 'workspace';
-  const links=destinations(app,location.hash);
+  const {main}=destinations(app,location.hash);
+  link.href=main;
   const code=app==='workspace' && /^#lang\/([^/]+)$/.exec(location.hash)?.[1];
   const messages=Object.hasOwn(workspaceMessages,code)?workspaceMessages[code]:null;
-  if(messages&&doc.documentElement){
+  if(messages){
     doc.documentElement.lang=code;
     const heading=doc.querySelector('main h1'),brand=doc.querySelector('main a.brand');
     if(heading)heading.textContent=doc.title='Braintime '+messages[0];
     if(brand)brand.href='/'+code.toLowerCase()+'/';
-    nav.setAttribute('aria-label',messages[1]);
+    link.textContent=messages[1];
   }
-  for (const [server,selector] of [['main','[data-main-entry]'],['limited','[data-limited-entry]']]) {
-    const link=nav.querySelector(selector); if(link) link.href=links[server];
-  }
+  // Older chooser bookmarks still allow manual navigation to the requested app.
   const params=new URLSearchParams(location.search);
-  if (params.has('choose')) {status.textContent=messages?.[1]||'Choose a server.';return;}
-  const requested=params.get('server');
-  if (['main','limited'].includes(requested)) {location.replace(links[requested]);return;}
+  if (params.has('choose')) return;
+  if (params.get('server')==='main') {location.replace(main);return;}
 
   const controller=new AbortController();
-  const manual=()=>{controller.abort();status.textContent=messages?.[1]||'Choose a server.';};
-  nav.addEventListener('click',manual,{once:true}); nav.addEventListener('focusin',manual,{once:true});
-  status.textContent=messages?.[2]||'Opening Main…';
+  const manual=()=>{controller.abort();status.textContent='';};
+  link.addEventListener('click',manual,{once:true}); link.addEventListener('focusin',manual,{once:true});
+  status.textContent=messages?.[2]||'Connecting…';
   try {
     const primary=await probeMain({fetchImpl,timeout,signal:controller.signal,now});
-    if(!controller.signal.aborted)location.replace(primary?links.main:links.limited);
+    if(controller.signal.aborted)return;
+    if(primary){location.replace(main);return;}
+    // A failed probe is local to this browser. Keep the app link usable even
+    // when the status endpoint is unavailable or the device clock is wrong.
+    status.textContent=messages?.[3]||'Couldn’t connect. Check your connection or try again in a moment.';
+    link.textContent=messages?.[4]||'Try again';
   } finally {
-    controller.abort();nav.removeEventListener('click',manual);nav.removeEventListener('focusin',manual);
+    controller.abort();link.removeEventListener('click',manual);link.removeEventListener('focusin',manual);
   }
 }
 

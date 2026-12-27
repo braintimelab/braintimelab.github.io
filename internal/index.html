@@ -10,16 +10,13 @@
   <title>Braintime Workspace · Braintime Laboratory</title>
   <link rel="icon" href="../mouse-data/icons/braintime-mark.png" type="image/png">
   <link rel="stylesheet" href="./portal.css?v=18">
-  <script type="module" src="./workspace-entry.mjs?v=3"></script>
+  <script type="module" src="./workspace-entry.mjs?v=4"></script>
 </head>
 <body data-app-entry="workspace">
   <main class="portal">
     <h1>Braintime Workspace</h1>
-    <nav class="portal-toolbar" aria-label="Workspace servers" data-workspace-servers>
-      <a class="button primary" href="https://workspace.braintime.science/workspace/" data-main-entry>Main</a>
-      <a class="button secondary" href="./limited/" data-limited-entry>Limited</a>
-    </nav>
-    <p id="workspace-entry-status" role="status">Opening Main…</p>
+    <p id="workspace-entry-status" role="status"></p>
+    <a class="button primary" href="https://workspace.braintime.science/workspace/" data-main-entry>Open Workspace</a>
   </main>
   <template id="preserved-legacy-workspace">
   <a class="skip-link" href="#main">Skip to content</a>

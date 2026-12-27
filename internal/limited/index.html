@@ -2,38 +2,24 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://workspace.braintime.science; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="theme-color" content="#f7f4e7">
-  <title>Braintime Workspace · Limited</title>
-  <link rel="icon" href="../../mouse-data/icons/braintime-mark.png" type="image/png">
-  <link rel="stylesheet" href="../portal.css?v=18">
-  <link rel="stylesheet" href="./launcher.css?v=1">
+  <title>Braintime Workspace</title>
+  <link rel="preconnect" href="https://workspace.braintime.science" crossorigin>
+  <link rel="preconnect" href="https://workspace.braintime.science">
+  <link rel="icon" href="/mouse-data/icons/braintime-mark.png" type="image/png">
+  <link rel="stylesheet" href="/assets/app-entry.css?v=2">
+  <script type="module" src="/assets/app-entry.mjs?v=5"></script>
 </head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <a class="brand" href="../../" aria-label="Braintime Laboratory home">
-      <img src="../../mouse-data/icons/braintime-mark.png" width="46" height="46" alt="">
-      <span>Braintime<small>Laboratory</small></span>
-    </a>
-  </header>
-  <main class="portal" id="main" tabindex="-1">
-    <div class="intro">
-      <p class="eyebrow">For internal use only</p>
-      <h1>Braintime Workspace</h1>
-    </div>
-    <nav class="launcher-choices" aria-label="Workspace servers">
-      <a href="https://workspace.braintime.science/workspace/" rel="noreferrer">Main</a>
-      <span aria-current="page">Limited</span>
-    </nav>
-    <section class="launcher-status" aria-labelledby="launcher-scope">
-      <h2 id="launcher-scope">Workspace only</h2>
-      <p>Choose Main to sign in to lab apps and member documents.</p>
-      <p>If Main is unavailable, this menu stays available. Limited application sign-in and data synchronization are still being prepared.</p>
-    </section>
+<body data-app-entry="workspace">
+  <main class="entry">
+    <a class="brand" href="/" aria-label="Braintime Laboratory home"><img src="/mouse-data/icons/braintime-mark.png" width="46" height="46" alt=""><span>Braintime<small>Laboratory</small></span></a>
+    <h1>Braintime Workspace</h1>
+    <p id="workspace-entry-status" role="status"></p>
+    <a href="https://workspace.braintime.science/workspace/" data-main-entry>Open Workspace</a>
   </main>
 </body>
 </html>

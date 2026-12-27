@@ -13,8 +13,12 @@ const backup={...primary,cloudId:'cloud2',mode:'full-backup',service:'degraded',
 const response=value=>new Response(JSON.stringify(value),{headers:{'Content-Type':'application/json'}});
 function fixture(app='workspace',{search='',hash=''}={}) {
   const events=new Map(),links={main:{},recovery:{},limited:{}},status={textContent:''},replaced=[],requests=[];
-  const nav={querySelector(selector){return links[selector.match(/data-(\w+)-entry/)[1]];},addEventListener(name,fn){events.set(name,fn);},removeEventListener(name,fn){if(events.get(name)===fn)events.delete(name);}};
-  const doc={body:{dataset:{appEntry:app}},querySelector(){return nav;},getElementById(){return status;}};
+  links.main={
+    textContent:'Open Workspace',
+    addEventListener(name,fn){events.set(name,fn);},
+    removeEventListener(name,fn){if(events.get(name)===fn)events.delete(name);}
+  };
+  const doc={body:{dataset:{appEntry:app}},documentElement:{lang:'en'},querySelector(key){return key==='[data-main-entry]'?links.main:null;},getElementById(){return status;}};
   const location={search,hash,replace(url){replaced.push(url);}};
   return {doc,location,status,replaced,requests,events,links};
 }
@@ -38,21 +42,42 @@ test('Only the public Main endpoint is contacted',async()=>{
   const f=fixture();await run(f,{fetcher:async url=>{if(url.includes('workspace.braintime.'))await new Promise(resolve=>setTimeout(resolve,5));return response(url.includes('workspace.braintime.')?primary:backup);}});
   assert.equal(f.replaced[0],destinations('workspace').main);
 });
-test('Main failure goes straight to Limited without connecting to Recovery',async()=>{
-  const f=fixture('mouse-data');await run(f,{fetcher:async url=>{if(url.includes('workspace.braintime.'))throw Error('unavailable');return response(backup);}});
-  assert.deepEqual(f.replaced,['/internal/limited/']);
+function assertRetry(f) {
+  assert.deepEqual(f.replaced,[]);
+  assert.match(f.status.textContent,/Couldn’t connect/);
+  assert.equal(f.links.main.textContent,'Try again');
+  assert.equal(f.links.main.href,destinations(f.doc.body.dataset.appEntry,f.location.hash).main);
+  assert.equal(f.links.limited.href,undefined);
+  assert.equal(f.events.size,0);
+}
+test('failed checks keep an app-specific retry in place without calling recovery',async()=>{
+  for(const app of new Set(Object.values(ENTRY_PAGES))){
+    const f=fixture(app,{hash:'#cages'});
+    await run(f,{fetcher:async()=>{throw Error('unavailable');}});
+    assertRetry(f);
+    assert.deepEqual(f.requests.map(r=>r.url),[MAIN_ORIGIN+'/workspace/status']);
+  }
 });
-test('a Main timeout cannot hang navigation, even if fetch ignores cancellation',async()=>{
-  const f=fixture('boards');await run(f,{timeout:10,fetcher:url=>url.includes('workspace.braintime.')?new Promise(()=>{}):response(backup)});
-  assert.deepEqual(f.replaced,['/internal/limited/']);
+test('a Main timeout leaves a direct retry even if fetch ignores cancellation',async()=>{
+  const f=fixture('boards');await run(f,{timeout:10,fetcher:()=>new Promise(()=>{})});
+  assertRetry(f);
 });
-test('A failed check opens the independent Limited Workspace without pretending an app is ready',async()=>{
-  const f=fixture('calculator');await run(f,{fetcher:async()=>{throw Error('offline');}});
-  assert.deepEqual(f.replaced,['/internal/limited/']);
+test('old Limited bookmarks check Main and preserve the original app',async()=>{
+  const f=fixture('reagents',{search:'?server=limited',hash:'#orders'});
+  await run(f);
+  assert.deepEqual(f.replaced,['https://reagents.braintime.science/reagents/#orders']);
+  assert.equal(f.requests.length,1);
+  const offline=fixture('reagents',{search:'?server=limited'});
+  await run(offline,{main:backup});assertRetry(offline);
+  const read=path=>readFile(new URL('../'+path+'/index.html',import.meta.url),'utf8');
+  assert.equal(await read('internal/limited'),await read('workspace'));
+  const internal=(await read('internal')).split('<template')[0];
+  assert.match(internal,/data-main-entry>Open Workspace/);
+  assert.doesNotMatch(internal,/limited|recovery|choose a server/i);
 });
 test('private backups are never queried on public pages, including when Main is unavailable',async()=>{
   const variants=[{writable:true},{policyValidUntil:'2026-11-07T00:00:00Z'},{integrityVerified:false},{authReady:false},{recoveryReady:false},{coverage:'partial'},{deploymentId:'other'},{observedAt:'2026-11-07T00:00:00Z'},{acceptances:{}},{backupCompletedAt:'invalid'},{dataCapturedAt:'2026-11-09T00:00:00Z'}];
-  for(const patch of variants){const f=fixture();await run(f,{main:{},recovery:{...backup,...patch}});assert.deepEqual(f.replaced,['/internal/limited/'],JSON.stringify(patch));assert.deepEqual(f.requests.map(r=>r.url),[MAIN_ORIGIN+'/workspace/status']);}
+  for(const patch of variants){const f=fixture();await run(f,{main:{},recovery:{...backup,...patch}});assertRetry(f);assert.deepEqual(f.requests.map(r=>r.url),[MAIN_ORIGIN+'/workspace/status']);}
 });
 test('Main requires fresh accepted identity, data and service readiness',()=>{
   assert(mainReady(primary,now));
@@ -60,7 +85,7 @@ test('Main requires fresh accepted identity, data and service readiness',()=>{
 });
 test('bad HTTP, content types, large bodies and redirects do not qualify',async()=>{
   const variants=[()=>new Response('{}',{status:503}),()=>new Response(JSON.stringify(primary)),()=>new Response(' '.repeat(8200),{headers:{'Content-Type':'application/json'}}),()=>{const r=response(primary);Object.defineProperty(r,'redirected',{value:true});return r;}];
-  for(const make of variants){const f=fixture();await run(f,{fetcher:async()=>make()});assert.deepEqual(f.replaced,['/internal/limited/']);}
+  for(const make of variants){const f=fixture();await run(f,{fetcher:async()=>make()});assertRetry(f);}
 });
 test('manual choice or keyboard focus cancels automatic navigation',async()=>{
   for(const event of ['click','focusin']){
@@ -69,9 +94,12 @@ test('manual choice or keyboard focus cancels automatic navigation',async()=>{
     f.events.get(event)();resolveMain(response(primary));await done;assert.deepEqual(f.replaced,[]);
   }
 });
-test('explicit server selection and chooser do not depend on availability',async()=>{
-  for(const server of ['main','limited']){const f=fixture('reagents',{search:'?server='+server});await run(f);assert.deepEqual(f.replaced,[destinations('reagents')[server]]);assert.equal(f.requests.length,0);}
-  const f=fixture('primers',{search:'?choose'});await run(f);assert.deepEqual(f.replaced,[]);assert.equal(f.requests.length,0);assert(f.links.main.href);
+test('direct and manual bookmarks remain usable without waiting for a probe',async()=>{
+  const direct=fixture('reagents',{search:'?server=main'});
+  await run(direct);assert.deepEqual(direct.replaced,[destinations('reagents').main]);assert.equal(direct.requests.length,0);
+  const f=fixture('primers',{search:'?choose'});await run(f);
+  assert.deepEqual(f.replaced,[]);assert.equal(f.requests.length,0);
+  assert.equal(f.links.main.href,destinations('primers').main);assert.equal(f.status.textContent,'');
 });
 test('query strings, untrusted routes, setup links and tokens cannot leak to another server',async()=>{
   for(const hash of ['#access_token=secret','#setup/secret','#https://example.test','#cages?code=secret']){
@@ -87,8 +115,11 @@ test('health probes omit sessions, follow no redirects and use only fixed origin
 test('public entry pages have usable manual links and no legacy app startup or authentication',async()=>{
   for(const [folder,app] of Object.entries(ENTRY_PAGES)){
     const html=await readFile(new URL('../'+folder+'/index.html',import.meta.url),'utf8');
-    assert(html.includes('data-app-entry="'+app+'"'),folder);assert.match(html,/data-main-entry>Main/);assert.doesNotMatch(html,/data-recovery-entry|\.ts\.net|Recovery/);assert.match(html,/data-limited-entry>Limited/);
-    assert(!html.includes('app.js?'));assert(!/<input|<form/.test(html));assert.match(html,/assets\/app-entry.mjs\?v=4/);
+    assert(html.includes('data-app-entry="'+app+'"'),folder);assert.match(html,/data-main-entry>Open /);
+    assert.equal((html.match(/data-main-entry/g)||[]).length,1);
+    assert.ok(html.includes('href="'+destinations(app).main+'" data-main-entry'));
+    assert.doesNotMatch(html,/limited|\.ts\.net|recovery|choose a server|opening main/i);
+    assert(!html.includes('app.js?'));assert(!/<input|<form/.test(html));assert.match(html,/assets\/app-entry.mjs\?v=5/);
   }
   for(const app of ['mouse-data','reagents']){
     const html=await readFile(new URL('../'+app+'/legacy.html',import.meta.url),'utf8');
@@ -153,7 +184,7 @@ test('the short names /mouse/ and /animals/ are the Mouse Data entry page, byte 
   for(const app of ['mouse-data','reagents'])assert((await retainedAppEntry(folder(app),app))?.equals(await read(app+'/index.html')),app);
   for(const alias of ALIASES)await assert.rejects(retainedAppEntry(folder(alias),alias),/Unknown public app/);
 });
-test('/mouse/ and /animals/ route exactly like /mouse-data/: Main, then Limited, honouring ?server= and ?choose',async()=>{
+test('/mouse/ and /animals/ route exactly like /mouse-data/: same retry, direct and manual bookmarks',async()=>{
   const routes=async folder=>{
     const html=await readFile(new URL('../'+folder+'/index.html',import.meta.url),'utf8'),app=html.match(/<body data-app-entry="([^"]+)">/)[1];
     const manual=Object.fromEntries([...html.matchAll(/<a href="([^"]+)" data-(main|recovery|limited)-entry>/g)].map(([,href,server])=>[server,href]));
@@ -166,8 +197,8 @@ test('/mouse/ and /animals/ route exactly like /mouse-data/: Main, then Limited,
       serverRecovery:[chosen.replaced,chosen.requests.length],choose:[choose.replaced,choose.requests.length]};
   };
   const expected=await routes('mouse-data');
-  assert.deepEqual(expected,{app:'mouse-data',manual:{main:'https://mouse.braintime.science/mouse-data/',limited:'/internal/limited/'},
-    main:['https://mouse.braintime.science/mouse-data/#cages'],recoveryLink:undefined,mainDown:['/internal/limited/'],bothDown:['/internal/limited/'],
+  assert.deepEqual(expected,{app:'mouse-data',manual:{main:'https://mouse.braintime.science/mouse-data/'},
+    main:['https://mouse.braintime.science/mouse-data/#cages'],recoveryLink:undefined,mainDown:[],bothDown:[],
     serverRecovery:[['https://mouse.braintime.science/mouse-data/'],1],choose:[[],0]});
   for(const alias of ALIASES)assert.deepEqual(await routes(alias),expected,alias);
 });
@@ -326,7 +357,7 @@ test('a click without earlier intent starts the probe itself; a probe already ol
 test('during a wait, a later plain click on another app link replaces it, and new-tab links are never held',async()=>{
   const answer=deferred(),f=site(['/workspace/','/boards/',{href:'/mouse-data/',target:'_blank'}],{fetcher:()=>answer.promise});
   f.fire(f.links[0],'pointerdown');await f.advance(10);assert(f.fire(f.links[0],'click').defaultPrevented);
-  assert(f.fire(f.links[1],'click').defaultPrevented);assert.equal(f.body[0].textContent,'Opening Boards…');
+  assert(f.fire(f.links[1],'click').defaultPrevented);assert.equal(f.body[0].textContent,'Opening Labbook…');
   assert.equal(f.links[0].getAttribute('aria-busy'),null);assert.equal(f.links[1].getAttribute('aria-busy'),'true');
   assert(!f.fire(f.links[2],'click').defaultPrevented,'a target=_blank link opens its tab at once');
   answer.resolve(response(primary));await f.advance(0);assert.deepEqual(f.assigned,[destinations('boards').main]);
@@ -422,7 +453,7 @@ test('links to the short names /mouse/ and /animals/ take the fast path exactly 
     const answer=deferred(),held=site([href],{fetcher:()=>answer.promise});held.fire(held.links[0],'touchstart');await held.advance(80);
     assert(held.fire(held.links[0],'click').defaultPrevented);assert.equal(held.body[0].textContent,'Opening Mouse Data…');
     answer.resolve(response(primary));await held.advance(0);assert.deepEqual(held.assigned,['https://mouse.braintime.science/mouse-data/'],href);
-    // ...and otherwise the short entry page itself, which then decides Main -> Limited like /mouse-data/.
+    // ...and otherwise the short entry page itself, which checks Main like /mouse-data/.
     const hung=site([href],{fetcher:()=>new Promise(()=>{})});hung.hover(hung.links[0]);await hung.advance(300);
     assert(hung.fire(hung.links[0],'click').defaultPrevented);await hung.advance(PATIENCE-300);
     assert.deepEqual(hung.assigned,['https://braintimelab.github.io'+href],href);hung.emit('pagehide');
@@ -442,7 +473,7 @@ test('the fast path sends no credentials and never touches cookies or browser st
 });
 test('the homepage loads the fast path as a module, with its links and no inline script or style unchanged',async()=>{
   const home=await readFile(new URL('../index.html',import.meta.url),'utf8');
-  assert.match(home,/<script type="module" src="assets\/entry-links\.mjs\?v=2"><\/script>/);
+  assert.match(home,/<script type="module" src="assets\/entry-links\.mjs\?v=3"><\/script>/);
   assert.equal([...home.matchAll(/href="\/workspace\/#lang\/en"/g)].length,2);
   assert.doesNotMatch(home,/<script(?![^>]*\bsrc=)[^>]*>|<style|\sstyle=|\son[a-z]+=/i);
 });
@@ -453,9 +484,9 @@ async function publicLinks(){
   for(const page of pages){
     const html=await readFile(new URL(page,root),'utf8');
     const entries=[...html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(match=>new URL(match[1],'https://braintimelab.github.io/'+page)).filter(url=>url.origin==='https://braintimelab.github.io'&&!url.search&&/^\/(workspace|boards|mouse-data|mouse|animals|reagents|primers|calculator|internal)\/(index\.html)?$/.test(url.pathname));
-    const script=html.match(/<script type="module" src="([^"]*assets\/entry-links\.mjs\?v=2)"><\/script>/);
+    const script=html.match(/<script type="module" src="([^"]*assets\/entry-links\.mjs\?v=3)"><\/script>/);
     const noScripts=/http-equiv="Content-Security-Policy"/.test(html)&&!/script-src 'self'/.test(html);
-    if(script){assert(entries.length&&!noScripts,page);assert.equal(new URL(script[1],'https://braintimelab.github.io/'+page).href,'https://braintimelab.github.io/assets/entry-links.mjs?v=2',page);wired.push(page);}
+    if(script){assert(entries.length&&!noScripts,page);assert.equal(new URL(script[1],'https://braintimelab.github.io/'+page).href,'https://braintimelab.github.io/assets/entry-links.mjs?v=3',page);wired.push(page);}
     if(entries.length&&!noScripts)linking.push(page);
   }
   return {linking,wired};
@@ -471,7 +502,7 @@ test('only the homepages load the fast path in every language and Workspace entr
   assert.match(internal,/<body data-app-entry="workspace">/);assert.match(internal,/<script type="module" src="\.\/workspace-entry\.mjs\?v=\d+"><\/script>/);
   assert.match(await readFile(new URL('../internal/workspace-entry.mjs',import.meta.url),'utf8'),/\nexport \* from '\.\.\/assets\/app-entry\.mjs\?v=\d+';\n$/);
 });
-test('entry pages warm only Main within their CSP and share the v4 module with /internal/',async()=>{
+test('entry pages warm only Main within their CSP and share the v5 module with /internal/',async()=>{
   for(const folder of Object.keys(ENTRY_PAGES)){
     const html=await readFile(new URL('../'+folder+'/index.html',import.meta.url),'utf8');
     const hints=[...html.matchAll(/<link rel="preconnect" href="([^"]+)"( crossorigin)?>/g)].map(match=>[match[1],Boolean(match[2])]);
@@ -480,15 +511,15 @@ test('entry pages warm only Main within their CSP and share the v4 module with /
     for(const [origin] of hints)assert(connect.includes(origin),folder);
     assert.match(csp,/script-src 'self'; style-src 'self';/);assert(html.indexOf('preconnect')>html.indexOf('Content-Security-Policy'));
   }
-  assert.match(await readFile(new URL('../internal/workspace-entry.mjs',import.meta.url),'utf8'),/'\.\.\/assets\/app-entry\.mjs\?v=4'/);
+  assert.match(await readFile(new URL('../internal/workspace-entry.mjs',import.meta.url),'utf8'),/'\.\.\/assets\/app-entry\.mjs\?v=5'/);
 });
 test('every importer of app-entry.mjs uses one token, so a cached older copy never meets newer code',async()=>{
   // Bump the token everywhere at once whenever app-entry.mjs changes, and never reuse one for different bytes.
   const {readdir}=await import('node:fs/promises'),root=new URL('../',import.meta.url),tokens=new Map();
   const files=(await readdir(root,{recursive:true})).filter(path=>/\.(html|mjs|js)$/.test(path)&&!/^(tests|node_modules)\//.test(path));
   for(const file of files)for(const match of (await readFile(new URL(file,root),'utf8')).matchAll(/app-entry\.mjs\?v=(\d+)/g))tokens.set(file,[...(tokens.get(file)||[]),match[1]]);
-  assert.deepEqual([...tokens.keys()].sort(),['animals/index.html','assets/entry-links.mjs','boards/index.html','calculator/index.html','internal/workspace-entry.mjs','mouse-data/index.html','mouse/index.html','primers/index.html','reagents/index.html','workspace/index.html']);
-  assert.deepEqual([...new Set([...tokens.values()].flat())],['4']);
+  assert.deepEqual([...tokens.keys()].sort(),['animals/index.html','assets/entry-links.mjs','boards/index.html','calculator/index.html','internal/limited/index.html','internal/workspace-entry.mjs','mouse-data/index.html','mouse/index.html','primers/index.html','reagents/index.html','workspace/index.html']);
+  assert.deepEqual([...new Set([...tokens.values()].flat())],['5']);
 });
 
 test('each visible homepage locale survives the Workspace and internal gateways', async()=>{
@@ -509,12 +540,19 @@ test('each visible homepage locale survives the Workspace and internal gateways'
   assert.deepEqual(seen,new Set(['en','zh-TW','ja','ko','id','vi','ta']));
 });
 
-test('the server choice follows a recognized Workspace locale only',async()=>{
+test('manual and retry labels follow a recognized Workspace locale only',async()=>{
  for(const lang of ['en','zh-TW','ja','ko','vi','id','ta','bad','constructor']){
+  const fallback=['en','bad','constructor'].includes(lang);
   const f=fixture('workspace',{hash:'#lang/'+lang,search:'?choose'});
   await run(f);
-  assert.equal(f.status.textContent.startsWith('Choose a server.'),['en','bad','constructor'].includes(lang));
-  const app=fixture('calculator',{hash:'#lang/'+lang,search:'?choose'});
-  await run(app);assert.match(app.status.textContent,/^Choose a server\./);
+  assert.equal(f.links.main.textContent==='Open Workspace',fallback);
+  assert.equal(f.doc.documentElement.lang,fallback?'en':lang);
+  const failed=fixture('workspace',{hash:'#lang/'+lang});
+  await run(failed,{main:{}});
+  assert.ok(failed.status.textContent);
+  assert.equal(failed.links.main.textContent==='Try again',fallback);
+  assert.equal(failed.links.main.href,MAIN_ORIGIN+'/workspace/#lang/'+lang);
+  const app=fixture('calculator',{hash:'#lang/'+lang});
+  await run(app,{main:{}});assertRetry(app);
  }
 });
