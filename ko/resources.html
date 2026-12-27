@@ -9,8 +9,8 @@
 <link rel="icon" href="/assets/images/braintime-121x138.png">
 <link rel="stylesheet" href="/assets/site.css?v=lab-footer-2">
 <script src="/assets/site.js?v=languages" defer></script>
-<link rel="stylesheet" href="/assets/resources.css?v=7">
-<script src="/assets/resources.js?v=guides-1" defer></script>
+<link rel="stylesheet" href="/assets/resources.css?v=8">
+<script src="/assets/resources.js?v=guides-2" defer></script>
 <!-- language metadata -->
 <link rel="stylesheet" href="/assets/languages.css">
 <script src="/assets/languages.js" defer></script>
@@ -117,7 +117,7 @@
                   위상 군집
                 </span>
               </span>
-              <span class="scn-expand">전체 분석 보기<span aria-hidden="true"> ⤢</span></span>
+              <span class="scn-expand">해설과 함께 그림 보기<span aria-hidden="true"> ⤢</span></span>
             </a>
             <figcaption>Bmal1-ELuc · Fig. 3B · 100 µm</figcaption>
           </figure>
@@ -130,11 +130,32 @@
           </ul>
           <small class="method-links" role="note"><a href="https://doi.org/10.1523/JNEUROSCI.5586-11.2012">Myung et al. · J. Neurosci. 2012</a></small>
           </div>
+          <section class="worked-example">
+            <header><small>계산 예시</small><h4>두 정점을 찾아 시계 비교하기</h4></header>
+            <img loading="lazy" src="/assets/research/guide-phase.svg" width="420" height="180" alt="두 정점을 찾아 시계 비교하기">
+            <div>
+              <p>A의 정점은 6시간과 30시간, B는 10시간과 34시간입니다. 둘 다 주기는 24시간이지만 B가 매번 4시간 늦습니다. 이 일정한 시간차가 위상차입니다.</p>
+              <p>B의 정점이 10시간과 33시간이라면 주기는 23시간이고 차이는 4시간에서 3시간으로 줄어듭니다. 첫날의 위상 지도만 보면 이 변화를 놓칩니다.</p>
+            </div>
+          </section>
         </div>
         <div class="full-figure" hidden>
-          <button type="button" class="guide-back"><span aria-hidden="true">← </span>설명으로 돌아가기</button>
-          <a href="/assets/research/scn-bmal1-analysis.png"><img alt="시교차상핵(SCN) 배양, Bmal1-ELuc 영상과 리듬 분석" width="1515" height="815"></a>
-          <p><small>Myung et al. · J. Neurosci. 2012 · Fig. 3B</small> 각 격자에서 시계열을 얻습니다. 추세를 제거하고 정규화한 뒤 리듬의 유사성에 따라 위상이 앞선 군집, 중간 군집, 뒤처진 군집으로 나눕니다.</p>
+          <div class="figure-tools">
+            <button type="button" class="guide-back"><span aria-hidden="true">← </span>설명으로 돌아가기</button>
+            <button type="button" class="annotation-toggle" aria-pressed="true">그림 설명</button>
+          </div>
+          <div class="annotated-plate">
+            <div class="plate-art">
+              <a href="/assets/research/scn-bmal1-analysis.png"><img alt="시교차상핵(SCN) 배양, Bmal1-ELuc 영상과 리듬 분석" width="1515" height="815"></a>
+              <div class="marks" aria-hidden="true"><span></span><span></span><span></span></div>
+            </div>
+            <ol class="figure-notes">
+              <li><strong>픽셀에서 리듬으로</strong><span>격자 한 칸마다 밝기 곡선 하나를 얻습니다. 이웃 세포의 빛도 들어올 수 있으므로 한 칸을 하나의 측정 영역으로 봅니다.</span></li>
+              <li><strong>정점 시각 찾기</strong><span>천천히 움직이는 기준선을 빼면 진동이 드러납니다. 정규화하면 곡선의 척도가 같아집니다. 방출한 빛의 양을 비교하려면 원래 곡선을 보세요.</span></li>
+              <li><strong>색의 의미</strong><span>기록 전체에서 리듬의 시점이 비슷한 영역을 세 가지 색으로 묶었습니다. 이 절편의 색만으로 세포가 세 종류라고 할 수는 없습니다.</span></li>
+            </ol>
+          </div>
+          <small>Myung et al. · J. Neurosci. 2012 · Fig. 3B</small>
         </div>
       </article>
       <article class="method-guide" id="scn-pace">
@@ -147,7 +168,7 @@
           <figure class="guide-preview">
             <a class="figure-open" href="/assets/research/cp-scn-fig5.webp">
               <img loading="lazy" src="/assets/research/cp-scn-fig5-preview.webp" alt="맥락얼기와 함께 또는 따로 배양한 SCN의 리듬 비교" width="814" height="551">
-              <span class="scn-expand">그림 전체 보기<span aria-hidden="true"> ⤢</span></span>
+              <span class="scn-expand">해설과 함께 그림 보기<span aria-hidden="true"> ⤢</span></span>
             </a>
             <figcaption>Myung et al. · Fig. 5</figcaption>
           </figure>
@@ -167,11 +188,32 @@
           </ul>
           <small class="method-links" role="note"><a href="https://doi.org/10.1038/s41467-018-03507-2">Myung et al. · Nat. Commun. 2018</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
           </div>
+          <section class="worked-example">
+            <header><small>계산 예시</small><h4>정점 간격이 점점 벌어지는 이유</h4></header>
+            <img loading="lazy" src="/assets/research/guide-pairs.svg" width="420" height="183" alt="정점 간격이 점점 벌어지는 이유">
+            <div>
+              <p>예시 곡선의 첫 정점을 맞춥니다. A의 주기가 24시간이고 B가 23시간이면 다음 정점은 1시간 차이 납니다. 세 주기 뒤에는 3시간으로 벌어집니다.</p>
+              <p>논문에서는 각 동물의 SCN 양쪽을 한 쌍으로 비교했습니다. 각 쌍의 변화 방향을 살펴보세요. 모식도의 시간은 계산 예시이고 실측값은 논문 그림에서 볼 수 있습니다.</p>
+            </div>
+          </section>
         </div>
         <div class="full-figure" hidden>
-          <button type="button" class="guide-back"><span aria-hidden="true">← </span>설명으로 돌아가기</button>
-          <a href="/assets/research/cp-scn-fig5.webp"><img alt="맥락얼기와 함께 또는 따로 배양한 SCN의 리듬 비교" width="1628" height="1102"></a>
-          <p><small>Myung et al. · Fig. 5</small> 오른쪽 위의 각 선은 같은 SCN의 양쪽을 연결합니다. 오른쪽 점이 낮으면 맥락얼기와 함께 배양했을 때 주기가 더 짧다는 뜻입니다. 아래 그래프는 반대 실험입니다.</p>
+          <div class="figure-tools">
+            <button type="button" class="guide-back"><span aria-hidden="true">← </span>설명으로 돌아가기</button>
+            <button type="button" class="annotation-toggle" aria-pressed="true">그림 설명</button>
+          </div>
+          <div class="annotated-plate">
+            <div class="plate-art">
+              <a href="/assets/research/cp-scn-fig5.webp"><img alt="맥락얼기와 함께 또는 따로 배양한 SCN의 리듬 비교" width="1628" height="1102"></a>
+              <div class="marks" aria-hidden="true"><span></span><span></span><span></span></div>
+            </div>
+            <ol class="figure-notes">
+              <li><strong>빛의 출처</strong><span>윗줄에서는 SCN만 빛을 냅니다. 실선은 맥락얼기와 함께 배양한 쪽, 파선은 다른 쪽의 곡선입니다.</span></li>
+              <li><strong>선을 하나씩 읽기</strong><span>네 선은 각각 대조군과 맥락얼기와 함께 배양한 쪽을 잇습니다. 네 선 모두 오른쪽으로 내려가므로 모든 쌍에서 함께 배양한 SCN의 주기가 짧아졌습니다.</span></li>
+              <li><strong>반대로 비교하기</strong><span>맥락얼기가 리포터를 지니면 선이 오르기도 하고 내리기도 합니다. 맥락얼기 주기에서 일관된 변화를 찾을 수 없었습니다.</span></li>
+            </ol>
+          </div>
+          <small>Myung et al. · Fig. 5</small>
         </div>
       </article>
       <article class="method-guide" id="relay-lens">
@@ -184,7 +226,7 @@
           <figure class="guide-preview">
             <a class="figure-open" href="/assets/research/optics-fig2.jpg">
               <img loading="lazy" src="/assets/research/optics-fig2a.webp" alt="세 가지 렌즈 조합으로 촬영한 SCN 생물발광" width="856" height="417">
-              <span class="scn-expand">그림 전체 보기<span aria-hidden="true"> ⤢</span></span>
+              <span class="scn-expand">해설과 함께 그림 보기<span aria-hidden="true"> ⤢</span></span>
             </a>
             <figcaption>Myung · Fig. 2A · 100 µm</figcaption>
           </figure>
@@ -203,11 +245,32 @@
           </ul>
           <small class="method-links" role="note"><a href="https://doi.org/10.3390/s24186041">Myung · Sensors 2024</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
           </div>
+          <section class="worked-example">
+            <header><small>계산 예시</small><h4>왜 더 밝아 보일까요?</h4></header>
+            <img loading="lazy" src="/assets/research/guide-pixels.svg" width="420" height="203" alt="왜 더 밝아 보일까요?">
+            <div>
+              <p>같은 조직을 카메라에 투영합니다. 축소 렌즈로 가로와 세로가 각각 55%가 되면 면적은 0.55 × 0.55 ≈ 0.30으로 원래의 약 30%가 됩니다.</p>
+              <p>더 적은 픽셀에 빛이 모이고 조직 자체의 발광량은 그대로입니다. 크기를 비교할 때는 축척 막대를 보고 강도를 비교할 때는 주변 배경 신호를 먼저 빼세요.</p>
+            </div>
+          </section>
         </div>
         <div class="full-figure" hidden>
-          <button type="button" class="guide-back"><span aria-hidden="true">← </span>설명으로 돌아가기</button>
-          <a href="/assets/research/optics-fig2.jpg"><img alt="세 가지 렌즈 조합으로 촬영한 SCN 생물발광" width="1508" height="994"></a>
-          <p><small>Myung · Fig. 2</small> 가운데는 20배 대물렌즈와 릴레이 렌즈를 함께 쓴 영상입니다. 같은 대물렌즈만 쓴 오른쪽과 비교해 보세요. 흰색 막대는 모두 100 µm입니다.</p>
+          <div class="figure-tools">
+            <button type="button" class="guide-back"><span aria-hidden="true">← </span>설명으로 돌아가기</button>
+            <button type="button" class="annotation-toggle" aria-pressed="true">그림 설명</button>
+          </div>
+          <div class="annotated-plate">
+            <div class="plate-art">
+              <a href="/assets/research/optics-fig2.jpg"><img alt="세 가지 렌즈 조합으로 촬영한 SCN 생물발광" width="1508" height="994"></a>
+              <div class="marks" aria-hidden="true"><span></span><span></span><span></span></div>
+            </div>
+            <ol class="figure-notes">
+              <li><strong>같은 조직 비교하기</strong><span>가운데와 오른쪽 모두 같은 20배 대물렌즈를 사용했습니다. 가운데는 0.55배 릴레이 렌즈를 추가했습니다. 밝은 두 영역과 100 µm 막대의 길이를 비교하세요.</span></li>
+              <li><strong>배경 찾기</strong><span>입체 그래프에서 솟은 모서리는 카메라 배경 신호입니다. 어두운 예시의 가운데 열에서 배경 위로 솟은 두 봉우리를 찾으세요.</span></li>
+              <li><strong>분모 확인하기</strong><span>D에서는 렌즈 조합을 10배 대물렌즈와 비교합니다. 절편 네 개의 평균 신호비는 1.78입니다. 20배 영상 두 장의 비교와는 분모가 다릅니다.</span></li>
+            </ol>
+          </div>
+          <small>Myung · Fig. 2</small>
         </div>
       </article>
       <article class="method-guide" id="pregnancy-weight">
@@ -220,7 +283,7 @@
           <figure class="guide-preview">
             <a class="figure-open" href="/assets/research/embryo-fig1.webp">
               <img loading="lazy" src="/assets/research/vitet-clock-onset.webp" alt="배아 4VCP와 SCN에서 PER2 리듬이 나타나는 시점" width="900" height="242">
-              <span class="scn-expand">그림 전체 보기<span aria-hidden="true"> ⤢</span></span>
+              <span class="scn-expand">해설과 함께 그림 보기<span aria-hidden="true"> ⤢</span></span>
             </a>
             <figcaption>Vitet et al. · Fig. 1B · v4</figcaption>
           </figure>
@@ -240,11 +303,32 @@
           </ul>
           <small class="method-links" role="note"><a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v5">Vitet et al. · bioRxiv · <span>사전 공개 논문</span></a> · <a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v4">Fig. 1 · v4</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="method-credit"><span>어미 체중으로 배아 일령 추정</span> · Hélène Vitet</span></small>
           </div>
+          <section class="worked-example">
+            <header><small>계산 예시</small><h4>두 시간축 구분하기</h4></header>
+            <img loading="lazy" src="/assets/research/guide-days.svg" width="420" height="198" alt="두 시간축 구분하기">
+            <div>
+              <p>E13.5는 채취 당시의 배아 일령이고 기록의 2일은 배양을 시작한 뒤 지난 시간입니다. 배양 접시에서의 이틀이 체내 발달 이틀과 같다고 볼 수 없으므로 둘 다 기록합니다.</p>
+              <p>교배 기록상 E12.5와 E13.5가 모두 가능하다면 체중 변화 옆에 그 범위를 적으세요. 4 g 증가만으로는 어느 날인지 결정할 수 없습니다.</p>
+            </div>
+          </section>
         </div>
         <div class="full-figure" hidden>
-          <button type="button" class="guide-back"><span aria-hidden="true">← </span>설명으로 돌아가기</button>
-          <a href="/assets/research/embryo-fig1.webp"><img alt="배아 4VCP와 SCN에서 PER2 리듬이 나타나는 시점" width="1660" height="2123"></a>
-          <p><small>Vitet et al. · Fig. 1 · v4</small> 빨간 선은 제4뇌실 맥락얼기(4VCP)에서 일주기 리듬이 나타나는 시점을 보여 줍니다. 검은 선은 SCN에서 더 늦게 나타나는 리듬을 표시합니다. 체중 수치는 설명을 위한 예시입니다.</p>
+          <div class="figure-tools">
+            <button type="button" class="guide-back"><span aria-hidden="true">← </span>설명으로 돌아가기</button>
+            <button type="button" class="annotation-toggle" aria-pressed="true">그림 설명</button>
+          </div>
+          <div class="annotated-plate">
+            <div class="plate-art">
+              <a href="/assets/research/embryo-fig1.webp"><img alt="배아 4VCP와 SCN에서 PER2 리듬이 나타나는 시점" width="1660" height="2123"></a>
+              <div class="marks" aria-hidden="true"><span></span><span></span><span></span></div>
+            </div>
+            <ol class="figure-notes">
+              <li><strong>시간축부터 보기</strong><span>빨간 선은 제4뇌실 맥락얼기(4VCP)에서 먼저 나타나는 PER2 리듬을, 검은 선은 SCN에서 더 늦게 나타나는 리듬을 표시합니다.</span></li>
+              <li><strong>같은 일령 비교하기</strong><span>D의 두 영역은 같은 E13.5 절편에서 얻었습니다. 오른쪽의 반복되는 정점과 왼쪽 시상하부의 비교적 평평한 곡선을 비교하세요.</span></li>
+              <li><strong>분리한 조직 살펴보기</strong><span>F에서는 E13.5의 4VCP를 분리해도 정점이 반복됩니다. 가로축은 배양 일수입니다. 어미 체중의 예시는 이 측정과 별개입니다.</span></li>
+            </ol>
+          </div>
+          <small>Vitet et al. · Fig. 1 · v4</small>
         </div>
       </article>
     </section>

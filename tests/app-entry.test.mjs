@@ -545,6 +545,12 @@ test('Resources links to the public calculator and published methods in every la
       const expanded=guide.split('<div class="full-figure" hidden>')[1];
       assert(expanded.includes('href="'+original+'"'));
       assert.doesNotMatch(expanded,/<img[^>]*\bsrc=/);
+      const diagram='assets/research/guide-'+['phase','pairs','pixels','days'][i]+'.svg';
+      assert(guide.includes('<img loading="lazy" src="'+(lang?'/':'')+diagram+'"'));
+      assert.match(await readFile(new URL('../'+diagram,import.meta.url),'utf8'),/^<svg /);
+      assert.match(expanded,/<button type="button" class="annotation-toggle" aria-pressed="true">[^<]+<\/button>/);
+      assert.equal(expanded.match(/<li><strong>/g)?.length,3);
+      assert.equal(expanded.match(/<span><\/span>/g)?.length,3);
       if (i) assert.match(guide,/<a rel="license" href="https:\/\/creativecommons.org\/licenses\/by\/4.0\/"/);
       const findings=guide.split('<ul class="method-findings">')[1].split('</ul>')[0];
       assert.doesNotMatch(findings,/<a |<strong>/);

@@ -9,8 +9,8 @@
 <link rel="icon" href="/assets/images/braintime-121x138.png">
 <link rel="stylesheet" href="/assets/site.css?v=lab-footer-2">
 <script src="/assets/site.js?v=languages" defer></script>
-<link rel="stylesheet" href="/assets/resources.css?v=7">
-<script src="/assets/resources.js?v=guides-1" defer></script>
+<link rel="stylesheet" href="/assets/resources.css?v=8">
+<script src="/assets/resources.js?v=guides-2" defer></script>
 <!-- language metadata -->
 <link rel="stylesheet" href="/assets/languages.css">
 <script src="/assets/languages.js" defer></script>
@@ -117,7 +117,7 @@
                   位相クラスター
                 </span>
               </span>
-              <span class="scn-expand">解析の全体図を見る<span aria-hidden="true"> ⤢</span></span>
+              <span class="scn-expand">解説付きの図を見る<span aria-hidden="true"> ⤢</span></span>
             </a>
             <figcaption>Bmal1-ELuc · Fig. 3B · 100 µm</figcaption>
           </figure>
@@ -130,11 +130,32 @@
           </ul>
           <small class="method-links" role="note"><a href="https://doi.org/10.1523/JNEUROSCI.5586-11.2012">Myung et al. · J. Neurosci. 2012</a></small>
           </div>
+          <section class="worked-example">
+            <header><small>計算例</small><h4>二つのピークから時計を比べる</h4></header>
+            <img loading="lazy" src="/assets/research/guide-phase.svg" width="420" height="180" alt="二つのピークから時計を比べる">
+            <div>
+              <p>A のピークは 6 時間後と 30 時間後、B は 10 時間後と 34 時間後です。周期はどちらも 24 時間で、B は毎回 4 時間遅れます。この一定のずれが位相差です。</p>
+              <p>では、B のピークが 10 時間後と 33 時間後ならどうでしょう。周期は 23 時間で、ずれは 4 時間から 3 時間に縮まります。初日の位相マップだけではこの変化を見落とします。</p>
+            </div>
+          </section>
         </div>
         <div class="full-figure" hidden>
-          <button type="button" class="guide-back"><span aria-hidden="true">← </span>解説に戻る</button>
-          <a href="/assets/research/scn-bmal1-analysis.png"><img alt="視交叉上核（SCN）の培養、Bmal1-ELuc イメージングとリズム解析" width="1515" height="815"></a>
-          <p><small>Myung et al. · J. Neurosci. 2012 · Fig. 3B</small> 格子ごとに時系列を抽出し、トレンドを除去して正規化します。リズムの類似性から、位相が進んだ群、中間の群、遅れた群に分かれます。</p>
+          <div class="figure-tools">
+            <button type="button" class="guide-back"><span aria-hidden="true">← </span>解説に戻る</button>
+            <button type="button" class="annotation-toggle" aria-pressed="true">図の注釈</button>
+          </div>
+          <div class="annotated-plate">
+            <div class="plate-art">
+              <a href="/assets/research/scn-bmal1-analysis.png"><img alt="視交叉上核（SCN）の培養、Bmal1-ELuc イメージングとリズム解析" width="1515" height="815"></a>
+              <div class="marks" aria-hidden="true"><span></span><span></span><span></span></div>
+            </div>
+            <ol class="figure-notes">
+              <li><strong>画素からリズムへ</strong><span>区画ごとに明るさの時系列が得られます。隣の細胞からの光も入りうるので、一つの測定領域として扱います。</span></li>
+              <li><strong>ピークの時刻を読む</strong><span>ゆっくり動く基線を引くと振動が見えます。正規化で波形の尺度をそろえます。発光量を比べるときは元の波形に戻りましょう。</span></li>
+              <li><strong>色の意味</strong><span>記録全体でリズムのタイミングが近い領域を 3 色に分けています。この切片の分布を表す色から、細胞が 3 種類あるとは言えません。</span></li>
+            </ol>
+          </div>
+          <small>Myung et al. · J. Neurosci. 2012 · Fig. 3B</small>
         </div>
       </article>
       <article class="method-guide" id="scn-pace">
@@ -147,7 +168,7 @@
           <figure class="guide-preview">
             <a class="figure-open" href="/assets/research/cp-scn-fig5.webp">
               <img loading="lazy" src="/assets/research/cp-scn-fig5-preview.webp" alt="脈絡叢との共培養の有無による SCN のリズムの比較" width="814" height="551">
-              <span class="scn-expand">図全体を見る<span aria-hidden="true"> ⤢</span></span>
+              <span class="scn-expand">解説付きの図を見る<span aria-hidden="true"> ⤢</span></span>
             </a>
             <figcaption>Myung et al. · Fig. 5</figcaption>
           </figure>
@@ -167,11 +188,32 @@
           </ul>
           <small class="method-links" role="note"><a href="https://doi.org/10.1038/s41467-018-03507-2">Myung et al. · Nat. Commun. 2018</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
           </div>
+          <section class="worked-example">
+            <header><small>計算例</small><h4>なぜピークが次第にずれる？</h4></header>
+            <img loading="lazy" src="/assets/research/guide-pairs.svg" width="420" height="183" alt="なぜピークが次第にずれる？">
+            <div>
+              <p>例の二つの波形で最初のピークをそろえます。A が 24 時間、B が 23 時間周期なら、次のピークは 1 時間ずれ、3 周期後には 3 時間ずれます。</p>
+              <p>論文では各個体の SCN の左右を対にしています。各対で変化の向きを比べてください。模式図の時刻は計算例です。実測値は論文の図で確認できます。</p>
+            </div>
+          </section>
         </div>
         <div class="full-figure" hidden>
-          <button type="button" class="guide-back"><span aria-hidden="true">← </span>解説に戻る</button>
-          <a href="/assets/research/cp-scn-fig5.webp"><img alt="脈絡叢との共培養の有無による SCN のリズムの比較" width="1628" height="1102"></a>
-          <p><small>Myung et al. · Fig. 5</small> 右上の各線は同じ SCN の左右を結んでいます。右側の点が低いほど、脈絡叢との共培養で周期が短くなったことを示します。下のグラフは逆の実験です。</p>
+          <div class="figure-tools">
+            <button type="button" class="guide-back"><span aria-hidden="true">← </span>解説に戻る</button>
+            <button type="button" class="annotation-toggle" aria-pressed="true">図の注釈</button>
+          </div>
+          <div class="annotated-plate">
+            <div class="plate-art">
+              <a href="/assets/research/cp-scn-fig5.webp"><img alt="脈絡叢との共培養の有無による SCN のリズムの比較" width="1628" height="1102"></a>
+              <div class="marks" aria-hidden="true"><span></span><span></span><span></span></div>
+            </div>
+            <ol class="figure-notes">
+              <li><strong>どこが光る？</strong><span>上段で発光するのは SCN だけです。実線は脈絡叢と共培養した側、破線はもう一方の波形です。</span></li>
+              <li><strong>線を 1 本ずつたどる</strong><span>各線は同じ個体の対照側と共培養側を結びます。4 本とも右下がりなので、どの対でも共培養側の SCN の周期が短くなりました。</span></li>
+              <li><strong>逆の実験</strong><span>脈絡叢にレポーターを持たせると線の傾きは上下に分かれます。脈絡叢の周期に一貫した変化は検出されませんでした。</span></li>
+            </ol>
+          </div>
+          <small>Myung et al. · Fig. 5</small>
         </div>
       </article>
       <article class="method-guide" id="relay-lens">
@@ -184,7 +226,7 @@
           <figure class="guide-preview">
             <a class="figure-open" href="/assets/research/optics-fig2.jpg">
               <img loading="lazy" src="/assets/research/optics-fig2a.webp" alt="3 種類のレンズ構成で撮影した SCN の生物発光" width="856" height="417">
-              <span class="scn-expand">図全体を見る<span aria-hidden="true"> ⤢</span></span>
+              <span class="scn-expand">解説付きの図を見る<span aria-hidden="true"> ⤢</span></span>
             </a>
             <figcaption>Myung · Fig. 2A · 100 µm</figcaption>
           </figure>
@@ -203,11 +245,32 @@
           </ul>
           <small class="method-links" role="note"><a href="https://doi.org/10.3390/s24186041">Myung · Sensors 2024</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
           </div>
+          <section class="worked-example">
+            <header><small>計算例</small><h4>なぜ明るく見える？</h4></header>
+            <img loading="lazy" src="/assets/research/guide-pixels.svg" width="420" height="203" alt="なぜ明るく見える？">
+            <div>
+              <p>同じ組織をカメラに投影します。縮小レンズで像の幅と高さがそれぞれ 55% になると、面積は 0.55 × 0.55 ≈ 0.30、元の約 30% です。</p>
+              <p>少ない画素に光が集まり、組織自体の発光量は変わりません。大きさの比較にはスケールバーを使い、強度を比べる前に近くの背景信号を引きます。</p>
+            </div>
+          </section>
         </div>
         <div class="full-figure" hidden>
-          <button type="button" class="guide-back"><span aria-hidden="true">← </span>解説に戻る</button>
-          <a href="/assets/research/optics-fig2.jpg"><img alt="3 種類のレンズ構成で撮影した SCN の生物発光" width="1508" height="994"></a>
-          <p><small>Myung · Fig. 2</small> 中央は 20 倍の対物レンズにリレーレンズを加えた画像です。同じ対物レンズだけを使った右の画像と比べてください。白いスケールバーはすべて 100 µm です。</p>
+          <div class="figure-tools">
+            <button type="button" class="guide-back"><span aria-hidden="true">← </span>解説に戻る</button>
+            <button type="button" class="annotation-toggle" aria-pressed="true">図の注釈</button>
+          </div>
+          <div class="annotated-plate">
+            <div class="plate-art">
+              <a href="/assets/research/optics-fig2.jpg"><img alt="3 種類のレンズ構成で撮影した SCN の生物発光" width="1508" height="994"></a>
+              <div class="marks" aria-hidden="true"><span></span><span></span><span></span></div>
+            </div>
+            <ol class="figure-notes">
+              <li><strong>同じ組織を比べる</strong><span>中央と右は同じ 20 倍の対物レンズです。中央には 0.55 倍のリレーレンズを加えています。左右の明るい領域と 100 µm のバーの長さを比較しましょう。</span></li>
+              <li><strong>背景を見つける</strong><span>立体図の隅の盛り上がりはカメラの背景信号です。暗い例では、中央の列で背景より高い二つの山を探します。</span></li>
+              <li><strong>分母を確認する</strong><span>D はレンズの組み合わせを 10 倍の対物レンズと比較しています。信号比は 4 切片の平均で 1.78 でした。20 倍同士の比較とは分母が異なります。</span></li>
+            </ol>
+          </div>
+          <small>Myung · Fig. 2</small>
         </div>
       </article>
       <article class="method-guide" id="pregnancy-weight">
@@ -220,7 +283,7 @@
           <figure class="guide-preview">
             <a class="figure-open" href="/assets/research/embryo-fig1.webp">
               <img loading="lazy" src="/assets/research/vitet-clock-onset.webp" alt="胎生期の 4VCP と SCN における PER2 リズムの出現時期" width="900" height="242">
-              <span class="scn-expand">図全体を見る<span aria-hidden="true"> ⤢</span></span>
+              <span class="scn-expand">解説付きの図を見る<span aria-hidden="true"> ⤢</span></span>
             </a>
             <figcaption>Vitet et al. · Fig. 1B · v4</figcaption>
           </figure>
@@ -240,11 +303,32 @@
           </ul>
           <small class="method-links" role="note"><a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v5">Vitet et al. · bioRxiv · <span>プレプリント</span></a> · <a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v4">Fig. 1 · v4</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="method-credit"><span>母体重からの胎生日齢の推定</span> · Hélène Vitet</span></small>
           </div>
+          <section class="worked-example">
+            <header><small>計算例</small><h4>二つの時間軸を区別する</h4></header>
+            <img loading="lazy" src="/assets/research/guide-days.svg" width="420" height="198" alt="二つの時間軸を区別する">
+            <div>
+              <p>E13.5 は採取時の胎生日齢で、記録の 2 日目は培養を始めてからの時間です。培養皿での 2 日間が生体内での発生の 2 日間に相当するとは限らないので、両方を記録します。</p>
+              <p>例えば交配記録から E12.5 と E13.5 の両方が考えられるなら、体重変化と一緒にその幅を残します。4 g の増加だけではどちらかに決められません。</p>
+            </div>
+          </section>
         </div>
         <div class="full-figure" hidden>
-          <button type="button" class="guide-back"><span aria-hidden="true">← </span>解説に戻る</button>
-          <a href="/assets/research/embryo-fig1.webp"><img alt="胎生期の 4VCP と SCN における PER2 リズムの出現時期" width="1660" height="2123"></a>
-          <p><small>Vitet et al. · Fig. 1 · v4</small> 赤線は第四脳室の脈絡叢（4VCP）に概日リズムが現れる時期を示します。黒線で示す SCN のリズムはそれより遅れて現れます。体重の数値は説明用の例です。</p>
+          <div class="figure-tools">
+            <button type="button" class="guide-back"><span aria-hidden="true">← </span>解説に戻る</button>
+            <button type="button" class="annotation-toggle" aria-pressed="true">図の注釈</button>
+          </div>
+          <div class="annotated-plate">
+            <div class="plate-art">
+              <a href="/assets/research/embryo-fig1.webp"><img alt="胎生期の 4VCP と SCN における PER2 リズムの出現時期" width="1660" height="2123"></a>
+              <div class="marks" aria-hidden="true"><span></span><span></span><span></span></div>
+            </div>
+            <ol class="figure-notes">
+              <li><strong>まず時間軸を見る</strong><span>赤線は第四脳室の脈絡叢（4VCP）で先に PER2 リズムが現れることを示します。黒線は遅れて現れる SCN のリズムです。</span></li>
+              <li><strong>同じ日齢で比べる</strong><span>D の二つの領域は同じ E13.5 の切片です。右の繰り返すピークと、左の比較的平坦な視床下部の波形を比べましょう。</span></li>
+              <li><strong>単離した組織を見る</strong><span>F では E13.5 の 4VCP を単離してもピークが繰り返し現れます。横軸は培養日数です。母体重の例はこの測定とは別です。</span></li>
+            </ol>
+          </div>
+          <small>Vitet et al. · Fig. 1 · v4</small>
         </div>
       </article>
     </section>

@@ -9,8 +9,8 @@
 <link rel="icon" href="assets/images/braintime-121x138.png">
 <link rel="stylesheet" href="assets/site.css?v=lab-footer-2">
 <script src="assets/site.js" defer></script>
-<link rel="stylesheet" href="assets/resources.css?v=7">
-<script src="assets/resources.js?v=guides-1" defer></script>
+<link rel="stylesheet" href="assets/resources.css?v=8">
+<script src="assets/resources.js?v=guides-2" defer></script>
 <!-- language metadata -->
 <link rel="stylesheet" href="/assets/languages.css">
 <script src="/assets/languages.js" defer></script>
@@ -117,7 +117,7 @@
                   Phase clusters
                 </span>
               </span>
-              <span class="scn-expand">View full analysis<span aria-hidden="true"> ⤢</span></span>
+              <span class="scn-expand">View annotated figure<span aria-hidden="true"> ⤢</span></span>
             </a>
             <figcaption>Bmal1-ELuc · Fig. 3B · 100 µm</figcaption>
           </figure>
@@ -130,11 +130,32 @@
           </ul>
           <small class="method-links" role="note"><a href="https://doi.org/10.1523/JNEUROSCI.5586-11.2012">Myung et al. · J. Neurosci. 2012</a></small>
           </div>
+          <section class="worked-example">
+            <header><small>Worked example</small><h4>Read two peaks before comparing clocks</h4></header>
+            <img loading="lazy" src="assets/research/guide-phase.svg" width="420" height="180" alt="Read two peaks before comparing clocks">
+            <div>
+              <p>A peaks at 6 and 30 hours. B peaks at 10 and 34 hours. Both take 24 hours to repeat, but B peaks four hours later each time. That constant gap is a phase difference.</p>
+              <p>Now imagine B peaks at 10 and 33 hours. Its period is 23 hours and the gap shrinks from four hours to three. A map made from the first day alone would miss that drift.</p>
+            </div>
+          </section>
         </div>
         <div class="full-figure" hidden>
-          <button type="button" class="guide-back"><span aria-hidden="true">← </span>Back to guide</button>
-          <a href="assets/research/scn-bmal1-analysis.png"><img alt="SCN culture, Bmal1-ELuc imaging and rhythm analysis" width="1515" height="815"></a>
-          <p><small>Myung et al. · J. Neurosci. 2012 · Fig. 3B</small> Each grid square yields a time series. After detrending and normalization, regions with similar rhythms form the leading, middle and lagging clusters.</p>
+          <div class="figure-tools">
+            <button type="button" class="guide-back"><span aria-hidden="true">← </span>Back to guide</button>
+            <button type="button" class="annotation-toggle" aria-pressed="true">Annotations</button>
+          </div>
+          <div class="annotated-plate">
+            <div class="plate-art">
+              <a href="assets/research/scn-bmal1-analysis.png"><img alt="SCN culture, Bmal1-ELuc imaging and rhythm analysis" width="1515" height="815"></a>
+              <div class="marks" aria-hidden="true"><span></span><span></span><span></span></div>
+            </div>
+            <ol class="figure-notes">
+              <li><strong>From pixels to rhythms</strong><span>Each grid square gives one brightness trace. A square can include light from neighboring cells, so count it as a sampled region.</span></li>
+              <li><strong>Recover the timing</strong><span>Subtracting the drifting baseline reveals the oscillation. Normalizing puts the traces on a common scale. To compare how much light regions emit, return to the raw traces.</span></li>
+              <li><strong>Read the colors</strong><span>The three colors group regions with similar timing across the recording. They describe this slice. They do not identify three cell types.</span></li>
+            </ol>
+          </div>
+          <small>Myung et al. · J. Neurosci. 2012 · Fig. 3B</small>
         </div>
       </article>
       <article class="method-guide" id="scn-pace">
@@ -147,7 +168,7 @@
           <figure class="guide-preview">
             <a class="figure-open" href="assets/research/cp-scn-fig5.webp">
               <img loading="lazy" src="assets/research/cp-scn-fig5-preview.webp" alt="Paired SCN rhythms with and without choroid plexus" width="814" height="551">
-              <span class="scn-expand">View full figure<span aria-hidden="true"> ⤢</span></span>
+              <span class="scn-expand">View annotated figure<span aria-hidden="true"> ⤢</span></span>
             </a>
             <figcaption>Myung et al. · Fig. 5</figcaption>
           </figure>
@@ -167,11 +188,32 @@
           </ul>
           <small class="method-links" role="note"><a href="https://doi.org/10.1038/s41467-018-03507-2">Myung et al. · Nat. Commun. 2018</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
           </div>
+          <section class="worked-example">
+            <header><small>Worked example</small><h4>Why the peaks pull apart</h4></header>
+            <img loading="lazy" src="assets/research/guide-pairs.svg" width="420" height="183" alt="Why the peaks pull apart">
+            <div>
+              <p>Align the first peaks of two example traces. If A repeats every 24 hours and B every 23, the next peaks differ by one hour. After three cycles, the gap reaches three hours.</p>
+              <p>The graph in the paper pairs two halves from each animal. Compare the direction of change within each pair. The time points in this sketch illustrate the arithmetic and are separate from the measurements in the paper.</p>
+            </div>
+          </section>
         </div>
         <div class="full-figure" hidden>
-          <button type="button" class="guide-back"><span aria-hidden="true">← </span>Back to guide</button>
-          <a href="assets/research/cp-scn-fig5.webp"><img alt="Paired SCN rhythms with and without choroid plexus" width="1628" height="1102"></a>
-          <p><small>Myung et al. · Fig. 5</small> Each line at upper right connects the two halves of one SCN. The lower point on the right means a shorter period with CP. The lower graph shows the reverse experiment.</p>
+          <div class="figure-tools">
+            <button type="button" class="guide-back"><span aria-hidden="true">← </span>Back to guide</button>
+            <button type="button" class="annotation-toggle" aria-pressed="true">Annotations</button>
+          </div>
+          <div class="annotated-plate">
+            <div class="plate-art">
+              <a href="assets/research/cp-scn-fig5.webp"><img alt="Paired SCN rhythms with and without choroid plexus" width="1628" height="1102"></a>
+              <div class="marks" aria-hidden="true"><span></span><span></span><span></span></div>
+            </div>
+            <ol class="figure-notes">
+              <li><strong>Follow the light</strong><span>Only the SCN emits light in the upper comparison. A solid trace comes from the half cultured with CP. The dashed trace comes from the other half.</span></li>
+              <li><strong>Read one line at a time</strong><span>Each of the four lines connects a control half to its partner cultured with CP. All four slope down, so the SCN period shortened in each pair.</span></li>
+              <li><strong>Reverse the question</strong><span>When the CP carries the reporter, the lines go in both directions. The researchers could not detect a consistent change in the CP period.</span></li>
+            </ol>
+          </div>
+          <small>Myung et al. · Fig. 5</small>
         </div>
       </article>
       <article class="method-guide" id="relay-lens">
@@ -184,7 +226,7 @@
           <figure class="guide-preview">
             <a class="figure-open" href="assets/research/optics-fig2.jpg">
               <img loading="lazy" src="assets/research/optics-fig2a.webp" alt="SCN bioluminescence with three lens configurations" width="856" height="417">
-              <span class="scn-expand">View full figure<span aria-hidden="true"> ⤢</span></span>
+              <span class="scn-expand">View annotated figure<span aria-hidden="true"> ⤢</span></span>
             </a>
             <figcaption>Myung · Fig. 2A · 100 µm</figcaption>
           </figure>
@@ -203,11 +245,32 @@
           </ul>
           <small class="method-links" role="note"><a href="https://doi.org/10.3390/s24186041">Myung · Sensors 2024</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
           </div>
+          <section class="worked-example">
+            <header><small>Worked example</small><h4>Where does the extra brightness come from?</h4></header>
+            <img loading="lazy" src="assets/research/guide-pixels.svg" width="420" height="203" alt="Where does the extra brightness come from?">
+            <div>
+              <p>Picture the same patch of tissue projected onto a camera. The reducing lens shrinks its image to 55% of the width and height. It now covers about 30% of the original area because 0.55 × 0.55 ≈ 0.30.</p>
+              <p>Light is concentrated on fewer pixels. The tissue itself has not grown brighter. Use the scale bars when comparing sizes and subtract local background before comparing intensity.</p>
+            </div>
+          </section>
         </div>
         <div class="full-figure" hidden>
-          <button type="button" class="guide-back"><span aria-hidden="true">← </span>Back to guide</button>
-          <a href="assets/research/optics-fig2.jpg"><img alt="SCN bioluminescence with three lens configurations" width="1508" height="994"></a>
-          <p><small>Myung · Fig. 2</small> The center image uses the 20× objective with the relay lens. Compare it with the same objective alone on the right. The white bars each represent 100 µm.</p>
+          <div class="figure-tools">
+            <button type="button" class="guide-back"><span aria-hidden="true">← </span>Back to guide</button>
+            <button type="button" class="annotation-toggle" aria-pressed="true">Annotations</button>
+          </div>
+          <div class="annotated-plate">
+            <div class="plate-art">
+              <a href="assets/research/optics-fig2.jpg"><img alt="SCN bioluminescence with three lens configurations" width="1508" height="994"></a>
+              <div class="marks" aria-hidden="true"><span></span><span></span><span></span></div>
+            </div>
+            <ol class="figure-notes">
+              <li><strong>Compare the same tissue</strong><span>The center and right images use the same 20× objective. The center adds a 0.55× relay. Compare the two bright lobes and the lengths of the 100 µm bars.</span></li>
+              <li><strong>Find the background</strong><span>The raised corner in the surface plot is camera background. In the dimmer example, look for the two lobes above that background in the center column.</span></li>
+              <li><strong>Check the denominator</strong><span>Panel D compares the combination with the 10× objective. The mean signal ratio was 1.78 across four slices. This is a different comparison from the two 20× images.</span></li>
+            </ol>
+          </div>
+          <small>Myung · Fig. 2</small>
         </div>
       </article>
       <article class="method-guide" id="pregnancy-weight">
@@ -220,7 +283,7 @@
           <figure class="guide-preview">
             <a class="figure-open" href="assets/research/embryo-fig1.webp">
               <img loading="lazy" src="assets/research/vitet-clock-onset.webp" alt="Onset of PER2 rhythms in the embryonic 4VCP and SCN" width="900" height="242">
-              <span class="scn-expand">View full figure<span aria-hidden="true"> ⤢</span></span>
+              <span class="scn-expand">View annotated figure<span aria-hidden="true"> ⤢</span></span>
             </a>
             <figcaption>Vitet et al. · Fig. 1B · v4</figcaption>
           </figure>
@@ -240,11 +303,32 @@
           </ul>
           <small class="method-links" role="note"><a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v5">Vitet et al. · bioRxiv · <span>Preprint</span></a> · <a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v4">Fig. 1 · v4</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="method-credit"><span>Embryonic age from maternal weight</span> · Hélène Vitet</span></small>
           </div>
+          <section class="worked-example">
+            <header><small>Worked example</small><h4>Keep the two time scales separate</h4></header>
+            <img loading="lazy" src="assets/research/guide-days.svg" width="420" height="198" alt="Keep the two time scales separate">
+            <div>
+              <p>E13.5 describes the embryo when tissue was collected. Day 2 on a recording means two days in culture. Keep both labels, since two days in a dish cannot be assumed to reproduce the next two days of development in the animal.</p>
+              <p>For example, suppose the mating record allows either E12.5 or E13.5. Record that range alongside the weight change. A gain of 4 g alone does not tell you which day to choose.</p>
+            </div>
+          </section>
         </div>
         <div class="full-figure" hidden>
-          <button type="button" class="guide-back"><span aria-hidden="true">← </span>Back to guide</button>
-          <a href="assets/research/embryo-fig1.webp"><img alt="Onset of PER2 rhythms in the embryonic 4VCP and SCN" width="1660" height="2123"></a>
-          <p><small>Vitet et al. · Fig. 1 · v4</small> The red line shows when daily rhythms first appear in the fourth ventricle choroid plexus (4VCP). The black line shows the later onset in the SCN. The weight example is illustrative.</p>
+          <div class="figure-tools">
+            <button type="button" class="guide-back"><span aria-hidden="true">← </span>Back to guide</button>
+            <button type="button" class="annotation-toggle" aria-pressed="true">Annotations</button>
+          </div>
+          <div class="annotated-plate">
+            <div class="plate-art">
+              <a href="assets/research/embryo-fig1.webp"><img alt="Onset of PER2 rhythms in the embryonic 4VCP and SCN" width="1660" height="2123"></a>
+              <div class="marks" aria-hidden="true"><span></span><span></span><span></span></div>
+            </div>
+            <ol class="figure-notes">
+              <li><strong>Start with the timeline</strong><span>The red line marks the earlier onset of PER2 rhythms in the fourth ventricle choroid plexus (4VCP). The black line marks the later onset in the SCN.</span></li>
+              <li><strong>Compare at the same age</strong><span>In row D, both regions are from an E13.5 slice. Compare the repeated peaks on the right with the much flatter trace for the hypothalamic region on the left.</span></li>
+              <li><strong>Look at the isolated tissue</strong><span>In row F, the isolated E13.5 4VCP still shows repeated peaks. The horizontal axis counts days in culture. The maternal weight example is separate from these recordings.</span></li>
+            </ol>
+          </div>
+          <small>Vitet et al. · Fig. 1 · v4</small>
         </div>
       </article>
     </section>

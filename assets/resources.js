@@ -47,7 +47,7 @@ if (methods && dialog.showModal) {
     dialog.setAttribute('aria-labelledby', current.querySelector('h3').id);
     dialog.append(current);
     // A previously hidden lazy image can otherwise wait for a scroll in WebKit.
-    current.querySelectorAll('.figure-open img').forEach(image => { image.loading = 'eager'; });
+    current.querySelectorAll('.figure-open img, .worked-example img').forEach(image => { image.loading = 'eager'; });
     dialog.showModal();
     dialog.scrollTop = 0;
   }
@@ -76,7 +76,11 @@ if (methods && dialog.showModal) {
   });
   dialog.addEventListener('click', event => {
     if (!current || !ordinaryClick(event)) return;
-    if (event.target.closest('.figure-open')) {
+    const toggle = event.target.closest('.annotation-toggle');
+    if (toggle) {
+      const plain = current.querySelector('.full-figure').classList.toggle('plain');
+      toggle.setAttribute('aria-pressed', String(!plain));
+    } else if (event.target.closest('.figure-open')) {
       event.preventDefault();
       showFigure(true);
     } else if (event.target.closest('.guide-back')) {

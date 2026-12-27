@@ -9,8 +9,8 @@
 <link rel="icon" href="/assets/images/braintime-121x138.png">
 <link rel="stylesheet" href="/assets/site.css?v=lab-footer-2">
 <script src="/assets/site.js?v=languages" defer></script>
-<link rel="stylesheet" href="/assets/resources.css?v=7">
-<script src="/assets/resources.js?v=guides-1" defer></script>
+<link rel="stylesheet" href="/assets/resources.css?v=8">
+<script src="/assets/resources.js?v=guides-2" defer></script>
 <!-- language metadata -->
 <link rel="stylesheet" href="/assets/languages.css">
 <script src="/assets/languages.js" defer></script>
@@ -117,7 +117,7 @@
                   相位分群
                 </span>
               </span>
-              <span class="scn-expand">查看完整分析<span aria-hidden="true"> ⤢</span></span>
+              <span class="scn-expand">查看圖解<span aria-hidden="true"> ⤢</span></span>
             </a>
             <figcaption>Bmal1-ELuc · Fig. 3B · 100 µm</figcaption>
           </figure>
@@ -130,11 +130,32 @@
           </ul>
           <small class="method-links" role="note"><a href="https://doi.org/10.1523/JNEUROSCI.5586-11.2012">Myung et al. · J. Neurosci. 2012</a></small>
           </div>
+          <section class="worked-example">
+            <header><small>範例解析</small><h4>先找出兩次高峰，再比較時鐘</h4></header>
+            <img loading="lazy" src="/assets/research/guide-phase.svg" width="420" height="180" alt="先找出兩次高峰，再比較時鐘">
+            <div>
+              <p>A 在第 6 和第 30 小時達到高峰，B 則在第 10 和第 34 小時。兩者每 24 小時重複一次，但 B 每次都比 A 晚 4 小時。這段固定的時間差就是相位差。</p>
+              <p>假設 B 改在第 10 和第 33 小時達到高峰，週期便是 23 小時，與 A 的時間差也從 4 小時縮短為 3 小時。只看第一天的相位圖，就看不出這個變化。</p>
+            </div>
+          </section>
         </div>
         <div class="full-figure" hidden>
-          <button type="button" class="guide-back"><span aria-hidden="true">← </span>返回解說</button>
-          <a href="/assets/research/scn-bmal1-analysis.png"><img alt="視交叉上核（SCN）培養、Bmal1-ELuc 成像與節律分析" width="1515" height="815"></a>
-          <p><small>Myung et al. · J. Neurosci. 2012 · Fig. 3B</small> 每個網格都會產生一組時間序列。經過去趨勢化與正規化後，根據各區域的節律相似度，將它們分為相位領先、中間與落後三群。</p>
+          <div class="figure-tools">
+            <button type="button" class="guide-back"><span aria-hidden="true">← </span>返回解說</button>
+            <button type="button" class="annotation-toggle" aria-pressed="true">圖上標註</button>
+          </div>
+          <div class="annotated-plate">
+            <div class="plate-art">
+              <a href="/assets/research/scn-bmal1-analysis.png"><img alt="視交叉上核（SCN）培養、Bmal1-ELuc 成像與節律分析" width="1515" height="815"></a>
+              <div class="marks" aria-hidden="true"><span></span><span></span><span></span></div>
+            </div>
+            <ol class="figure-notes">
+              <li><strong>從像素看節律</strong><span>每個小格都能畫出一條亮度曲線。格內可能包含鄰近細胞發出的光，應視為一個取樣區域。</span></li>
+              <li><strong>找出高峰時間</strong><span>扣除緩慢漂移的基線，就能看見振盪。正規化後可用相同尺度比較各曲線。若要比較各區發出多少光，請回到原始曲線。</span></li>
+              <li><strong>解讀顏色</strong><span>三種顏色將整段記錄中節律時間相近的區域分組。這是該切片的分布，無法據此認定有三種細胞。</span></li>
+            </ol>
+          </div>
+          <small>Myung et al. · J. Neurosci. 2012 · Fig. 3B</small>
         </div>
       </article>
       <article class="method-guide" id="scn-pace">
@@ -147,7 +168,7 @@
           <figure class="guide-preview">
             <a class="figure-open" href="/assets/research/cp-scn-fig5.webp">
               <img loading="lazy" src="/assets/research/cp-scn-fig5-preview.webp" alt="SCN 單獨培養及與脈絡叢共培養的配對節律" width="814" height="551">
-              <span class="scn-expand">查看完整圖表<span aria-hidden="true"> ⤢</span></span>
+              <span class="scn-expand">查看圖解<span aria-hidden="true"> ⤢</span></span>
             </a>
             <figcaption>Myung et al. · Fig. 5</figcaption>
           </figure>
@@ -167,11 +188,32 @@
           </ul>
           <small class="method-links" role="note"><a href="https://doi.org/10.1038/s41467-018-03507-2">Myung et al. · Nat. Commun. 2018</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
           </div>
+          <section class="worked-example">
+            <header><small>範例解析</small><h4>高峰為什麼會逐漸錯開？</h4></header>
+            <img loading="lazy" src="/assets/research/guide-pairs.svg" width="420" height="183" alt="高峰為什麼會逐漸錯開？">
+            <div>
+              <p>將兩條示例曲線的第一個高峰對齊。若 A 每 24 小時、B 每 23 小時重複一次，下一次高峰會相差 1 小時。經過三個週期，就會相差 3 小時。</p>
+              <p>論文將每隻動物的左右兩半 SCN 配對。請觀察每對的變化方向。示意圖中的時間點僅用來說明計算方式，論文的實測值見原圖。</p>
+            </div>
+          </section>
         </div>
         <div class="full-figure" hidden>
-          <button type="button" class="guide-back"><span aria-hidden="true">← </span>返回解說</button>
-          <a href="/assets/research/cp-scn-fig5.webp"><img alt="SCN 單獨培養及與脈絡叢共培養的配對節律" width="1628" height="1102"></a>
-          <p><small>Myung et al. · Fig. 5</small> 右上圖的每條線連接同一個 SCN 的左右兩半。右側的點較低，表示與脈絡叢共培養時週期較短。下圖顯示反向實驗。</p>
+          <div class="figure-tools">
+            <button type="button" class="guide-back"><span aria-hidden="true">← </span>返回解說</button>
+            <button type="button" class="annotation-toggle" aria-pressed="true">圖上標註</button>
+          </div>
+          <div class="annotated-plate">
+            <div class="plate-art">
+              <a href="/assets/research/cp-scn-fig5.webp"><img alt="SCN 單獨培養及與脈絡叢共培養的配對節律" width="1628" height="1102"></a>
+              <div class="marks" aria-hidden="true"><span></span><span></span><span></span></div>
+            </div>
+            <ol class="figure-notes">
+              <li><strong>追蹤光的來源</strong><span>上排只有 SCN 會發光。實線來自與脈絡叢共培養的那一半，虛線來自另一半。</span></li>
+              <li><strong>一次看一條線</strong><span>四條線各自連接一對 SCN 的對照組與共培養組。四條線都向下傾斜，表示每一對的 SCN 週期都因共培養而縮短。</span></li>
+              <li><strong>反過來比較</strong><span>改由脈絡叢表現報導基因時，連線有升有降。研究人員未觀察到脈絡叢週期有一致的改變。</span></li>
+            </ol>
+          </div>
+          <small>Myung et al. · Fig. 5</small>
         </div>
       </article>
       <article class="method-guide" id="relay-lens">
@@ -184,7 +226,7 @@
           <figure class="guide-preview">
             <a class="figure-open" href="/assets/research/optics-fig2.jpg">
               <img loading="lazy" src="/assets/research/optics-fig2a.webp" alt="三種鏡頭組合下的 SCN 生物發光" width="856" height="417">
-              <span class="scn-expand">查看完整圖表<span aria-hidden="true"> ⤢</span></span>
+              <span class="scn-expand">查看圖解<span aria-hidden="true"> ⤢</span></span>
             </a>
             <figcaption>Myung · Fig. 2A · 100 µm</figcaption>
           </figure>
@@ -203,11 +245,32 @@
           </ul>
           <small class="method-links" role="note"><a href="https://doi.org/10.3390/s24186041">Myung · Sensors 2024</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
           </div>
+          <section class="worked-example">
+            <header><small>範例解析</small><h4>為什麼影像變亮了？</h4></header>
+            <img loading="lazy" src="/assets/research/guide-pixels.svg" width="420" height="203" alt="為什麼影像變亮了？">
+            <div>
+              <p>想像同一塊組織投影在相機感光元件上。縮小鏡會將影像的寬和高都縮至 55%。因為 0.55 × 0.55 ≈ 0.30，影像面積約為原來的 30%。</p>
+              <p>光集中在較少的像素上，組織本身的發光量沒有增加。比較大小時請參照比例尺，比較強度前則要扣除鄰近的背景訊號。</p>
+            </div>
+          </section>
         </div>
         <div class="full-figure" hidden>
-          <button type="button" class="guide-back"><span aria-hidden="true">← </span>返回解說</button>
-          <a href="/assets/research/optics-fig2.jpg"><img alt="三種鏡頭組合下的 SCN 生物發光" width="1508" height="994"></a>
-          <p><small>Myung · Fig. 2</small> 中圖使用 20 倍物鏡搭配轉接鏡。請與右圖單獨使用相同物鏡的結果比較。白色比例尺均代表 100 µm。</p>
+          <div class="figure-tools">
+            <button type="button" class="guide-back"><span aria-hidden="true">← </span>返回解說</button>
+            <button type="button" class="annotation-toggle" aria-pressed="true">圖上標註</button>
+          </div>
+          <div class="annotated-plate">
+            <div class="plate-art">
+              <a href="/assets/research/optics-fig2.jpg"><img alt="三種鏡頭組合下的 SCN 生物發光" width="1508" height="994"></a>
+              <div class="marks" aria-hidden="true"><span></span><span></span><span></span></div>
+            </div>
+            <ol class="figure-notes">
+              <li><strong>比較同一塊組織</strong><span>中圖和右圖使用相同的 20 倍物鏡。中圖多了一個 0.55 倍轉接鏡。請比較兩側亮區，以及各圖中 100 µm 比例尺的長度。</span></li>
+              <li><strong>找出背景訊號</strong><span>立體圖角落隆起的部分是相機背景。在較暗的例子中，請在中欄找出高於背景的兩個亮區。</span></li>
+              <li><strong>確認分母</strong><span>D 圖的分母是 10 倍物鏡的訊號。組合鏡頭與它的訊號比值，在四個切片中平均為 1.78。這和比較兩張 20 倍影像的基準不同。</span></li>
+            </ol>
+          </div>
+          <small>Myung · Fig. 2</small>
         </div>
       </article>
       <article class="method-guide" id="pregnancy-weight">
@@ -220,7 +283,7 @@
           <figure class="guide-preview">
             <a class="figure-open" href="/assets/research/embryo-fig1.webp">
               <img loading="lazy" src="/assets/research/vitet-clock-onset.webp" alt="胚胎 4VCP 與 SCN 的 PER2 節律出現時間" width="900" height="242">
-              <span class="scn-expand">查看完整圖表<span aria-hidden="true"> ⤢</span></span>
+              <span class="scn-expand">查看圖解<span aria-hidden="true"> ⤢</span></span>
             </a>
             <figcaption>Vitet et al. · Fig. 1B · v4</figcaption>
           </figure>
@@ -240,11 +303,32 @@
           </ul>
           <small class="method-links" role="note"><a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v5">Vitet et al. · bioRxiv · <span>預印本</span></a> · <a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v4">Fig. 1 · v4</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="method-credit"><span>由母鼠體重推估胚胎日齡</span> · Hélène Vitet</span></small>
           </div>
+          <section class="worked-example">
+            <header><small>範例解析</small><h4>分清楚兩種時間尺度</h4></header>
+            <img loading="lazy" src="/assets/research/guide-days.svg" width="420" height="198" alt="分清楚兩種時間尺度">
+            <div>
+              <p>E13.5 是取樣時的胚胎日齡。記錄中的第 2 天表示已培養兩天。請保留兩個標記，因為體外培養兩天未必等同於在動物體內繼續發育兩天。</p>
+              <p>例如交配記錄顯示可能是 E12.5 或 E13.5，就在體重變化旁記下這個範圍。只知道增加了 4 g，還不足以選定其中一天。</p>
+            </div>
+          </section>
         </div>
         <div class="full-figure" hidden>
-          <button type="button" class="guide-back"><span aria-hidden="true">← </span>返回解說</button>
-          <a href="/assets/research/embryo-fig1.webp"><img alt="胚胎 4VCP 與 SCN 的 PER2 節律出現時間" width="1660" height="2123"></a>
-          <p><small>Vitet et al. · Fig. 1 · v4</small> 紅線表示第四腦室脈絡叢（4VCP）開始出現晝夜節律的時間。黑線則顯示 SCN 較晚才出現節律。體重數值僅供舉例說明。</p>
+          <div class="figure-tools">
+            <button type="button" class="guide-back"><span aria-hidden="true">← </span>返回解說</button>
+            <button type="button" class="annotation-toggle" aria-pressed="true">圖上標註</button>
+          </div>
+          <div class="annotated-plate">
+            <div class="plate-art">
+              <a href="/assets/research/embryo-fig1.webp"><img alt="胚胎 4VCP 與 SCN 的 PER2 節律出現時間" width="1660" height="2123"></a>
+              <div class="marks" aria-hidden="true"><span></span><span></span><span></span></div>
+            </div>
+            <ol class="figure-notes">
+              <li><strong>先看時間軸</strong><span>紅線顯示第四腦室脈絡叢（4VCP）較早出現 PER2 節律。黑線表示 SCN 較晚才出現節律。</span></li>
+              <li><strong>比較相同日齡</strong><span>D 列的兩個區域都來自 E13.5 的切片。請比較右側反覆出現的高峰，以及左側相對平坦的下視丘曲線。</span></li>
+              <li><strong>觀察分離的組織</strong><span>F 列中，單獨培養的 E13.5 第四腦室脈絡叢仍有反覆出現的高峰。橫軸代表培養天數。母鼠體重的範例與這些記錄分開。</span></li>
+            </ol>
+          </div>
+          <small>Vitet et al. · Fig. 1 · v4</small>
         </div>
       </article>
     </section>

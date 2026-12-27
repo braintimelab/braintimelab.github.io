@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 198" width="420" height="198" fill="none" font-family="system-ui,sans-serif" font-weight="500" text-anchor="middle">
+<path d="M38 54L382 54" stroke="#21658b" stroke-width="2.4"/>
+<circle cx="38" cy="54" r="6" fill="#21658b" stroke="white" stroke-width="1.6"/>
+<text x="38" y="34" font-size="15" fill="#233b49">E11.5</text>
+<circle cx="124" cy="54" r="6" fill="#21658b" stroke="white" stroke-width="1.6"/>
+<text x="124" y="34" font-size="15" fill="#233b49">E12.5</text>
+<circle cx="210" cy="54" r="8" fill="#b9473a" stroke="white" stroke-width="1.6"/>
+<text x="210" y="34" font-size="15" fill="#b9473a">E13.5</text>
+<circle cx="296" cy="54" r="6" fill="#21658b" stroke="white" stroke-width="1.6"/>
+<text x="296" y="34" font-size="15" fill="#233b49">E14.5</text>
+<circle cx="382" cy="54" r="6" fill="#21658b" stroke="white" stroke-width="1.6"/>
+<text x="382" y="34" font-size="15" fill="#233b49">E15.5</text>
+<path d="M210 66v12q0 12 -13 12H64q-21 0 -21 16v6M36 105l7 8 7-8" stroke="#b9473a" stroke-width="2"/>
+<path d="M43 125L383 125" stroke="#197267" stroke-width="2.4"/>
+<circle cx="43" cy="125" r="6" fill="#b9473a" stroke="white" stroke-width="1.6"/>
+<text x="43" y="154" font-size="14" fill="#b9473a">0 d</text>
+<circle cx="128" cy="125" r="6" fill="#197267" stroke="white" stroke-width="1.6"/>
+<text x="128" y="154" font-size="14" fill="#233b49">1 d</text>
+<circle cx="213" cy="125" r="6" fill="#197267" stroke="white" stroke-width="1.6"/>
+<text x="213" y="154" font-size="14" fill="#233b49">2 d</text>
+<circle cx="298" cy="125" r="6" fill="#197267" stroke="white" stroke-width="1.6"/>
+<text x="298" y="154" font-size="14" fill="#233b49">3 d</text>
+<circle cx="383" cy="125" r="6" fill="#197267" stroke="white" stroke-width="1.6"/>
+<text x="383" y="154" font-size="14" fill="#233b49">4 d</text>
+<text x="215" y="184" font-size="17" fill="#21658b">E13.5  +  2 d</text>
+</svg>
