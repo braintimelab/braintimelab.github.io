@@ -80,12 +80,24 @@ jobs:
             const checkCalculator = async page => {
               const link=page.locator('#calculator-lab-sign-in');
               await link.waitFor({timeout:15000});
-              assert.equal(await link.getAttribute('href'),'/workspace/#open=braintime-calculator');
+              assert.equal(await link.getAttribute('href'),'/workspace/index.html#open=braintime-calculator');
               assert.equal(await page.locator('#calculator-session-panel input[type=password]:visible').count(),0);
               await page.locator('#bt-calculator-only summary').click();
               await page.locator('#calculator-password:visible').waitFor({timeout:5000});
               assert.equal(await link.isVisible(),false);
               console.log('One lab sign-in and optional Calculator account confirmed');
+            };
+            const checkCalculatorReturn = async page => {
+              // Test the same-origin Workspace form without entering credentials.
+              await page.locator('#bt-calculator-only summary').click();
+              const target='https://calculator.braintime.science/workspace/index.html#open=braintime-calculator';
+              await page.locator('#calculator-lab-sign-in').click();
+              await page.waitForURL(target,{timeout:20000});
+              const password=page.locator('#sign-in-panel input[type=password]:visible');
+              await password.waitFor({timeout:15000});
+              assert.ok(await password.isEnabled());
+              assert.equal(page.url(),target);
+              console.log('Workspace sign-in preserves the Calculator destination');
             };
             const visit = async name => {
               const page = await browser.newPage();
@@ -168,6 +180,7 @@ jobs:
                 assert.ok(await reset.locator('#bt-copy').isVisible());
                 console.log(host,'setup help and visible reset address verified');
               }
+              if(name==='calculator')await checkCalculatorReturn(page);
               const missing=await page.goto('https://'+host+'/misspelt-public-page',{waitUntil:'domcontentloaded'});
               assert.equal(missing.status(),404);
               assert.equal(await page.locator('h1').innerText(),'Page not found');
@@ -202,6 +215,7 @@ jobs:
                 await page.locator('input[type=password]:visible').first().waitFor({timeout:15000});
                 assert.equal(new URL(page.url()).hostname,name+'.braintime.science');
                 console.log('Mobile Workspace destination confirmed',page.url());
+                if(name==='calculator')await checkCalculatorReturn(page);
                 await page.goto('https://workspace.braintime.science/workspace/',{waitUntil:'domcontentloaded'});
               }
               await page.close();
