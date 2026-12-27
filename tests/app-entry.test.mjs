@@ -527,6 +527,7 @@ test('Resources links to the public calculator and published methods in every la
   for(const lang of ['','zh-tw/','ja/','ko/','vi/','id/','hi/','ta/']){
     const body=(await readFile(new URL('../'+lang+'resources.html',import.meta.url),'utf8')).split('<main ')[1].split('</main>')[0];
     assert.equal(body.match(/href="\/tools\/calculator\/"/g)?.length,1);
+    assert.match(body,/id="pregnancy-weight"[\s\S]*675224v5[\s\S]*Hélène Vitet/);
     assert(body.includes('https://doi.org/10.1523/JNEUROSCI.5586-11.2012'));
     assert.match(body,/scn-bmal1-raw\.png[\s\S]*scn-bmal1-clusters\.png/);
     assert.equal(body.match(/href="https:\/\/doi.org\//g)?.length,3);

@@ -523,5 +523,7 @@
   "View full analysis": "Xem toàn bộ phân tích",
   "The left image shows one frame. The map groups regions by the timing of their rhythms after detrending and normalizing the full recording.": "Ảnh bên trái là một khung hình. Bản đồ bên phải phân nhóm các vùng theo pha dao động sau khi loại bỏ xu hướng và chuẩn hóa tín hiệu trong toàn bộ bản ghi.",
   "Close": "Đóng",
-  "Each grid square yields a time series. After detrending and normalization, regions with similar rhythms form the leading, middle and lagging clusters.": "Mỗi ô lưới cho một chuỗi thời gian. Sau khi loại bỏ xu hướng và chuẩn hóa, các vùng có nhịp tương tự tạo thành ba cụm có pha sớm, trung gian và muộn."
+  "Each grid square yields a time series. After detrending and normalization, regions with similar rhythms form the leading, middle and lagging clusters.": "Mỗi ô lưới cho một chuỗi thời gian. Sau khi loại bỏ xu hướng và chuẩn hóa, các vùng có nhịp tương tự tạo thành ba cụm có pha sớm, trung gian và muộn.",
+  "Pregnancy weight and embryonic day (E) prediction": "Cân nặng khi mang thai và dự đoán ngày tuổi phôi (E)",
+  "Related preprint": "Bản thảo liên quan"
 }

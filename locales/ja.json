@@ -525,5 +525,7 @@
   "View full analysis": "解析の全体図を見る",
   "The left image shows one frame. The map groups regions by the timing of their rhythms after detrending and normalizing the full recording.": "左はある時点の画像です。右は記録全体から各領域のトレンドを除去し、正規化した後、リズムの位相に基づいて分類したものです。",
   "Close": "閉じる",
-  "Each grid square yields a time series. After detrending and normalization, regions with similar rhythms form the leading, middle and lagging clusters.": "格子ごとに時系列を抽出し、トレンドを除去して正規化します。リズムの類似性から、位相が進んだ群、中間の群、遅れた群に分かれます。"
+  "Each grid square yields a time series. After detrending and normalization, regions with similar rhythms form the leading, middle and lagging clusters.": "格子ごとに時系列を抽出し、トレンドを除去して正規化します。リズムの類似性から、位相が進んだ群、中間の群、遅れた群に分かれます。",
+  "Pregnancy weight and embryonic day (E) prediction": "妊娠中の体重と胎生日齢（E）の予測",
+  "Related preprint": "関連プレプリント"
 }

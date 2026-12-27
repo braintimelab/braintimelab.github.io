@@ -523,5 +523,7 @@
   "View full analysis": "Lihat analisis lengkap",
   "The left image shows one frame. The map groups regions by the timing of their rhythms after detrending and normalizing the full recording.": "Gambar kiri menunjukkan satu bingkai. Peta kanan mengelompokkan wilayah menurut fase ritmenya setelah tren dihilangkan dan sinyal dinormalisasi di seluruh rekaman.",
   "Close": "Tutup",
-  "Each grid square yields a time series. After detrending and normalization, regions with similar rhythms form the leading, middle and lagging clusters.": "Setiap petak menghasilkan deret waktu. Setelah tren dihilangkan dan data dinormalisasi, wilayah dengan ritme serupa membentuk klaster fase awal, tengah, dan akhir."
+  "Each grid square yields a time series. After detrending and normalization, regions with similar rhythms form the leading, middle and lagging clusters.": "Setiap petak menghasilkan deret waktu. Setelah tren dihilangkan dan data dinormalisasi, wilayah dengan ritme serupa membentuk klaster fase awal, tengah, dan akhir.",
+  "Pregnancy weight and embryonic day (E) prediction": "Bobot saat bunting dan prediksi usia embrio (E)",
+  "Related preprint": "Pracetak terkait"
 }

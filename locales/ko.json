@@ -523,5 +523,7 @@
   "View full analysis": "전체 분석 보기",
   "The left image shows one frame. The map groups regions by the timing of their rhythms after detrending and normalizing the full recording.": "왼쪽은 한 시점의 영상입니다. 오른쪽은 전체 기록에서 각 영역의 추세를 제거하고 정규화한 뒤 리듬의 위상에 따라 분류한 지도입니다.",
   "Close": "닫기",
-  "Each grid square yields a time series. After detrending and normalization, regions with similar rhythms form the leading, middle and lagging clusters.": "각 격자에서 시계열을 얻습니다. 추세를 제거하고 정규화한 뒤 리듬의 유사성에 따라 위상이 앞선 군집, 중간 군집, 뒤처진 군집으로 나눕니다."
+  "Each grid square yields a time series. After detrending and normalization, regions with similar rhythms form the leading, middle and lagging clusters.": "각 격자에서 시계열을 얻습니다. 추세를 제거하고 정규화한 뒤 리듬의 유사성에 따라 위상이 앞선 군집, 중간 군집, 뒤처진 군집으로 나눕니다.",
+  "Pregnancy weight and embryonic day (E) prediction": "임신 중 체중과 배아 일령(E) 예측",
+  "Related preprint": "관련 프리프린트"
 }

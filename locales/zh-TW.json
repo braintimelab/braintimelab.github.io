@@ -525,5 +525,7 @@
   "View full analysis": "查看完整分析",
   "The left image shows one frame. The map groups regions by the timing of their rhythms after detrending and normalizing the full recording.": "左圖為單一時間點的影像。右圖將完整記錄中各區域的訊號去趨勢化並正規化，再依節律相位分群。",
   "Close": "關閉",
-  "Each grid square yields a time series. After detrending and normalization, regions with similar rhythms form the leading, middle and lagging clusters.": "每個網格都會產生一組時間序列。經過去趨勢化與正規化後，根據各區域的節律相似度，將它們分為相位領先、中間與落後三群。"
+  "Each grid square yields a time series. After detrending and normalization, regions with similar rhythms form the leading, middle and lagging clusters.": "每個網格都會產生一組時間序列。經過去趨勢化與正規化後，根據各區域的節律相似度，將它們分為相位領先、中間與落後三群。",
+  "Pregnancy weight and embryonic day (E) prediction": "妊娠體重與胚胎日齡（E）預測",
+  "Related preprint": "相關預印本"
 }

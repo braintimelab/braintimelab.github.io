@@ -90,3 +90,11 @@
   .scn-view [aria-busy]::before { animation: scn-load .8s linear infinite; }
   @keyframes scn-load { to { transform: rotate(360deg); } }
 }
+
+/* Keep the map and scale bar at their original display size. Use a separate
+   right-hand viewport for the legend in the same 280 × 166 publication image. */
+.library .scn-processed { display: flex; gap: 4%; align-items: center; aspect-ratio: 280 / 166; margin-bottom: 7px; }
+.library .scn-processed img { height: 100%; object-fit: cover; margin: 0; }
+.library .scn-processed .scn-map { width: 56.07143%; object-position: left center; }
+.library .scn-processed .scn-key { width: 22.8%; height: auto; aspect-ratio: 123 / 166; object-position: right center; }
+.library .method-links .preprint { color: inherit; font-weight: inherit; }
