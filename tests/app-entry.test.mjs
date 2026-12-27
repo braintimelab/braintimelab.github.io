@@ -119,7 +119,7 @@ test('public entry pages have usable manual links and no legacy app startup or a
     assert.equal((html.match(/data-main-entry/g)||[]).length,1);
     assert.ok(html.includes('href="'+destinations(app).main+'" data-main-entry'));
     assert.doesNotMatch(html,/limited|\.ts\.net|recovery|choose a server|opening main/i);
-    assert(!html.includes('app.js?'));assert(!/<input|<form/.test(html));assert.match(html,/assets\/app-entry.mjs\?v=5/);
+    assert(!html.includes('app.js?'));assert(!/<input|<form/.test(html));assert.match(html,/assets\/app-entry.mjs\?v=6/);
   }
   for(const app of ['mouse-data','reagents']){
     const html=await readFile(new URL('../'+app+'/legacy.html',import.meta.url),'utf8');
@@ -473,7 +473,7 @@ test('the fast path sends no credentials and never touches cookies or browser st
 });
 test('the homepage loads the fast path as a module, with its links and no inline script or style unchanged',async()=>{
   const home=await readFile(new URL('../index.html',import.meta.url),'utf8');
-  assert.match(home,/<script type="module" src="assets\/entry-links\.mjs\?v=3"><\/script>/);
+  assert.match(home,/<script type="module" src="assets\/entry-links\.mjs\?v=4"><\/script>/);
   assert.equal([...home.matchAll(/href="\/workspace\/#lang\/en"/g)].length,2);
   assert.doesNotMatch(home,/<script(?![^>]*\bsrc=)[^>]*>|<style|\sstyle=|\son[a-z]+=/i);
 });
@@ -484,9 +484,9 @@ async function publicLinks(){
   for(const page of pages){
     const html=await readFile(new URL(page,root),'utf8');
     const entries=[...html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(match=>new URL(match[1],'https://braintimelab.github.io/'+page)).filter(url=>url.origin==='https://braintimelab.github.io'&&!url.search&&/^\/(workspace|boards|mouse-data|mouse|animals|reagents|primers|calculator|internal)\/(index\.html)?$/.test(url.pathname));
-    const script=html.match(/<script type="module" src="([^"]*assets\/entry-links\.mjs\?v=3)"><\/script>/);
+    const script=html.match(/<script type="module" src="([^"]*assets\/entry-links\.mjs\?v=4)"><\/script>/);
     const noScripts=/http-equiv="Content-Security-Policy"/.test(html)&&!/script-src 'self'/.test(html);
-    if(script){assert(entries.length&&!noScripts,page);assert.equal(new URL(script[1],'https://braintimelab.github.io/'+page).href,'https://braintimelab.github.io/assets/entry-links.mjs?v=3',page);wired.push(page);}
+    if(script){assert(entries.length&&!noScripts,page);assert.equal(new URL(script[1],'https://braintimelab.github.io/'+page).href,'https://braintimelab.github.io/assets/entry-links.mjs?v=4',page);wired.push(page);}
     if(entries.length&&!noScripts)linking.push(page);
   }
   return {linking,wired};
@@ -502,7 +502,7 @@ test('only the homepages load the fast path in every language and Workspace entr
   assert.match(internal,/<body data-app-entry="workspace">/);assert.match(internal,/<script type="module" src="\.\/workspace-entry\.mjs\?v=\d+"><\/script>/);
   assert.match(await readFile(new URL('../internal/workspace-entry.mjs',import.meta.url),'utf8'),/\nexport \* from '\.\.\/assets\/app-entry\.mjs\?v=\d+';\n$/);
 });
-test('entry pages warm only Main within their CSP and share the v5 module with /internal/',async()=>{
+test('entry pages warm only Main within their CSP and share the v6 module with /internal/',async()=>{
   for(const folder of Object.keys(ENTRY_PAGES)){
     const html=await readFile(new URL('../'+folder+'/index.html',import.meta.url),'utf8');
     const hints=[...html.matchAll(/<link rel="preconnect" href="([^"]+)"( crossorigin)?>/g)].map(match=>[match[1],Boolean(match[2])]);
@@ -511,15 +511,15 @@ test('entry pages warm only Main within their CSP and share the v5 module with /
     for(const [origin] of hints)assert(connect.includes(origin),folder);
     assert.match(csp,/script-src 'self'; style-src 'self';/);assert(html.indexOf('preconnect')>html.indexOf('Content-Security-Policy'));
   }
-  assert.match(await readFile(new URL('../internal/workspace-entry.mjs',import.meta.url),'utf8'),/'\.\.\/assets\/app-entry\.mjs\?v=5'/);
+  assert.match(await readFile(new URL('../internal/workspace-entry.mjs',import.meta.url),'utf8'),/'\.\.\/assets\/app-entry\.mjs\?v=6'/);
 });
 test('every importer of app-entry.mjs uses one token, so a cached older copy never meets newer code',async()=>{
   // Bump the token everywhere at once whenever app-entry.mjs changes, and never reuse one for different bytes.
   const {readdir}=await import('node:fs/promises'),root=new URL('../',import.meta.url),tokens=new Map();
   const files=(await readdir(root,{recursive:true})).filter(path=>/\.(html|mjs|js)$/.test(path)&&!/^(tests|node_modules)\//.test(path));
   for(const file of files)for(const match of (await readFile(new URL(file,root),'utf8')).matchAll(/app-entry\.mjs\?v=(\d+)/g))tokens.set(file,[...(tokens.get(file)||[]),match[1]]);
-  assert.deepEqual([...tokens.keys()].sort(),['animals/index.html','assets/entry-links.mjs','boards/index.html','calculator/index.html','internal/limited/index.html','internal/workspace-entry.mjs','mouse-data/index.html','mouse/index.html','primers/index.html','reagents/index.html','workspace/index.html']);
-  assert.deepEqual([...new Set([...tokens.values()].flat())],['5']);
+  assert.deepEqual([...tokens.keys()].sort(),['animals/index.html','assets/entry-links.mjs','assets/workspace-status.mjs','boards/index.html','calculator/index.html','internal/limited/index.html','internal/workspace-entry.mjs','mouse-data/index.html','mouse/index.html','primers/index.html','reagents/index.html','workspace/index.html']);
+  assert.deepEqual([...new Set([...tokens.values()].flat())],['6']);
 });
 
 test('each visible homepage locale survives the Workspace and internal gateways', async()=>{

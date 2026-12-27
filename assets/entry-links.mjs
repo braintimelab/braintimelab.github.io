@@ -28,7 +28,7 @@ async function allowed(permissions) {
   return true;
 }
 
-export function enhanceEntryLinks({doc, win, location, fetchImpl, permissions, load = () => import('./app-entry.mjs?v=5'),
+export function enhanceEntryLinks({doc, win, location, fetchImpl, permissions, load = () => import('./app-entry.mjs?v=6'),
   clock = () => performance.now(), now = Date.now, setTimer = setTimeout, clearTimer = clearTimeout, timeout = 4000}) {
   const items = [...doc.querySelectorAll('a[href]')].map(link => entryOf(link, doc.baseURI, location.origin)).filter(Boolean);
   if (!items.length) return 0;

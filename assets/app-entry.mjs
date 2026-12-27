@@ -124,6 +124,13 @@ export async function openApp({doc,location,fetchImpl,timeout=4000,now=Date.now}
     // when the status endpoint is unavailable or the device clock is wrong.
     status.textContent=messages?.[3]||'Couldn’t connect. Check your connection or try again in a moment.';
     link.textContent=messages?.[4]||'Try again';
+    if(doc.createElement){
+      const note=doc.createElement('p'),check=doc.createElement('a');
+      const labels={'zh-TW':'檢查工作區狀態',ja:'接続状況を確認',ko:'연결 상태 확인',vi:'Kiểm tra kết nối',hi:'कनेक्शन जाँचें',id:'Periksa koneksi',ta:'இணைப்பைச் சரிபார்க்கவும்'};
+      check.textContent=Object.hasOwn(labels,code)?labels[code]:'Check Workspace status';
+      check.href='/status/';
+      note.append(check);status.after(note);
+    }
   } finally {
     controller.abort();link.removeEventListener('click',manual);link.removeEventListener('focusin',manual);
   }
