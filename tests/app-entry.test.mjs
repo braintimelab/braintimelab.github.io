@@ -608,14 +608,17 @@ test('Former members and posters keep application, preview, download, and share 
       const url='https://braintime.science/'+dir;
       assert(poster.includes('href="'+url+'">'+url+'</a>'));
       assert(!poster.includes('braintimelab.github.io'));
-      const open=poster.match(/<a class="button" href="([^"]+\.pdf[^"]*)" target="_blank" rel="noopener">/);
+      const open=poster.match(/<a class="button" href="([^"]*poster\.webp)" target="_blank" rel="noopener">/);
       const save=poster.match(/<a href="([^"]+\.pdf[^"]*)" download="([^"]+\.pdf)">/);
       assert(open && save);
       const preview=new URL(open[1],url), download=new URL(save[1].replaceAll('&amp;','&'),url);
       assert.equal(download.searchParams.get('download'),'1');
       download.searchParams.delete('download');
-      assert.equal(preview.href,download.href);
-      assert.equal(preview.href.split('?')[0],url+save[2]);
+      assert.equal(preview.href,url+'poster.webp');
+      assert.equal(download.href.split('?')[0],url+save[2]);
+      assert.equal(poster.split('poster.webp" target="_blank"').length-1,2);
+      const image=await readFile(new URL('../'+dir+'poster.webp',import.meta.url));
+      assert.equal(image.toString('ascii',8,12),'WEBP');
     }
   }
 });

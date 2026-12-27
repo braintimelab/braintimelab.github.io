@@ -33,6 +33,8 @@ def dictionary():
 def build(html):
     options = ''.join(f'<option lang="{code}" value="{code}">{name}</option>'
                       for code, name in LANG.items())
+    # Match the site's unlisted Hindi edition while supporting its direct links.
+    options = options.replace('<option lang="hi"', '<option hidden lang="hi"')
     bar = (f'<div class="tool-top">{BACK}\n'
            f'    <select id="tool-language" aria-label="Language">{options}</select></div>')
     html = re.sub(r'<div class="tool-top">.*?</div>', BACK, html, flags=re.S)
