@@ -91,6 +91,8 @@ def localized_link(value, page, language):
         candidate += 'index.html'
     path = public_url(candidate, language) if candidate in PUBLIC_PAGES else resolved.path
     query = resolved.query
+    if path == '/tools/calculator/' and not query and not resolved.fragment:
+        return path + '#lang/' + language
     if path in {'/assets/site.js', '/assets/join.js'}:
         query = 'v=languages'
     return urlunsplit(('', '', path, query, resolved.fragment))

@@ -1,0 +1,111 @@
+# English|zh-TW|ja|ko|vi|id|hi|ta
+Language|語言|言語|언어|Ngôn ngữ|Bahasa|भाषा|மொழி
+← Resources|← 資源|← 資料|← 자료|← Tài nguyên|← Sumber daya|← संसाधन|← வளங்கள்
+Tools|計算工具|計算ツール|계산 도구|Công cụ|Alat hitung|गणना उपकरण|கணிப்புக் கருவிகள்
+Calculations stay on this device|僅在此裝置上運算|この端末内で計算します|이 기기에서만 계산합니다|Chỉ tính trên thiết bị này|Perhitungan hanya di perangkat ini|गणना इसी डिवाइस पर होती है|கணக்கீடுகள் இந்தச் சாதனத்தில் மட்டுமே நடக்கும்
+Calculators|計算機|計算ツール|계산기|Công cụ tính|Kalkulator|कैलकुलेटर|கணிப்பான்கள்
+Circadian sampling|晝夜節律採樣|概日リズムのサンプリング|일주기 시료 채취|Lấy mẫu theo nhịp ngày đêm|Sampling sirkadian|सर्केडियन नमूना समय|சர்க்கேடியன் மாதிரி நேரம்
+ZT ↔ Clock|ZT ↔ 時刻|ZT ↔ 時刻|ZT ↔ 시각|ZT ↔ Giờ|ZT ↔ Jam|ZT ↔ समय|ZT ↔ நேரம்
+Dilution|稀釋|希釈|희석|Pha loãng|Pengenceran|तनुकरण|நீர்த்தல்
+Molarity|莫耳濃度|モル濃度|몰 농도|Nồng độ mol|Molaritas|मोलरता|மோலாரிட்டி
+Light schedule|光照時程|照明スケジュール|조명 일정|Lịch chiếu sáng|Jadwal pencahayaan|प्रकाश का समय|ஒளி அட்டவணை
+Remove|移除|削除|삭제|Xóa|Hapus|हटाएँ|நீக்கு
+Condition|條件|条件|조건|Điều kiện|Kondisi|स्थिति|நிலை
+Light (h)|亮期（小時）|明期（時間）|명기(시간)|Sáng (giờ)|Terang (jam)|प्रकाश (घंटे)|ஒளி (மணி)
+Dark (h)|暗期（小時）|暗期（時間）|암기(시간)|Tối (giờ)|Gelap (jam)|अंधकार (घंटे)|இருள் (மணி)
+First lights-on|首次開燈時間|初回点灯時刻|첫 점등 시각|Thời điểm bật đèn lần đầu|Lampu pertama menyala|पहली बार बत्ती जलने का समय|முதல் முறை விளக்கேற்றும் நேரம்
++ Add condition|＋ 新增條件|＋ 条件を追加|＋ 조건 추가|＋ Thêm điều kiện|＋ Tambah kondisi|＋ स्थिति जोड़ें|＋ நிலை சேர்
+Sampling date and time|採樣日期與時間|採取日時|채취 날짜 및 시각|Ngày giờ lấy mẫu|Tanggal dan waktu sampling|नमूना लेने की तिथि और समय|மாதிரி எடுக்கும் தேதியும் நேரமும்
+Taipei time ·|臺北時間 ·|台北時間 ·|타이베이 시간 ·|Giờ Đài Bắc ·|Waktu Taipei ·|ताइपे समय ·|தைபே நேரம் ·
+Calculate|計算|計算|계산|Tính|Hitung|गणना करें|கணக்கிடு
+Scheduled ZT|預定 ZT|予定 ZT|예정 ZT|ZT theo lịch|ZT terjadwal|निर्धारित ZT|திட்டமிட்ட ZT
+hours since cycle lights-on|本週期開燈後的小時數|この周期の点灯からの経過時間|이번 주기 점등 후 경과 시간|Số giờ từ khi bật đèn trong chu kỳ này|Jam sejak lampu menyala pada siklus ini|इस चक्र में बत्ती जलने के बाद बीते घंटे|இந்தச் சுழற்சியில் விளக்கேற்றியதிலிருந்து கடந்த மணிநேரம்
+Cycle|週期|周期|주기|Chu kỳ|Siklus|चक्र|சுழற்சி
+Cycle phase (0–24)|週期相位（0–24）|周期の位相（0–24）|주기 위상(0–24)|Pha chu kỳ (0–24)|Fase siklus (0–24)|चक्र की कला (0–24)|சுழற்சிக் கட்டம் (0–24)
+Light cycle and sampling|明暗週期與採樣|明暗周期と採取時刻|명암 주기와 시료 채취|Chu kỳ sáng tối và lấy mẫu|Siklus terang–gelap dan sampling|प्रकाश चक्र और नमूना समय|ஒளிச் சுழற்சியும் மாதிரி நேரமும்
+Taipei clock time. Each row starts at midnight on the date shown and continues through the next day.|以臺北時間顯示。每列從標示日期的午夜開始，涵蓋當日及次日，共 48 小時。|台北時間で表示します。各行は表示日の午前0時から翌日の終わりまでの48時間です。|타이베이 시간 기준입니다. 각 행은 표시된 날짜의 자정부터 다음 날까지 48시간을 나타냅니다.|Theo giờ Đài Bắc. Mỗi hàng gồm 48 giờ kể từ 0 giờ ngày ghi bên trái đến hết ngày hôm sau.|Waktu Taipei. Tiap baris menampilkan 48 jam dari pukul 00.00 pada tanggal di kiri hingga akhir hari berikutnya.|ताइपे समय। हर पंक्ति दी गई तारीख की मध्यरात्रि से अगले दिन के अंत तक के 48 घंटे दिखाती है।|தைபே நேரம். ஒவ்வொரு வரியும் குறிக்கப்பட்ட தேதியின் தொடக்கத்திலிருந்து மறுநாள் முடிவு வரையிலான 48 மணிநேரத்தைக் காட்டுகிறது.
+Plot legend|圖例|凡例|범례|Chú giải|Legenda|संकेत|வரைபடக் குறியீடுகள்
+Light|亮期|明期|명기|Sáng|Terang|प्रकाश|ஒளி
+Dark|暗期|暗期|암기|Tối|Gelap|अंधकार|இருள்
+Before first lights-on|首次開燈前|初回点灯前|첫 점등 전|Trước lần bật đèn đầu tiên|Sebelum lampu pertama menyala|पहली बार बत्ती जलने से पहले|முதல் முறை விளக்கேற்றும் முன்
+Condition starts|條件開始|条件開始|조건 시작|Bắt đầu điều kiện|Awal kondisi|स्थिति का आरंभ|நிலை தொடக்கம்
+Sampling time|採樣時間|採取時刻|채취 시각|Giờ lấy mẫu|Waktu sampling|नमूना समय|மாதிரி நேரம்
+48-hour plot|48 小時圖|48時間のグラフ|48시간 그래프|Biểu đồ 48 giờ|Grafik 48 jam|48 घंटे का ग्राफ़|48 மணிநேர வரைபடம்
+Date|日期|日付|날짜|Ngày|Tanggal|तारीख|தேதி
+Earlier dates|較早日期|前の日付|이전 날짜|Ngày trước|Sebelumnya|पिछली तारीखें|முந்தைய நாட்கள்
+Later dates|較晚日期|次の日付|다음 날짜|Ngày sau|Berikutnya|अगली तारीखें|அடுத்த நாட்கள்
+Time in each condition shown in the plot|圖中各條件的持續時間|グラフ中の各条件の継続時間|그래프의 조건별 지속 시간|Thời lượng từng điều kiện trong biểu đồ|Durasi tiap kondisi pada grafik|ग्राफ़ में हर स्थिति की अवधि|வரைபடத்தில் ஒவ்வொரு நிலையின் கால அளவு
+Condition and start|條件與開始時間|条件と開始日時|조건 및 시작 시각|Điều kiện và giờ bắt đầu|Kondisi dan mulai|स्थिति और आरंभ|நிலையும் தொடக்கமும்
+Duration|持續時間|継続時間|지속 시간|Thời lượng|Durasi|अवधि|கால அளவு
+Sampling timetable|採樣時間表|採取時刻表|채취 시간표|Lịch lấy mẫu|Jadwal sampling|नमूना समय सारणी|மாதிரி எடுக்கும் அட்டவணை
+Schedule exports|匯出時間表|時刻表の出力|시간표 내보내기|Xuất lịch|Ekspor jadwal|समय सारणी निर्यात|அட்டவணை ஏற்றுமதி
+Export timetable as CSV|匯出 CSV 時間表|CSV で出力|CSV로 내보내기|Xuất lịch CSV|Ekspor CSV|CSV निर्यात करें|CSV ஆக ஏற்றுமதி
+Export schedule as XLSX|匯出 XLSX 時間表|XLSX で出力|XLSX로 내보내기|Xuất lịch XLSX|Ekspor XLSX|XLSX निर्यात करें|XLSX ஆக ஏற்றுமதி
+Export schedule as PDF|匯出 PDF 時間表|PDF で出力|PDF로 내보내기|Xuất lịch PDF|Ekspor PDF|PDF निर्यात करें|PDF ஆக ஏற்றுமதி
+Print|列印|印刷|인쇄|In|Cetak|प्रिंट|அச்சிடு
+First sample|首次採樣|初回採取|첫 채취|Mẫu đầu tiên|Sampel pertama|पहला नमूना|முதல் மாதிரி
+Timepoints|時間點數|採取回数|채취 횟수|Số thời điểm|Jumlah titik waktu|समय बिंदु|நேரப் புள்ளிகள்
+24 (hourly at T24)|24（T24 每小時）|24（T24で毎時）|24(T24에서 매시간)|24 (mỗi giờ ở T24)|24 (tiap jam pada T24)|24 (T24 में हर घंटे)|24 (T24 இல் மணிக்கு ஒன்று)
+Interval (h)|間隔（小時）|間隔（時間）|간격(시간)|Khoảng cách (giờ)|Jeda (jam)|अंतराल (घंटे)|இடைவெளி (மணி)
+Update table|更新表格|表を更新|표 업데이트|Cập nhật bảng|Perbarui tabel|तालिका अपडेट करें|பட்டியலைப் புதுப்பி
+More options|更多選項|その他の設定|추가 옵션|Tùy chọn khác|Opsi lain|अन्य विकल्प|மேலும் விருப்பங்கள்
+Compare DL schedule (T24)|比較 DL 時程（T24）|DL 条件と比較（T24）|DL 일정 비교(T24)|So sánh lịch DL (T24)|Bandingkan jadwal DL (T24)|DL समय सारणी से तुलना (T24)|DL அட்டவணையுடன் ஒப்பிடு (T24)
+DL lights-on|DL 開燈時間|DL 点灯時刻|DL 점등 시각|Giờ bật đèn DL|Lampu menyala (DL)|DL में बत्ती जलना|DL விளக்கேற்றும் நேரம்
+Sampling dates, scheduled light-cycle phase and light state|採樣日期、預定相位及明暗狀態|採取日時、予定位相と明暗状態|채취 일시, 예정 위상과 명암 상태|Ngày lấy mẫu, pha theo lịch và trạng thái sáng tối|Tanggal sampling, fase dan kondisi cahaya|नमूने की तारीख, चक्र की कला और प्रकाश की स्थिति|மாதிரி தேதிகள், ஒளிச் சுழற்சிக் கட்டம் மற்றும் ஒளி நிலை
+How to read this schedule|如何閱讀時間表|時刻表の見方|시간표 읽는 법|Cách đọc lịch|Cara membaca jadwal|समय सारणी कैसे पढ़ें|அட்டவணையைப் படிப்பது எப்படி
+Scheduled Zeitgeber time (ZT) counts hours since lights-on. At the next lights-on it returns to zero. When a cycle differs from 24 hours, Phase shows its position scaled to a 24-hour day.|ZT 表示從開燈起算的時數，下次開燈時歸零。若週期不是 24 小時，「相位」會將目前的位置換算至 24 小時制。|ZT は点灯からの経過時間です。次の点灯でゼロに戻ります。周期が24時間と異なる場合、位相は周期内の位置を24時間に換算した値です。|ZT는 점등 후 경과한 시간이며 다음 점등 시 0으로 돌아갑니다. 주기가 24시간과 다르면 위상은 주기 내 위치를 24시간으로 환산한 값입니다.|ZT tính bằng số giờ kể từ khi bật đèn và trở về 0 ở lần bật đèn tiếp theo. Nếu chu kỳ khác 24 giờ, pha cho biết vị trí trong chu kỳ quy về thang 24 giờ.|ZT menghitung jam sejak lampu menyala dan kembali ke nol saat lampu menyala lagi. Jika siklus berbeda dari 24 jam, fase menunjukkan posisi dalam siklus pada skala 24 jam.|ZT बत्ती जलने के बाद बीते घंटों की संख्या है। अगली बार बत्ती जलने पर यह शून्य हो जाता है। चक्र 24 घंटे का न हो तो उसकी कला 24 घंटे के पैमाने पर दिखाई जाती है।|விளக்கேற்றியதிலிருந்து கடந்த மணிநேரமே ZT. அடுத்த முறை விளக்கேற்றும்போது அது பூஜ்ஜியமாகும். சுழற்சி 24 மணிநேரம் இல்லாவிட்டால் அதன் கட்டம் 24 மணி அளவில் காட்டப்படும்.
+External time (ExT) starts at the midpoint of darkness and uses a 24-hour scale. All dates and times use UTC+8, with no daylight saving changes.|外部時間（ExT）以暗期中點為零點，採 24 小時制。日期與時間均為 UTC+8，不使用日光節約時間。|外部時刻（ExT）は暗期の中点を0時とする24時間表記です。日時はすべて UTC+8 で、夏時間は適用しません。|외부 시간(ExT)은 암기의 중간점을 0시로 하는 24시간 척도입니다. 모든 시각은 서머타임 없이 UTC+8을 사용합니다.|Giờ ngoài (ExT) tính từ giữa pha tối trên thang 24 giờ. Tất cả ngày giờ dùng UTC+8, không đổi giờ theo mùa.|Waktu eksternal (ExT) dimulai di tengah fase gelap pada skala 24 jam. Semua waktu menggunakan UTC+8 tanpa perubahan musim panas.|बाहरी समय (ExT) अंधकार अवधि के मध्य से शुरू होता है और 24 घंटे के पैमाने पर है। सभी समय UTC+8 में हैं। मौसमी समय परिवर्तन लागू नहीं है।|வெளி நேரம் (ExT) இருள் காலத்தின் நடுவில் தொடங்கி 24 மணி அளவில் கணக்கிடப்படுகிறது. எல்லா நேரங்களும் UTC+8. பருவகால நேர மாற்றம் இல்லை.
+ZT0 is the time the lights turn on. This converter uses a repeating 24-hour day.|開燈時刻為 ZT0。本工具以 24 小時為一個週期。|点灯時刻を ZT0 とし、24時間周期で換算します。|점등 시각이 ZT0입니다. 이 변환기는 24시간 주기를 사용합니다.|ZT0 là lúc bật đèn. Công cụ này dùng chu kỳ 24 giờ.|ZT0 adalah waktu lampu menyala. Konversi ini memakai siklus 24 jam.|बत्ती जलने का समय ZT0 है। यह रूपांतरण 24 घंटे के चक्र पर आधारित है।|விளக்கேற்றும் நேரம் ZT0. இக்கருவி 24 மணிநேரச் சுழற்சியைப் பயன்படுத்துகிறது.
+Lights on (ZT0)|開燈（ZT0）|点灯（ZT0）|점등(ZT0)|Bật đèn (ZT0)|Lampu menyala (ZT0)|बत्ती जलना (ZT0)|விளக்கேற்றம் (ZT0)
+Convert from|轉換方向|変換方向|변환 방향|Chiều chuyển đổi|Arah konversi|रूपांतरण की दिशा|மாற்றும் திசை
+ZT to clock time|ZT 轉時刻|ZT から時刻へ|ZT → 시각|ZT sang giờ|ZT ke waktu jam|ZT से समय|ZT இலிருந்து நேரம்
+Clock time to ZT|時刻轉 ZT|時刻から ZT へ|시각 → ZT|Giờ sang ZT|Waktu jam ke ZT|समय से ZT|நேரத்திலிருந்து ZT
+ZT (hours)|ZT（小時）|ZT（時間）|ZT(시간)|ZT (giờ)|ZT (jam)|ZT (घंटे)|ZT (மணி)
+Clock time|時刻|時刻|시각|Giờ|Waktu jam|समय|நேரம்
+Rounded to the nearest minute. For cycles other than 24 hours, use Circadian sampling.|四捨五入至分鐘。非 24 小時週期請使用「晝夜節律採樣」。|分単位に丸めて表示します。24時間以外の周期には「概日リズムのサンプリング」を使用してください。|분 단위로 반올림합니다. 24시간 이외의 주기는 ‘일주기 시료 채취’를 사용하세요.|Làm tròn đến phút. Với chu kỳ khác 24 giờ, dùng Lấy mẫu theo nhịp ngày đêm.|Dibulatkan ke menit terdekat. Gunakan Sampling sirkadian untuk siklus selain 24 jam.|निकटतम मिनट तक। 24 घंटे से अलग चक्र के लिए सर्केडियन नमूना समय का उपयोग करें।|அருகிலுள்ள நிமிடத்துக்கு வட்டமிடப்படும். 24 மணி அல்லாத சுழற்சிக்கு சர்க்கேடியன் மாதிரி நேரத்தைப் பயன்படுத்தவும்.
+Use the same units for both concentrations. The final volume includes the stock.|兩個濃度請使用相同單位。最終體積包含原液。|両方の濃度の単位をそろえてください。最終体積には原液を含みます。|두 농도에 같은 단위를 사용하세요. 최종 부피에는 원액이 포함됩니다.|Dùng cùng đơn vị cho hai nồng độ. Thể tích cuối bao gồm dung dịch gốc.|Gunakan satuan yang sama untuk kedua konsentrasi. Volume akhir mencakup larutan stok.|दोनों सांद्रताओं की इकाई एक रखें। अंतिम आयतन में मूल घोल शामिल है।|இரு செறிவுகளுக்கும் ஒரே அலகைப் பயன்படுத்தவும். இறுதிக் கனஅளவில் மூலக் கரைசலும் அடங்கும்.
+Stock concentration|原液濃度|原液濃度|원액 농도|Nồng độ gốc|Konsentrasi stok|मूल घोल की सांद्रता|மூலக் கரைசலின் செறிவு
+Target concentration|目標濃度|目標濃度|목표 농도|Nồng độ đích|Konsentrasi target|लक्षित सांद्रता|இலக்குச் செறிவு
+Final volume|最終體積|最終体積|최종 부피|Thể tích cuối|Volume akhir|अंतिम आयतन|இறுதிக் கனஅளவு
+Volume unit|體積單位|体積の単位|부피 단위|Đơn vị thể tích|Satuan volume|आयतन की इकाई|கனஅளவு அலகு
+Stock volume = target concentration × final volume ÷ stock concentration.|原液體積 = 目標濃度 × 最終體積 ÷ 原液濃度。|原液の体積 = 目標濃度 × 最終体積 ÷ 原液濃度。|원액 부피 = 목표 농도 × 최종 부피 ÷ 원액 농도|Thể tích gốc = nồng độ đích × thể tích cuối ÷ nồng độ gốc.|Volume stok = konsentrasi target × volume akhir ÷ konsentrasi stok.|मूल घोल का आयतन = लक्षित सांद्रता × अंतिम आयतन ÷ मूल घोल की सांद्रता।|மூலக் கரைசலின் கனஅளவு = இலக்குச் செறிவு × இறுதிக் கனஅளவு ÷ மூலக் கரைசலின் செறிவு.
+Calculate the solute mass for a given concentration and final volume.|由濃度與最終體積計算所需溶質的質量。|濃度と最終体積から必要な溶質の質量を計算します。|농도와 최종 부피로 필요한 용질의 질량을 계산합니다.|Tính khối lượng chất tan từ nồng độ và thể tích cuối.|Hitung massa zat terlarut dari konsentrasi dan volume akhir.|सांद्रता और अंतिम आयतन से विलेय के द्रव्यमान की गणना करें।|செறிவு மற்றும் இறுதிக் கனஅளவிலிருந்து கரைபொருளின் நிறையைக் கணக்கிடவும்.
+Molecular weight (g/mol)|分子量（g/mol）|分子量（g/mol）|분자량(g/mol)|Khối lượng mol (g/mol)|Massa molar (g/mol)|मोलर द्रव्यमान (g/mol)|மோலார் நிறை (g/mol)
+Concentration|濃度|濃度|농도|Nồng độ|Konsentrasi|सांद्रता|செறிவு
+Concentration unit|濃度單位|濃度の単位|농도 단위|Đơn vị nồng độ|Satuan konsentrasi|सांद्रता की इकाई|செறிவு அலகு
+Mass in grams = molarity in mol/L × volume in L × molecular weight in g/mol.|質量（g）= 莫耳濃度（mol/L）× 體積（L）× 分子量（g/mol）。|質量（g）= モル濃度（mol/L）× 体積（L）× 分子量（g/mol）。|질량(g) = 몰 농도(mol/L) × 부피(L) × 분자량(g/mol)|Khối lượng (g) = nồng độ (mol/L) × thể tích (L) × khối lượng mol (g/mol).|Massa (g) = molaritas (mol/L) × volume (L) × massa molar (g/mol).|द्रव्यमान (g) = मोलरता (mol/L) × आयतन (L) × मोलर द्रव्यमान (g/mol)।|நிறை (g) = மோலாரிட்டி (mol/L) × கனஅளவு (L) × மோலார் நிறை (g/mol).
+Custom / T cycle|自訂／T 週期|カスタム／T 周期|사용자 지정 / T 주기|Tùy chỉnh / chu kỳ T|Khusus / siklus T|कस्टम / T चक्र|தனிப்பயன் / T சுழற்சி
+Sampling|採樣|採取|채취|Lấy mẫu|Sampling|नमूना|மாதிரி
+Phase|相位|位相|위상|Pha|Fase|कला|கட்டம்
+Date · Taipei time|日期 · 臺北時間|日付 · 台北時間|날짜 · 타이베이 시간|Ngày · giờ Đài Bắc|Tanggal · waktu Taipei|तारीख · ताइपे समय|தேதி · தைபே நேரம்
+Light / dark|亮／暗|明暗|명암|Sáng / tối|Terang / gelap|प्रकाश / अंधकार|ஒளி / இருள்
+Next condition|下一條件|次の条件|다음 조건|Điều kiện kế tiếp|Kondisi berikutnya|अगली स्थिति|அடுத்த நிலை
+Next lights-on|下次開燈|次回点灯|다음 점등|Lần bật đèn tiếp theo|Lampu menyala berikutnya|अगली बार बत्ती जलेगी|அடுத்த விளக்கேற்றம்
+Lights-off|關燈|消灯|소등|Tắt đèn|Lampu padam|बत्ती बंद|விளக்கணைப்பு
+Cycle lights-on|本週期開燈|この周期の点灯|이번 주기 점등|Bật đèn trong chu kỳ|Awal terang siklus|चक्र का आरंभ|சுழற்சியின் விளக்கேற்றம்
+No further change scheduled|未排定後續變化|以降の変更予定なし|예정된 변경 없음|Không có thay đổi tiếp theo|Tidak ada perubahan berikutnya|आगे कोई बदलाव तय नहीं|மேலும் மாற்றம் இல்லை
+at sample|（採樣時）|（採取時）|(채취 시)|khi lấy mẫu|saat sampling|नमूने के समय|மாதிரி நேரத்தில்
+total|（總計）|（合計）|(전체)|tổng cộng|total|कुल|மொத்தம்
+planned|（預定）|（予定）|(예정)|dự kiến|rencana|नियोजित|திட்டமிட்டது
+Open-ended|無結束時間|終了未定|종료 미정|Chưa định ngày kết thúc|Tanpa batas akhir|अंत तय नहीं|முடிவு நிர்ணயிக்கவில்லை
+Take {1} stock + {2} diluent|原液 {1} ＋ 稀釋液 {2}|原液 {1} ＋ 希釈液 {2}|원액 {1} + 희석액 {2}|{1} dung dịch gốc + {2} dung môi|{1} larutan stok + {2} pengencer|{1} मूल घोल + {2} तनुकारक|{1} மூலக் கரைசல் + {2} நீர்த்தல் திரவம்
+Weigh {1} for {2} final volume|最終體積 {2}，需秤取 {1}|最終体積 {2} に対し {1} を量り取る|최종 부피 {2}에 필요한 질량 {1}|Cân {1} cho thể tích cuối {2}|Timbang {1} untuk volume akhir {2}|{2} अंतिम आयतन के लिए {1} तौलें|இறுதிக் கனஅளவு {2} பெற {1} எடுக்கவும்
+Enter a date and time.|請輸入日期和時間。|日付と時刻を入力してください。|날짜와 시간을 입력하세요.|Nhập ngày và giờ.|Masukkan tanggal dan waktu.|तारीख और समय दर्ज करें।|தேதியையும் நேரத்தையும் உள்ளிடவும்.
+Enter a valid date and time.|請輸入有效的日期和時間。|正しい日付と時刻を入力してください。|올바른 날짜와 시간을 입력하세요.|Nhập ngày và giờ hợp lệ.|Masukkan tanggal dan waktu yang valid.|सही तारीख और समय दर्ज करें।|சரியான தேதியையும் நேரத்தையும் உள்ளிடவும்.
+Invalid time.|時間無效。|時刻が正しくありません。|올바르지 않은 시간입니다.|Thời gian không hợp lệ.|Waktu tidak valid.|समय अमान्य है।|நேரம் தவறானது.
+Use positive light and dark hours, totaling 1–168 hours.|光期和暗期都必須大於 0，合計 1–168 小時。|明期と暗期はそれぞれ 0 より長く、合計 1～168 時間にしてください。|명기와 암기는 각각 0보다 크고 합계가 1~168시간이어야 합니다.|Thời lượng sáng và tối đều phải lớn hơn 0, tổng cộng 1–168 giờ.|Durasi terang dan gelap masing-masing harus lebih dari 0, dengan total 1–168 jam.|प्रकाश और अंधकार की अवधि शून्य से अधिक हो और कुल 1–168 घंटे हो।|ஒளி மற்றும் இருள் நேரங்கள் பூஜ்ஜியத்தை விட அதிகமாகவும் மொத்தம் 1–168 மணியாகவும் இருக்க வேண்டும்.
+Condition {1} must start after condition {2}.|條件 {1} 必須在條件 {2} 之後開始。|条件 {1} の開始は条件 {2} より後にしてください。|조건 {1}은 조건 {2}보다 늦게 시작해야 합니다.|Điều kiện {1} phải bắt đầu sau điều kiện {2}.|Kondisi {1} harus dimulai setelah kondisi {2}.|स्थिति {1} को स्थिति {2} के बाद शुरू होना चाहिए।|நிலை {1}, நிலை {2}க்குப் பிறகு தொடங்க வேண்டும்.
+Sampling must be on or after the first lights-on.|採樣時間不得早於首次開燈時間。|採取時刻は最初の点灯時刻以降にしてください。|첫 점등 시각 이후부터 채취할 수 있습니다.|Thời điểm lấy mẫu không được sớm hơn lần bật đèn đầu tiên.|Waktu pengambilan sampel tidak boleh mendahului waktu pertama lampu menyala.|नमूना लेने का समय पहली बार बत्ती जलने से पहले नहीं हो सकता।|முதல் முறை விளக்கு எரியும் முன் மாதிரி எடுக்க முடியாது.
+Use 1–96 samples.|樣本數須為 1–96。|サンプル数は 1～96 にしてください。|시료 수는 1~96개여야 합니다.|Chọn từ 1 đến 96 mẫu.|Gunakan 1–96 sampel.|1–96 नमूने चुनें।|1–96 மாதிரிகளைத் தேர்ந்தெடுக்கவும்.
+Use a sampling interval greater than 0 and up to 168 hours.|採樣間隔須大於 0 且不超過 168 小時。|採取間隔は 0 時間を超え、168 時間以内にしてください。|채취 간격은 0시간 초과 168시간 이하여야 합니다.|Khoảng cách giữa các lần lấy mẫu phải lớn hơn 0 và không quá 168 giờ.|Jarak pengambilan sampel harus lebih dari 0 dan paling lama 168 jam.|नमूनों के बीच का अंतराल 0 से अधिक और 168 घंटे तक रखें।|மாதிரி இடைவெளி 0 மணியை விட அதிகமாகவும் 168 மணிக்கு மிகாமலும் இருக்க வேண்டும்.
+Enter a valid comparison lights-on time.|請輸入有效的對照開燈時間。|比較用の正しい点灯時刻を入力してください。|비교할 점등 시각을 올바르게 입력하세요.|Nhập giờ bật đèn đối chiếu hợp lệ.|Masukkan waktu lampu menyala yang valid untuk perbandingan.|तुलना के लिए बत्ती जलने का सही समय दर्ज करें।|ஒப்பீட்டுக்கான சரியான விளக்கு எரியும் நேரத்தை உள்ளிடவும்.
+Could not create the export. Try again.|匯出失敗，請再試一次。|書き出せませんでした。もう一度お試しください。|내보내지 못했습니다. 다시 시도하세요.|Không xuất được tệp. Hãy thử lại.|Ekspor gagal. Coba lagi.|फ़ाइल निर्यात नहीं हो सकी। फिर प्रयास करें।|கோப்பை ஏற்றுமதி செய்ய முடியவில்லை. மீண்டும் முயலவும்.
+Enter positive stock concentration, target concentration, and final volume.|原液濃度、目標濃度和最終體積都必須大於 0。|原液濃度、目標濃度、最終体積に正の値を入力してください。|원액 농도, 목표 농도와 최종 부피에 양수를 입력하세요.|Nồng độ gốc, nồng độ đích và thể tích cuối phải lớn hơn 0.|Masukkan konsentrasi stok, konsentrasi target, dan volume akhir yang lebih dari 0.|मूल सांद्रता, लक्ष्य सांद्रता और अंतिम आयतन के लिए धनात्मक मान दर्ज करें।|மூலச் செறிவு, இலக்குச் செறிவு, இறுதிக் கனஅளவு அனைத்தும் 0 ஐ விட அதிகமாக இருக்க வேண்டும்.
+Target concentration (C₂) cannot exceed stock concentration (C₁).|目標濃度 (C₂) 不能高於原液濃度 (C₁)。|目標濃度 (C₂) は原液濃度 (C₁) 以下にしてください。|목표 농도(C₂)는 원액 농도(C₁)를 초과할 수 없습니다.|Nồng độ đích (C₂) không được vượt quá nồng độ gốc (C₁).|Konsentrasi target (C₂) tidak boleh melebihi konsentrasi stok (C₁).|लक्ष्य सांद्रता (C₂) मूल सांद्रता (C₁) से अधिक नहीं हो सकती।|இலக்குச் செறிவு (C₂) மூலச் செறிவை (C₁) விட அதிகமாக இருக்கக் கூடாது.
+Enter positive molarity, volume, and molecular weight (g/mol).|莫耳濃度、體積和分子量 (g/mol) 都必須大於 0。|モル濃度、体積、分子量 (g/mol) に正の値を入力してください。|몰 농도, 부피와 분자량(g/mol)에 양수를 입력하세요.|Nồng độ mol, thể tích và khối lượng phân tử (g/mol) phải lớn hơn 0.|Masukkan molaritas, volume, dan berat molekul (g/mol) yang lebih dari 0.|मोलरता, आयतन और आणविक भार (g/mol) के लिए धनात्मक मान दर्ज करें।|மோலார் செறிவு, கனஅளவு, மூலக்கூறு எடை (g/mol) அனைத்தும் 0 ஐ விட அதிகமாக இருக்க வேண்டும்.
+Choose valid molarity and volume units.|請選擇有效的莫耳濃度和體積單位。|正しいモル濃度と体積の単位を選んでください。|올바른 몰 농도와 부피 단위를 선택하세요.|Chọn đơn vị nồng độ mol và thể tích hợp lệ.|Pilih satuan molaritas dan volume yang valid.|मोलरता और आयतन की सही इकाइयाँ चुनें।|செறிவு மற்றும் கனஅளவுக்குச் சரியான அலகுகளைத் தேர்ந்தெடுக்கவும்.
+The calculated mass is outside the supported range.|計算出的質量超出支援範圍。|計算した質量が対応範囲外です。|계산한 질량이 지원 범위를 벗어났습니다.|Khối lượng tính được nằm ngoài phạm vi hỗ trợ.|Massa hasil perhitungan di luar rentang yang didukung.|परिकलित द्रव्यमान समर्थित सीमा से बाहर है।|கணக்கிட்ட நிறை அனுமதிக்கப்பட்ட வரம்பிற்கு வெளியே உள்ளது.
+Enter a valid lights-on time (ZT0).|請輸入有效的開燈時間 (ZT0)。|正しい点灯時刻 (ZT0) を入力してください。|올바른 점등 시각(ZT0)을 입력하세요.|Nhập giờ bật đèn (ZT0) hợp lệ.|Masukkan waktu lampu menyala (ZT0) yang valid.|बत्ती जलने का सही समय (ZT0) दर्ज करें।|சரியான விளக்கு எரியும் நேரத்தை (ZT0) உள்ளிடவும்.
+Enter a valid clock time.|請輸入有效的時刻。|正しい時刻を入力してください。|올바른 시각을 입력하세요.|Nhập giờ hợp lệ.|Masukkan waktu yang valid.|सही समय दर्ज करें।|சரியான நேரத்தை உள்ளிடவும்.
+Enter a valid ZT hour.|請輸入有效的 ZT 小時數。|正しい ZT 時間を入力してください。|올바른 ZT 시간을 입력하세요.|Nhập số giờ ZT hợp lệ.|Masukkan jam ZT yang valid.|सही ZT घंटा दर्ज करें।|சரியான ZT மணி மதிப்பை உள்ளிடவும்.
+No light state is assumed before the schedule.|排程開始前的光照狀態未知。|開始前の明暗は不明です。|일정 시작 전의 명암 상태는 알 수 없습니다.|Trạng thái sáng tối trước lịch chưa xác định.|Kondisi cahaya sebelum jadwal tidak diketahui.|समय-सारणी से पहले प्रकाश की स्थिति अज्ञात है।|அட்டவணைக்கு முன் ஒளி நிலை தெரியாது.

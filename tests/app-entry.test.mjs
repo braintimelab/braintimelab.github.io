@@ -526,7 +526,8 @@ test('old Workspace bookmarks bypass the chooser and preserve only safe fragment
 test('Resources links to the public calculator and published methods in every language',async()=>{
   for(const lang of ['','zh-tw/','ja/','ko/','vi/','id/','hi/','ta/']){
     const body=(await readFile(new URL('../'+lang+'resources.html',import.meta.url),'utf8')).split('<main ')[1].split('</main>')[0];
-    assert.equal(body.match(/href="\/tools\/calculator\/"/g)?.length,1);
+    const fragment=lang ? '#lang/'+(lang==='zh-tw/'?'zh-TW':lang.slice(0,-1)) : '';
+    assert.deepEqual([...body.matchAll(/href="(\/tools\/calculator\/[^"]*)"/g)].map(m=>m[1]),['/tools/calculator/'+fragment]);
     assert.match(body,/id="pregnancy-weight"[\s\S]*675224v5[\s\S]*Hélène Vitet/);
     assert(body.includes('https://doi.org/10.1523/JNEUROSCI.5586-11.2012'));
     assert.match(body,/scn-bmal1-raw\.png[\s\S]*scn-bmal1-clusters\.png/);
@@ -592,4 +593,29 @@ test('the public calculator is self-contained and distinct from the member app',
   }
   assert.deepEqual([...html.matchAll(/data-panel="([^"]+)"/g)].map(m=>m[1]),['schedule','clock','dilution','molarity']);
   assert.equal(destinations('calculator').main,'https://calculator.braintime.science/calculator/');
+});
+
+test('Former members and posters keep application, preview, download, and share links in every language',async()=>{
+  const load=async path=>(await readFile(new URL('../'+path,import.meta.url),'utf8')).split('<main ')[1].split('</main>')[0];
+  for(const lang of ['','zh-tw/','ja/','ko/','vi/','id/','hi/','ta/']){
+    const members=await load(lang+'previous-members.html');
+    const prefix=lang?'/'+lang:'';
+    assert(members.split('</nav>')[0].includes('href="'+prefix+'join.html#apply"'));
+    assert((await load(lang+'join.html')).includes('id="apply"'));
+    for(const name of ['byer','truong']){
+      const dir='posters/sfn2026-'+name+'/';
+      const poster=await load(lang+dir+'index.html');
+      const url='https://braintime.science/'+dir;
+      assert(poster.includes('href="'+url+'">'+url+'</a>'));
+      assert(!poster.includes('braintimelab.github.io'));
+      const open=poster.match(/<a class="button" href="([^"]+\.pdf[^"]*)" target="_blank" rel="noopener">/);
+      const save=poster.match(/<a href="([^"]+\.pdf[^"]*)" download="([^"]+\.pdf)">/);
+      assert(open && save);
+      const preview=new URL(open[1],url), download=new URL(save[1].replaceAll('&amp;','&'),url);
+      assert.equal(download.searchParams.get('download'),'1');
+      download.searchParams.delete('download');
+      assert.equal(preview.href,download.href);
+      assert.equal(preview.href.split('?')[0],url+save[2]);
+    }
+  }
 });

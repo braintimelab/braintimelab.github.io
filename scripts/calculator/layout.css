@@ -1,0 +1,33 @@
+.tool-top {display:flex; align-items:center; justify-content:space-between; gap:.5rem; margin-bottom:1rem}
+.tool-top a {color:#245988; text-decoration:none; font-size:.95rem}
+.tool-top a:hover {text-decoration:underline}
+#tool-language {width:auto; max-width:50%; min-height:36px; font-size:.95rem}
+#calculator-form {display:grid; grid-template-columns:minmax(0,1fr) fit-content(55%); align-items:center; column-gap:.5rem}
+#calculator-form>h2 {padding:0; margin:0; min-height:0}
+.schedule-actions {position:static; grid-area:1/2}
+#condition-list, #calculator-form>.form-foot {grid-column:1/-1}
+#calculator-form, nav, .series-controls, .mast, .actions, .plot-legend {overflow-wrap:anywhere}
+nav, .mast, .result, .result-main, .sampling-actions {flex-wrap:wrap}
+nav button, .series-controls>*, .field, .inputs>*, .pair, input, select {min-width:0; max-width:100%}
+nav button, .schedule-actions button, .sampling-actions button {white-space:normal; height:auto}
+nav button svg, .plot-key {flex:none}
+.result-main {max-width:100%}
+.plot-chart {min-inline-size:0; padding-inline:7px}
+.plot-row {grid-template-columns:10.6ch minmax(0,1fr)}
+.plot-row time {white-space:nowrap}
+@media (max-width:680px) {
+  .plot-axis span:nth-child(even) {display:none}
+  .plot-axis {font-size:.7rem}
+  #table-head th, #table-body td {padding:7px 4px; font-size:.85rem}
+  #table-head th {white-space:normal; overflow-wrap:anywhere}
+  #table-body td:nth-child(2) {white-space:normal; min-width:12ch}
+  #table-head th:nth-child(2) {width:12ch}
+  .series-controls {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .series-controls>label:first-child {grid-column:1/-1}
+}
+@media (max-width:375px) {
+  .plot-axis span:first-child {transform:translateX(-5px)}
+  .plot-axis span:last-child {transform:translateX(calc(-100% + 5px))}
+  .plot-axis {font-size:.66rem}
+}
+@media print {.tool-top {display:none}}
