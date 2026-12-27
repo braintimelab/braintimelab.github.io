@@ -4,7 +4,7 @@
 .library .section-nav { gap: 0 22px; }
 .library .resource-section { grid-template-columns: minmax(0, 1fr) minmax(0, 1.72fr); gap: 5%; padding-block: 32px; }
 .library .resource-section h2 { text-wrap: balance; line-height: 1.32; }
-.library .resource-content h3 { margin-bottom: 6px; }
+.library .resource-content h3 { margin-bottom: 6px; color: var(--ink); font-weight: 570; }
 .library .resource-content :last-child { margin-bottom: 0; }
 .library .calculator-feature {
   display: grid;
@@ -12,10 +12,10 @@
   align-items: center;
   gap: clamp(18px, 4vw, 64px);
   padding: clamp(24px, 3vw, 40px);
-  border-radius: 14px;
-  background: #edf4f8;
+  border-radius: 8px;
+  background: var(--cream);
 }
-.library .calculator-feature h2 { font-size: clamp(1.55rem, 2.35vw, 2rem); margin: 0 0 10px; color: #193c5e; }
+.library .calculator-feature h2 { font-size: clamp(1.55rem, 2.35vw, 2rem); margin: 0 0 10px; color: var(--ink); }
 .library .calculator-feature p { margin: 0 0 18px; font-size: 1.04rem; line-height: 1.48; max-width: 58ch; }
 .library .launch {
   display: inline-flex; align-items: center; gap: 16px;
@@ -25,17 +25,17 @@
 }
 .library .launch:hover { background: var(--blue-dark); }
 .library .launch span { font-size: 1.24rem; line-height: 1; }
-.library small { display: inline-block; vertical-align: middle; font-size: .89rem; line-height: 1.5; color: #465966; }
+.library small { display: inline-block; vertical-align: middle; font-size: .89rem; line-height: 1.5; color: var(--muted); }
 .library .calculator-feature small { padding-block: 7px 0; }
 .library .rhythm { display: block; width: 100%; }
 .library .methods { align-items: start; }
 .library .method-links { list-style: none; margin: -14px 0; padding: 0; }
 .library .method-links li + li { border-top: 1px solid var(--line); }
 .library .method-links a { display: block; position: relative; padding: 14px 32px 14px 0; line-height: 1.45; text-decoration: none; }
-.library .method-links strong { display: block; font-size: 1.09rem; font-weight: 570; margin-bottom: 3px; }
-.library .method-links a:is(:hover, :focus-visible) strong { text-decoration: underline; }
+.library .method-links strong { display: block; color: var(--blue-dark); font-size: 1.09rem; font-weight: 570; margin-bottom: 3px; }
+.library .method-links a:is(:hover, :focus-visible) strong { color: var(--blue); text-decoration: underline; text-underline-offset: .18em; }
 .library .method-links a::after { content: '↗' / ''; position: absolute; right: 4px; top: 15px; }
-.library .method-links small span { font-weight: 540; color: var(--ink); }
+.library .method-links small span { font-weight: 540; }
 .library h2 small { display: block; margin-top: 6px; }
 .library .repo-links { margin: 0; font-size: 1rem; }
 .library .repo-links + h3 { margin-top: 16px; }
@@ -69,7 +69,7 @@
 .library .scn-expand { display: inline-block; margin-top: 9px; color: var(--blue); font-weight: 550; }
 .library .scn-open:is(:hover,:focus-visible) .scn-expand { text-decoration: underline; }
 .library .scn-pair figcaption { font-size: .81rem; color: var(--muted); }
-.library .scn-note { display: block; margin-top: 8px; line-height: 1.5; font-size: .96rem; color: #43505a; }
+.library .scn-note { display: block; margin-top: 8px; line-height: 1.5; font-size: .96rem; color: var(--muted); }
 .scn-view { background: white; color: var(--ink); border: 0; border-radius: 12px; padding: 12px 22px 18px; width: min(96vw, 1100px); max-width: 96vw; max-height: 93dvh; }
 .scn-view::backdrop { background: rgba(9, 21, 34, .7); }
 .scn-view .scn-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; font-size: 1rem; }
@@ -84,7 +84,7 @@
 .scn-view [aria-busy] { position: relative; }
 .scn-view [aria-busy]::before {
   content: ''; position: absolute; top: calc(50% - 12px); left: calc(50% - 12px);
-  width: 24px; height: 24px; border-radius: 50%; border: 3px solid #dae3ea; border-top-color: var(--blue);
+  width: 24px; height: 24px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--blue);
 }
 @media(prefers-reduced-motion:no-preference) {
   .scn-view [aria-busy]::before { animation: scn-load .8s linear infinite; }
@@ -97,4 +97,4 @@
 .library .scn-processed img { height: 100%; object-fit: cover; margin: 0; }
 .library .scn-processed .scn-map { width: 56.07143%; object-position: left center; }
 .library .scn-processed .scn-key { width: 22.8%; height: auto; aspect-ratio: 123 / 166; object-position: right center; }
-.library .method-links .preprint { color: inherit; font-weight: inherit; }
+.library .method-links .preprint { font-weight: inherit; }
