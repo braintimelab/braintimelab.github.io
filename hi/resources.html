@@ -9,8 +9,8 @@
 <link rel="icon" href="/assets/images/braintime-121x138.png">
 <link rel="stylesheet" href="/assets/site.css?v=lab-footer-2">
 <script src="/assets/site.js?v=languages" defer></script>
-<link rel="stylesheet" href="/assets/resources.css?v=8">
-<script src="/assets/resources.js?v=guides-2" defer></script>
+<link rel="stylesheet" href="/assets/resources.css?v=9">
+<script src="/assets/resources.js?v=guides-3" defer></script>
 <!-- language metadata -->
 <link rel="stylesheet" href="/assets/languages.css">
 <script src="/assets/languages.js" defer></script>
@@ -92,17 +92,32 @@
     <section class="resource-section methods" id="culture">
       <h2>संवर्धन तकनीकें और प्रोटोकॉल</h2>
       <ul class="guide-list">
-        <li><a href="#scn-phase">SCN का फ़ेज़ मानचित्र कैसे पढ़ें?</a></li>
-        <li><a href="#scn-pace">क्या कोरॉइड प्लेक्सस SCN की घड़ी की गति बदल सकता है?</a></li>
-        <li><a href="#relay-lens">माइक्रोस्कोप में रिले लेंस क्यों लगाएँ?</a></li>
-        <li><a href="#pregnancy-weight">माँ के वज़न से भ्रूण की उम्र का अनुमान कैसे लगाएँ?</a></li>
+        <li><a href="#scn-phase">SCN के स्लाइस का कल्चर और फेज़ का मानचित्र</a></li>
+        <li><a href="#scn-pace">SCN और कोरॉइड प्लेक्सस के सह-कल्चर की जोड़ीवार तुलना</a></li>
+        <li><a href="#relay-lens">कम रोशनी में SCN स्लाइस कल्चर की इमेजिंग</a></li>
+        <li><a href="#pregnancy-weight">भ्रूण के मस्तिष्क के स्लाइस और अलग किए गए कोरॉइड प्लेक्सस का कल्चर</a></li>
       </ul>
       <article class="method-guide" id="scn-phase">
         <header class="guide-bar">
-          <h3 id="scn-phase-title">SCN का फ़ेज़ मानचित्र कैसे पढ़ें?</h3>
+          <h3 id="scn-phase-title">SCN के स्लाइस का कल्चर और फेज़ का मानचित्र</h3>
           <button type="button" class="guide-close" aria-label="बंद करें" autofocus>×</button>
         </header>
         <div class="guide-body">
+          <section class="culture-method">
+            <figure class="setup">
+              <img loading="lazy" src="/assets/research/setup-insert.svg" width="420" height="212" alt="">
+              <figcaption>Bmal1-ELuc · कल्चर झिल्ली पर रखा कोरोनल स्लाइस</figcaption>
+            </figure>
+            <div>
+              <h4>कल्चर और रिकॉर्डिंग</h4>
+              <dl>
+              <div><dt>ऊतक</dt><dd>दोनों सुप्राकायज़्मैटिक नाभिक (SCN) तीसरे निलय के दोनों ओर स्थित हैं। शोधकर्ताओं ने चूहे के हाइपोथैलेमस के 250 µm मोटे कोरोनल स्लाइस लिए और SCN के आसपास का अतिरिक्त ऊतक हटाया। चित्र 3B में पीछे की ओर का स्लाइस है।</dd></div>
+              <div><dt>कल्चर</dt><dd>स्लाइस को Millicell-CM झिल्ली पर 35 mm की सीलबंद डिश में 35 °C पर रखा गया। हर डिश में 1 mL फिनॉल रेड रहित DMEM के साथ B27, पेनिसिलिन–स्ट्रेप्टोमाइसिन और 100 µM ल्यूसिफेरिन था।</dd></div>
+              <div><dt>रिकॉर्डिंग</dt><dd>ठंडे रखे गए CCD कैमरे ने 5–7 दिन तक Bmal1 प्रमोटर की सक्रियता दर्ज की। Bmal1-ELuc के लिए 4 × 4 पिक्सेल बिनिंग और हर फ्रेम में 15 मिनट का एक्सपोज़र था। इसी अध्ययन में PER2::LUC के लिए 30 मिनट का एक्सपोज़र था।</dd></div>
+              </dl>
+            </div>
+          </section>
+          <h4 class="reading-question">क्या सबसे चमकीला क्षेत्र सबसे पहले शिखर पर पहुँचता है?</h4>
           <div>
           <figure class="scn-pair">
             <a class="figure-open scn-open" href="/assets/research/scn-bmal1-analysis.png">
@@ -124,9 +139,9 @@
           </div>
           <div class="resource-content">
           <ul class="method-findings">
-            <li>सुप्राकायज़्मैटिक नाभिक (SCN) मस्तिष्क की केंद्रीय जैविक घड़ी है। इसकी पतली परत को कल्चर में रखने पर भी दैनिक लय बनी रहती है। Bmal1-ELuc रिपोर्टर से निकलने वाली रोशनी घड़ी के जीन Bmal1 की गतिविधि में बदलाव दिखाती है।</li>
-            <li>एक चित्र केवल एक क्षण की चमक दिखाता है। पूरी रिकॉर्डिंग में एक ही छोटे खाने की चमक को समय के साथ ग्राफ़ पर दिखाएँ। आधार रेखा का धीमा उतार-चढ़ाव हटाएँ और सभी वक्रों को एक समान पैमाने पर लाएँ ताकि उनके शिखरों के समय की तुलना कर सकें।</li>
-            <li>मिलती-जुलती लय वाले क्षेत्रों को एक समूह में रखें। यहाँ लाल क्षेत्र पहले, फिर हरे और अंत में बैंगनी क्षेत्र शिखर पर पहुँचते हैं। समय का यह अंतर फ़ेज़ का अंतर दिखाता है। एक चित्र का सबसे चमकीला भाग ही सबसे पहले शिखर पर पहुँचे, यह ज़रूरी नहीं।</li>
+            <li>मूल छवि में चमक का कारण ऊँचा आधार संकेत भी हो सकता है। शोधकर्ताओं ने पूरी रिकॉर्डिंग में उन्हीं छोटे क्षेत्रों का संकेत लिया, धीमे बदलाव का रुझान घटाया और 6 घंटे के विलंब वाली टाइम-डिले एम्बेडिंग से फेज़ का अनुमान लगाया।</li>
+            <li>सामान्यीकृत संकेतों के आंशिक सहसंबंध पर स्पेक्ट्रल क्लस्टरिंग से समूह बनाए गए। लाल क्षेत्र आगे, हरे बीच में और बैंगनी पीछे हैं। ग्रिड के एक खाने में कई कोशिकाएँ आ सकती हैं।</li>
+            <li>रंग की सीमा के दोनों ओर पड़ोसी संकेतों की तुलना करें। चित्र 4 में कुछ सीमाओं पर शिखर का समय अचानक बदलता है। सतत चलती तरंग में यह बदलाव क्रमिक होता। आयाम की तुलना के लिए मूल संकेत सँभालकर रखें।</li>
           </ul>
           <small class="method-links" role="note"><a href="https://doi.org/10.1523/JNEUROSCI.5586-11.2012">Myung et al. · J. Neurosci. 2012</a></small>
           </div>
@@ -142,6 +157,7 @@
         <div class="full-figure" hidden>
           <div class="figure-tools">
             <button type="button" class="guide-back"><span aria-hidden="true">← </span>विवरण पर लौटें</button>
+            <div class="panel-zoom" hidden><button type="button" class="plate-reset" aria-pressed="true">पूरा चित्र</button><span>भाग बड़ा करें</span></div>
             <button type="button" class="annotation-toggle" aria-pressed="true">टिप्पणियाँ</button>
           </div>
           <div class="annotated-plate">
@@ -160,10 +176,25 @@
       </article>
       <article class="method-guide" id="scn-pace">
         <header class="guide-bar">
-          <h3 id="scn-pace-title">क्या कोरॉइड प्लेक्सस SCN की घड़ी की गति बदल सकता है?</h3>
+          <h3 id="scn-pace-title">SCN और कोरॉइड प्लेक्सस के सह-कल्चर की जोड़ीवार तुलना</h3>
           <button type="button" class="guide-close" aria-label="बंद करें" autofocus>×</button>
         </header>
         <div class="guide-body">
+          <section class="culture-method">
+            <figure class="setup">
+              <img loading="lazy" src="/assets/research/setup-coculture.svg" width="420" height="212" alt="">
+              <figcaption>PER2::LUC · दोनों डिश में प्रकाश SCN से आता है</figcaption>
+            </figure>
+            <div>
+              <h4>कल्चर और रिकॉर्डिंग</h4>
+              <dl>
+              <div><dt>ऊतक</dt><dd>एक ही चूहे के बाएँ और दाएँ सुप्राकायज़्मैटिक नाभिक (SCN) की जोड़ी बनाई गई। एक को अकेले रखा गया और दूसरे के ठीक ऊपर चौथे निलय का कोरॉइड प्लेक्सस (CP) रखा गया।</dd></div>
+              <div><dt>कल्चर</dt><dd>दोनों भाग अलग-अलग Millicell-CM झिल्लियों पर 37 °C पर रखे गए। हर 35 mm की सीलबंद डिश में 1 mL DMEM के साथ NeuroBrew-21, पेनिसिलिन–स्ट्रेप्टोमाइसिन और 100 µM ल्यूसिफेरिन था।</dd></div>
+              <div><dt>रिकॉर्डिंग</dt><dd>SCN में PER2::LUC की अभिव्यक्ति थी और जोड़े गए CP में रिपोर्टर नहीं था। पूरे ऊतक का प्रकाश हर 15 मिनट पर मापा गया। विपरीत दिशा में प्रभाव जाँचने के लिए केवल CP में रिपोर्टर रखा गया।</dd></div>
+              </dl>
+            </div>
+          </section>
+          <h4 class="reading-question">कौन सा ऊतक लय की गति बदलता है?</h4>
           <div>
           <figure class="guide-preview">
             <a class="figure-open" href="/assets/research/cp-scn-fig5.webp">
@@ -172,6 +203,19 @@
             </a>
             <figcaption>Myung et al. · Fig. 5</figcaption>
           </figure>
+          </div>
+          <div class="resource-content">
+          <ul class="method-findings">
+            <li>चित्र 5a में एक ही जानवर की ठोस और टूटी रेखाओं की तुलना करें। शुरुआती शिखर लगभग साथ आते हैं। हर अगले चक्र में CP के साथ रखे SCN का शिखर और पहले आता है।</li>
+            <li>चित्र 5b के ऊपरी ग्राफ में हर रेखा एक जोड़ी है। चारों रेखाएँ नीचे जाती हैं। CP के साथ SCN की आवर्त अवधि घटी। शिखर कितने भी हों, हर जोड़ी से अवधि का एक ही अंतर मिलता है।</li>
+            <li>जब रिपोर्टर CP में था तब चारों जोड़ियों में CP की अवधि में एक दिशा में बदलाव नहीं दिखा। प्रयोग से कल्चर में प्रभाव की दिशा पता चलती है, लेकिन संकेत पहुँचाने वाले अणु की पहचान नहीं होती।</li>
+          </ul>
+          <small class="method-links" role="note"><a href="https://doi.org/10.1038/s41467-018-03507-2">Myung et al. · Nat. Commun. 2018</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
+          </div>
+          <section class="worked-example">
+            <header><small>उदाहरण से समझें</small><h4>शिखर दूर क्यों होते जाते हैं?</h4></header>
+            <figure class="worked-art">
+              <img loading="lazy" src="/assets/research/guide-pairs.svg" width="420" height="183" alt="शिखर दूर क्यों होते जाते हैं?">
           <table class="method-example">
             <thead><tr><th scope="col">उदाहरण · लगातार शिखरों का समय (घंटों में)</th><th scope="col">आवर्तकाल</th></tr></thead>
             <tbody>
@@ -179,18 +223,7 @@
             <tr><td>0 → 23 → 46</td><td>23 h</td></tr>
             </tbody>
           </table>
-          </div>
-          <div class="resource-content">
-          <ul class="method-findings">
-            <li>कोरॉइड प्लेक्सस (CP) मस्तिष्कमेरु द्रव बनाता है और इसकी अपनी घड़ी है। शोधकर्ताओं ने एक ही SCN के दो हिस्सों की तुलना की। एक हिस्से को अकेले और दूसरे को CP के साथ कल्चर में रखा।</li>
-            <li>इस तुलना में केवल SCN में प्रकाश देने वाला PER2::LUC रिपोर्टर था। इसलिए एक ही डिश में दोनों ऊतक होने पर भी यह पता था कि दर्ज लय में बदलाव SCN से आया।</li>
-            <li>दो लगातार शिखरों के बीच का समय आवर्तकाल कहलाता है। CP के साथ रखने पर SCN का आवर्तकाल घटा। जब सिर्फ़ CP से रोशनी मिली, तो उसके आवर्तकाल में कोई बदलाव नहीं दिखा।</li>
-          </ul>
-          <small class="method-links" role="note"><a href="https://doi.org/10.1038/s41467-018-03507-2">Myung et al. · Nat. Commun. 2018</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
-          </div>
-          <section class="worked-example">
-            <header><small>उदाहरण से समझें</small><h4>शिखर दूर क्यों होते जाते हैं?</h4></header>
-            <img loading="lazy" src="/assets/research/guide-pairs.svg" width="420" height="183" alt="शिखर दूर क्यों होते जाते हैं?">
+            </figure>
             <div>
               <p>दोनों वक्रों के पहले शिखर मिलाएँ। यदि A हर 24 घंटे और B हर 23 घंटे में दोहराता है, तो अगले शिखरों में एक घंटे का अंतर होगा। तीन चक्र के बाद अंतर तीन घंटे हो जाएगा।</p>
               <p>शोधपत्र के ग्राफ़ में हर जोड़ी एक ही प्राणी से लिए गए दो हिस्सों की है। हर जोड़ी में बदलाव की दिशा देखें। इस रेखाचित्र के समय केवल गणना समझाने के लिए हैं। शोधपत्र के माप अलग हैं।</p>
@@ -200,6 +233,7 @@
         <div class="full-figure" hidden>
           <div class="figure-tools">
             <button type="button" class="guide-back"><span aria-hidden="true">← </span>विवरण पर लौटें</button>
+            <div class="panel-zoom" hidden><button type="button" class="plate-reset" aria-pressed="true">पूरा चित्र</button><span>भाग बड़ा करें</span></div>
             <button type="button" class="annotation-toggle" aria-pressed="true">टिप्पणियाँ</button>
           </div>
           <div class="annotated-plate">
@@ -218,10 +252,25 @@
       </article>
       <article class="method-guide" id="relay-lens">
         <header class="guide-bar">
-          <h3 id="relay-lens-title">माइक्रोस्कोप में रिले लेंस क्यों लगाएँ?</h3>
+          <h3 id="relay-lens-title">कम रोशनी में SCN स्लाइस कल्चर की इमेजिंग</h3>
           <button type="button" class="guide-close" aria-label="बंद करें" autofocus>×</button>
         </header>
         <div class="guide-body">
+          <section class="culture-method">
+            <figure class="setup">
+              <img loading="lazy" src="/assets/research/setup-objective.svg" width="420" height="212" alt="">
+              <figcaption>20× ऑब्जेक्टिव और 0.55× रिले लेंस · प्रभावी आवर्धन 11×</figcaption>
+            </figure>
+            <div>
+              <h4>कल्चर और रिकॉर्डिंग</h4>
+              <dl>
+              <div><dt>ऊतक</dt><dd>प्रकाशिकी की तुलना में 3–4 सप्ताह की उम्र के चार PER2::LUC चूहों के सुप्राकायज़्मैटिक नाभिक (SCN) के 250 µm मोटे कोरोनल स्लाइस लिए गए। हर स्लाइस की छवियाँ अलग-अलग लेंसों से ली गईं।</dd></div>
+              <div><dt>कल्चर</dt><dd>0.4 µm छिद्र वाली PTFE झिल्ली पर स्लाइस रखकर 35 mm की सीलबंद डिश को ताप-नियंत्रित स्टेज पर रखा गया। माध्यम में 1 mL फिनॉल रेड रहित DMEM, B27, पेनिसिलिन–स्ट्रेप्टोमाइसिन और 100 µM ल्यूसिफेरिन था।</dd></div>
+              <div><dt>रिकॉर्डिंग</dt><dd>ऊतक की तुलना में 5 मिनट का एक्सपोज़र और 8 × 8 बिनिंग, कोशिका स्तर पर 15 मिनट और 4 × 4 बिनिंग थी। PER2 संकेत सर्कैडियन फेज़ के साथ बदलता है, इसलिए एक्सपोज़र की अवधि के साथ छवि लेने का समय भी दर्ज करें।</dd></div>
+              </dl>
+            </div>
+          </section>
+          <h4 class="reading-question">किस तुलना में संकेत 1.78 गुना बढ़ा?</h4>
           <div>
           <figure class="guide-preview">
             <a class="figure-open" href="/assets/research/optics-fig2.jpg">
@@ -230,24 +279,26 @@
             </a>
             <figcaption>Myung · Fig. 2A · 100 µm</figcaption>
           </figure>
+          </div>
+          <div class="resource-content">
+          <ul class="method-findings">
+            <li>चित्र 2A में बीच और दाईं ओर की छवियाँ देखें। दोनों में 20× ऑब्जेक्टिव था। 0.55× रिले लेंस प्रकाश को कम पिक्सेल पर केंद्रित करता है। छवि के साथ 100 µm की स्केल पट्टी भी छोटी होती है।</li>
+            <li>पैनल D का संदर्भ अलग है। रिले लेंस वाले 20× और NA 0.45 ऑब्जेक्टिव की तुलना अकेले 10× और NA 0.30 ऑब्जेक्टिव से की गई। चार स्लाइसों में संकेत के अनुपात का औसत 1.78 था। प्रकाशिक मॉडल का अनुमान 1.86 था।</li>
+            <li>अध्ययन में CCD के मूल अधिकतम और न्यूनतम मानों का अंतर लिया गया। पैनल B में धुँधले स्लाइस के लिए सेंसर का चमकीला कोना कुछ बढ़त छिपा देता है। पहले देखें कि अधिकतम मान ऊतक पर ही है या नहीं।</li>
+          </ul>
+          <small class="method-links" role="note"><a href="https://doi.org/10.3390/s24186041">Myung · Sensors 2024</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
+          </div>
+          <section class="worked-example">
+            <header><small>उदाहरण से समझें</small><h4>अतिरिक्त चमक कहाँ से आती है?</h4></header>
+            <figure class="worked-art">
+              <img loading="lazy" src="/assets/research/guide-pixels.svg" width="420" height="203" alt="अतिरिक्त चमक कहाँ से आती है?">
           <table class="method-example">
             <thead><tr><th scope="col">ऑब्जेक्टिव × रिले लेंस का आवर्धन</th><th scope="col">प्रभावी आवर्धन</th></tr></thead>
             <tbody>
             <tr><td>20 × 0.55</td><td>11×</td></tr>
             </tbody>
           </table>
-          </div>
-          <div class="resource-content">
-          <ul class="method-findings">
-            <li>ऊतक की पतली परत से बहुत कम रोशनी निकलती है। लंबे एक्सपोज़र से ज़्यादा रोशनी मिलती है, पर हर चित्र में अधिक समय का औसत दर्ज होता है। इससे तेज़ बदलाव देखना कठिन हो जाता है।</li>
-            <li>अधिक न्यूमेरिकल अपर्चर वाला ऑब्जेक्टिव लेंस बड़े कोण से रोशनी इकट्ठी करता है। छवि छोटी करने वाला रिले लेंस उसी रोशनी को कैमरे के कम पिक्सेल पर केंद्रित करता है। उदाहरण में अध्ययन का प्रभावी आवर्धन दिखाया गया है।</li>
-            <li>एक ही एक्सपोज़र पर ऊतक और पृष्ठभूमि के संकेतों की तुलना करें। इस अध्ययन में संकेत कैमरे के शोर से अधिक था, इसलिए कम एक्सपोज़र से भी काम चला। दो क्षेत्रों के आकार की तुलना से पहले चित्र का पैमाना जाँचें।</li>
-          </ul>
-          <small class="method-links" role="note"><a href="https://doi.org/10.3390/s24186041">Myung · Sensors 2024</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
-          </div>
-          <section class="worked-example">
-            <header><small>उदाहरण से समझें</small><h4>अतिरिक्त चमक कहाँ से आती है?</h4></header>
-            <img loading="lazy" src="/assets/research/guide-pixels.svg" width="420" height="203" alt="अतिरिक्त चमक कहाँ से आती है?">
+            </figure>
             <div>
               <p>कल्पना करें कि ऊतक के उसी हिस्से की छवि कैमरे पर बनती है। छोटा करने वाला लेंस चौड़ाई और ऊँचाई को मूल के 55% तक घटाता है। क्षेत्रफल लगभग 30% रह जाता है क्योंकि 0.55 × 0.55 ≈ 0.30।</p>
               <p>प्रकाश कम पिक्सेल पर केंद्रित होता है। ऊतक से उतना ही प्रकाश निकल रहा है। आकार की तुलना के लिए स्केल बार देखें और तीव्रता की तुलना से पहले स्थानीय पृष्ठभूमि घटाएँ।</p>
@@ -257,6 +308,7 @@
         <div class="full-figure" hidden>
           <div class="figure-tools">
             <button type="button" class="guide-back"><span aria-hidden="true">← </span>विवरण पर लौटें</button>
+            <div class="panel-zoom" hidden><button type="button" class="plate-reset" aria-pressed="true">पूरा चित्र</button><span>भाग बड़ा करें</span></div>
             <button type="button" class="annotation-toggle" aria-pressed="true">टिप्पणियाँ</button>
           </div>
           <div class="annotated-plate">
@@ -275,10 +327,25 @@
       </article>
       <article class="method-guide" id="pregnancy-weight">
         <header class="guide-bar">
-          <h3 id="pregnancy-weight-title">माँ के वज़न से भ्रूण की उम्र का अनुमान कैसे लगाएँ?</h3>
+          <h3 id="pregnancy-weight-title">भ्रूण के मस्तिष्क के स्लाइस और अलग किए गए कोरॉइड प्लेक्सस का कल्चर</h3>
           <button type="button" class="guide-close" aria-label="बंद करें" autofocus>×</button>
         </header>
         <div class="guide-body">
+          <section class="culture-method">
+            <figure class="setup">
+              <img loading="lazy" src="/assets/research/setup-embryo.svg" width="420" height="212" alt="">
+              <figcaption>PER2::LUC · पूरा स्लाइस और चौथे निलय से अलग किया गया कोरॉइड प्लेक्सस</figcaption>
+            </figure>
+            <div>
+              <h4>कल्चर और रिकॉर्डिंग</h4>
+              <dl>
+              <div><dt>ऊतक</dt><dd>चूहे के भ्रूण के दिन E11.5, E13.5 और E15.5 पर सिर या मस्तिष्क के 300 µm मोटे सैजिटल स्लाइसों की तुलना की गई। E13.5 के चौथे निलय के कोरॉइड प्लेक्सस (4VCP) को अलग करके देखा कि स्लाइस के बाहर भी लय बनी रहती है या नहीं।</dd></div>
+              <div><dt>कल्चर</dt><dd>प्रीप्रिंट के संस्करण 4 में ऊतक को झिल्ली पर 35 mm की सीलबंद डिश में 37 °C पर रखा गया। डिश में 1 mL DMEM, B27 और 200 µM ल्यूसिफेरिन था। तापमान रिकॉर्ड करने वाला उपकरण डिशों के पास था।</dd></div>
+              <div><dt>रिकॉर्डिंग</dt><dd>कैमरे में प्रति फ्रेम 60 मिनट का एक्सपोज़र और 4 × 4 बिनिंग थी। पूरे ऊतक की अलग LumiCycle रिकॉर्डिंग में हर 15 मिनट पर माप लिया गया। मापों के बीच का अंतराल और एक्सपोज़र की अवधि अलग माप हैं।</dd></div>
+              </dl>
+            </div>
+          </section>
+          <h4 class="reading-question">लय का पता कब चलने लगता है?</h4>
           <div>
           <figure class="guide-preview">
             <a class="figure-open" href="/assets/research/embryo-fig1.webp">
@@ -287,6 +354,19 @@
             </a>
             <figcaption>Vitet et al. · Fig. 1B · v4</figcaption>
           </figure>
+          </div>
+          <div class="resource-content">
+          <ul class="method-findings">
+            <li>चित्र 1 में भ्रूण की उम्र के क्रम से E, D और फिर C देखें। E13.5 पर 4VCP में बार-बार शिखर दिखते हैं। वेंट्रल हाइपोथैलेमस के उस हिस्से में बहुत कम लय है जहाँ आगे सुप्राकायज़्मैटिक नाभिक (SCN) बनता है।</li>
+            <li>E13.5 पर 4VCP की कुल स्पेक्ट्रल पावर का 30.0% हिस्सा 20–28 घंटे की अवधि वाले बैंड में था। हाइपोथैलेमस में यह 20.7% था, जो बिना ऊतक के नियंत्रण के लगभग 20% के करीब है।</li>
+            <li>पैनल F में अलग किए गए E13.5 के 4VCP की लय बनी हुई है। यह स्वायत्त दोलन के पक्ष में साक्ष्य है। पहली बार लय किस उम्र पर दिखेगी यह रिपोर्टर, नमूने की तैयारी और रिकॉर्डिंग की संवेदनशीलता पर निर्भर करता है।</li>
+          </ul>
+          <small class="method-links" role="note"><a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v5">Vitet et al. · bioRxiv · <span>प्रीप्रिंट</span></a> · <a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v4">Fig. 1 · v4</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="method-credit"><span>माँ के वज़न से भ्रूण की आयु का अनुमान</span> · Hélène Vitet</span></small>
+          </div>
+          <section class="worked-example">
+            <header><small>उदाहरण से समझें</small><h4>दो समय पैमाने अलग रखें</h4></header>
+            <figure class="worked-art">
+              <img loading="lazy" src="/assets/research/guide-days.svg" width="420" height="198" alt="दो समय पैमाने अलग रखें">
           <table class="method-example">
             <thead><tr><th scope="col">उदाहरण · संभोग से पहले → आज</th><th scope="col">बढ़त</th></tr></thead>
             <tbody>
@@ -294,27 +374,18 @@
             <tr><td>25 g → 26 g</td><td>+1 g</td></tr>
             </tbody>
           </table>
-          </div>
-          <div class="resource-content">
-          <ul class="method-findings">
-            <li>E14.5 का अर्थ है साढ़े चौदह दिन का भ्रूण। चूहे के भ्रूण में PER2 की दैनिक लय SCN से पहले चौथे मस्तिष्क निलय के कोरॉइड प्लेक्सस में दिखी। इन ऊतकों की तुलना के लिए नमूना लेते समय भ्रूण की उम्र जानना ज़रूरी है।</li>
-            <li>हर मादा के वज़न की तुलना संभोग से पहले उसी के वज़न से करें। उदाहरण में आज दोनों का वज़न 26 g है, पर एक का वज़न 4 g और दूसरी का केवल 1 g बढ़ा। बार-बार तौलने से बढ़त का रुझान दिखता है।</li>
-            <li>वज़न में एक जैसी बढ़त भ्रूण की अलग-अलग उम्र में हो सकती है। संभोग का रिकॉर्ड और वज़न का रुझान साथ देखें। समय अनिश्चित हो तो दिनों की संभावित सीमा लिखें। केवल वज़न से गर्भधारण की पुष्टि या विकास की सटीक अवस्था तय नहीं की जा सकती।</li>
-          </ul>
-          <small class="method-links" role="note"><a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v5">Vitet et al. · bioRxiv · <span>प्रीप्रिंट</span></a> · <a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v4">Fig. 1 · v4</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="method-credit"><span>माँ के वज़न से भ्रूण की आयु का अनुमान</span> · Hélène Vitet</span></small>
-          </div>
-          <section class="worked-example">
-            <header><small>उदाहरण से समझें</small><h4>दो समय पैमाने अलग रखें</h4></header>
-            <img loading="lazy" src="/assets/research/guide-days.svg" width="420" height="198" alt="दो समय पैमाने अलग रखें">
+            </figure>
             <div>
               <p>E13.5 ऊतक लेने के समय भ्रूण की आयु है। रिकॉर्डिंग का दिन 2 कल्चर में बीते दो दिन दर्शाता है। दोनों लिखें क्योंकि डिश में दो दिनों का विकास शरीर में अगले दो दिनों के विकास से भिन्न हो सकता है।</p>
               <p>मान लें कि संभोग के रिकॉर्ड से E12.5 और E13.5 दोनों संभव हैं। वज़न में बदलाव के साथ यह सीमा दर्ज करें। केवल 4 ग्राम की बढ़त से दिन तय नहीं किया जा सकता।</p>
             </div>
+            <aside class="staging-note"><p>हर मादा के वज़न की तुलना संभोग से पहले उसी के वज़न से करें। उदाहरण में आज दोनों का वज़न 26 g है, पर एक का वज़न 4 g और दूसरी का केवल 1 g बढ़ा। बार-बार तौलने से बढ़त का रुझान दिखता है।</p><p>वज़न में एक जैसी बढ़त भ्रूण की अलग-अलग उम्र में हो सकती है। संभोग का रिकॉर्ड और वज़न का रुझान साथ देखें। समय अनिश्चित हो तो दिनों की संभावित सीमा लिखें। केवल वज़न से गर्भधारण की पुष्टि या विकास की सटीक अवस्था तय नहीं की जा सकती।</p></aside>
           </section>
         </div>
         <div class="full-figure" hidden>
           <div class="figure-tools">
             <button type="button" class="guide-back"><span aria-hidden="true">← </span>विवरण पर लौटें</button>
+            <div class="panel-zoom" hidden><button type="button" class="plate-reset" aria-pressed="true">पूरा चित्र</button><span>भाग बड़ा करें</span></div>
             <button type="button" class="annotation-toggle" aria-pressed="true">टिप्पणियाँ</button>
           </div>
           <div class="annotated-plate">

@@ -9,8 +9,8 @@
 <link rel="icon" href="assets/images/braintime-121x138.png">
 <link rel="stylesheet" href="assets/site.css?v=lab-footer-2">
 <script src="assets/site.js" defer></script>
-<link rel="stylesheet" href="assets/resources.css?v=8">
-<script src="assets/resources.js?v=guides-2" defer></script>
+<link rel="stylesheet" href="assets/resources.css?v=9">
+<script src="assets/resources.js?v=guides-3" defer></script>
 <!-- language metadata -->
 <link rel="stylesheet" href="/assets/languages.css">
 <script src="/assets/languages.js" defer></script>
@@ -92,17 +92,32 @@
     <section class="resource-section methods" id="culture">
       <h2>Culture techniques and protocols</h2>
       <ul class="guide-list">
-        <li><a href="#scn-phase">How do you read an SCN phase map?</a></li>
-        <li><a href="#scn-pace">Can the choroid plexus change the pace of the SCN?</a></li>
-        <li><a href="#relay-lens">Why add a relay lens to the microscope?</a></li>
-        <li><a href="#pregnancy-weight">How can maternal weight help estimate embryonic day?</a></li>
+        <li><a href="#scn-phase">SCN slice culture and phase mapping</a></li>
+        <li><a href="#scn-pace">Paired SCN and choroid plexus cultures</a></li>
+        <li><a href="#relay-lens">Low-light imaging of cultured SCN slices</a></li>
+        <li><a href="#pregnancy-weight">Embryonic brain slices and isolated choroid plexus</a></li>
       </ul>
       <article class="method-guide" id="scn-phase">
         <header class="guide-bar">
-          <h3 id="scn-phase-title">How do you read an SCN phase map?</h3>
+          <h3 id="scn-phase-title">SCN slice culture and phase mapping</h3>
           <button type="button" class="guide-close" aria-label="Close" autofocus>×</button>
         </header>
         <div class="guide-body">
+          <section class="culture-method">
+            <figure class="setup">
+              <img loading="lazy" src="assets/research/setup-insert.svg" width="420" height="212" alt="">
+              <figcaption>Bmal1-ELuc · Coronal slice on a membrane insert</figcaption>
+            </figure>
+            <div>
+              <h4>Culture and recording</h4>
+              <dl>
+              <div><dt>Tissue</dt><dd>The paired suprachiasmatic nuclei (SCN) flank the third ventricle. The study used 250 µm coronal mouse hypothalamic slices, trimmed around the SCN. Figure 3B shows a posterior section.</dd></div>
+              <div><dt>Culture</dt><dd>The slice rested on a Millicell-CM insert in a sealed 35 mm dish at 35 °C. The dish held 1 mL of phenol red-free DMEM with B27, penicillin–streptomycin and 100 µM luciferin.</dd></div>
+              <div><dt>Recording</dt><dd>A cooled CCD recorded Bmal1 promoter activity over 5–7 days. Each Bmal1-ELuc frame integrated 15 min with 4 × 4 binning. The same study used 30 min for PER2::LUC.</dd></div>
+              </dl>
+            </div>
+          </section>
+          <h4 class="reading-question">Does the brightest region peak first?</h4>
           <div>
           <figure class="scn-pair">
             <a class="figure-open scn-open" href="assets/research/scn-bmal1-analysis.png">
@@ -124,9 +139,9 @@
           </div>
           <div class="resource-content">
           <ul class="method-findings">
-            <li>The suprachiasmatic nucleus (SCN) is the brain’s central circadian clock. A thin slice of SCN keeps its daily rhythm in culture. Light from a reporter called Bmal1-ELuc tracks changes in the activity of the clock gene Bmal1.</li>
-            <li>A single frame shows brightness at one instant. Follow the same small square across the recording to plot its rhythm. Remove slow drift in the baseline, then scale the traces so you can compare their timing.</li>
-            <li>Group regions with similar rhythms. Here, red regions peak first, green next and purple last. This timing is called phase. The brightest spot in a single frame need not be the first to peak.</li>
+            <li>In the raw image, a bright patch can reflect a high baseline. The authors followed the same small regions through the movie, subtracted a slow trend and estimated phase with a 6 h delay embedding.</li>
+            <li>The map groups normalized traces by partial correlation using spectral clustering. Red leads, green is intermediate and purple lags. Each grid square samples a region that may include several cells.</li>
+            <li>Compare neighboring traces across a color boundary. In Fig. 4 the peak time jumps across some boundaries. A continuous wave would give a gradual shift instead. Keep the raw traces for amplitude comparisons.</li>
           </ul>
           <small class="method-links" role="note"><a href="https://doi.org/10.1523/JNEUROSCI.5586-11.2012">Myung et al. · J. Neurosci. 2012</a></small>
           </div>
@@ -142,6 +157,7 @@
         <div class="full-figure" hidden>
           <div class="figure-tools">
             <button type="button" class="guide-back"><span aria-hidden="true">← </span>Back to guide</button>
+            <div class="panel-zoom" hidden><button type="button" class="plate-reset" aria-pressed="true">Whole figure</button><span>Enlarge detail</span></div>
             <button type="button" class="annotation-toggle" aria-pressed="true">Annotations</button>
           </div>
           <div class="annotated-plate">
@@ -160,10 +176,25 @@
       </article>
       <article class="method-guide" id="scn-pace">
         <header class="guide-bar">
-          <h3 id="scn-pace-title">Can the choroid plexus change the pace of the SCN?</h3>
+          <h3 id="scn-pace-title">Paired SCN and choroid plexus cultures</h3>
           <button type="button" class="guide-close" aria-label="Close" autofocus>×</button>
         </header>
         <div class="guide-body">
+          <section class="culture-method">
+            <figure class="setup">
+              <img loading="lazy" src="assets/research/setup-coculture.svg" width="420" height="212" alt="">
+              <figcaption>PER2::LUC · The reporter stays in the SCN in both dishes</figcaption>
+            </figure>
+            <div>
+              <h4>Culture and recording</h4>
+              <dl>
+              <div><dt>Tissue</dt><dd>The left and right halves of one mouse SCN formed a pair. One half grew alone. The other had choroid plexus (CP) from the fourth ventricle placed directly on top.</dd></div>
+              <div><dt>Culture</dt><dd>Both halves rested on Millicell-CM membranes at 37 °C. Each sealed 35 mm dish held 1 mL of DMEM with NeuroBrew-21, penicillin–streptomycin and 100 µM luciferin.</dd></div>
+              <div><dt>Recording</dt><dd>The SCN expressed PER2::LUC and the added CP lacked the reporter. Whole-tissue luminometry sampled every 15 min. Swapping the reporter to the CP tested the reverse direction.</dd></div>
+              </dl>
+            </div>
+          </section>
+          <h4 class="reading-question">Which tissue sets the pace?</h4>
           <div>
           <figure class="guide-preview">
             <a class="figure-open" href="assets/research/cp-scn-fig5.webp">
@@ -172,6 +203,19 @@
             </a>
             <figcaption>Myung et al. · Fig. 5</figcaption>
           </figure>
+          </div>
+          <div class="resource-content">
+          <ul class="method-findings">
+            <li>Compare the solid and dashed traces from the same animal in Fig. 5a. The first peaks nearly coincide. Over successive cycles, the SCN cultured with CP peaks progressively earlier.</li>
+            <li>Each line in the upper plot of Fig. 5b represents one pair. All four slope down. The SCN period shortened with CP. Each pair contributes one difference, however many peaks were recorded.</li>
+            <li>When the CP carried the reporter, its period showed no consistent shift across four pairs. The experiment shows the direction of the effect in culture but leaves the molecular signal unidentified.</li>
+          </ul>
+          <small class="method-links" role="note"><a href="https://doi.org/10.1038/s41467-018-03507-2">Myung et al. · Nat. Commun. 2018</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
+          </div>
+          <section class="worked-example">
+            <header><small>Worked example</small><h4>Why the peaks pull apart</h4></header>
+            <figure class="worked-art">
+              <img loading="lazy" src="assets/research/guide-pairs.svg" width="420" height="183" alt="Why the peaks pull apart">
           <table class="method-example">
             <thead><tr><th scope="col">Example · peak times in hours</th><th scope="col">Period</th></tr></thead>
             <tbody>
@@ -179,18 +223,7 @@
             <tr><td>0 → 23 → 46</td><td>23 h</td></tr>
             </tbody>
           </table>
-          </div>
-          <div class="resource-content">
-          <ul class="method-findings">
-            <li>The choroid plexus (CP) produces cerebrospinal fluid and has its own clock. To test whether it affects the SCN, the researchers compared two halves of the same SCN, one alone and one cultured with CP.</li>
-            <li>Only the SCN carried the light-emitting PER2::LUC reporter in this comparison. That way, a change in the recorded rhythm could be traced to the SCN even with both tissues in the dish.</li>
-            <li>The interval between successive peaks is the period. With CP, the SCN’s period shortened. When only the CP emitted light, the researchers detected no change in its period.</li>
-          </ul>
-          <small class="method-links" role="note"><a href="https://doi.org/10.1038/s41467-018-03507-2">Myung et al. · Nat. Commun. 2018</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
-          </div>
-          <section class="worked-example">
-            <header><small>Worked example</small><h4>Why the peaks pull apart</h4></header>
-            <img loading="lazy" src="assets/research/guide-pairs.svg" width="420" height="183" alt="Why the peaks pull apart">
+            </figure>
             <div>
               <p>Align the first peaks of two example traces. If A repeats every 24 hours and B every 23, the next peaks differ by one hour. After three cycles, the gap reaches three hours.</p>
               <p>The graph in the paper pairs two halves from each animal. Compare the direction of change within each pair. The time points in this sketch illustrate the arithmetic and are separate from the measurements in the paper.</p>
@@ -200,6 +233,7 @@
         <div class="full-figure" hidden>
           <div class="figure-tools">
             <button type="button" class="guide-back"><span aria-hidden="true">← </span>Back to guide</button>
+            <div class="panel-zoom" hidden><button type="button" class="plate-reset" aria-pressed="true">Whole figure</button><span>Enlarge detail</span></div>
             <button type="button" class="annotation-toggle" aria-pressed="true">Annotations</button>
           </div>
           <div class="annotated-plate">
@@ -218,10 +252,25 @@
       </article>
       <article class="method-guide" id="relay-lens">
         <header class="guide-bar">
-          <h3 id="relay-lens-title">Why add a relay lens to the microscope?</h3>
+          <h3 id="relay-lens-title">Low-light imaging of cultured SCN slices</h3>
           <button type="button" class="guide-close" aria-label="Close" autofocus>×</button>
         </header>
         <div class="guide-body">
+          <section class="culture-method">
+            <figure class="setup">
+              <img loading="lazy" src="assets/research/setup-objective.svg" width="420" height="212" alt="">
+              <figcaption>20× objective and 0.55× relay · 11× effective magnification</figcaption>
+            </figure>
+            <div>
+              <h4>Culture and recording</h4>
+              <dl>
+              <div><dt>Tissue</dt><dd>The optical comparison used 250 µm coronal SCN slices from four PER2::LUC mice aged 3–4 weeks. Each slice served as its own reference across lens settings.</dd></div>
+              <div><dt>Culture</dt><dd>A 0.4 µm pore PTFE membrane supported the slice in a sealed 35 mm dish on the heated stage. The medium was 1 mL of phenol red-free DMEM with B27, penicillin–streptomycin and 100 µM luciferin.</dd></div>
+              <div><dt>Recording</dt><dd>The tissue comparison used 5 min exposures with 8 × 8 binning. The cell-level images used 15 min and 4 × 4 binning. Record acquisition time alongside exposure because PER2 signal varies with circadian phase.</dd></div>
+              </dl>
+            </div>
+          </section>
+          <h4 class="reading-question">What gave a 1.78-fold signal gain?</h4>
           <div>
           <figure class="guide-preview">
             <a class="figure-open" href="assets/research/optics-fig2.jpg">
@@ -230,24 +279,26 @@
             </a>
             <figcaption>Myung · Fig. 2A · 100 µm</figcaption>
           </figure>
+          </div>
+          <div class="resource-content">
+          <ul class="method-findings">
+            <li>Compare the middle and right images in Fig. 2A. Both used the 20× objective. The 0.55× relay concentrates light onto fewer pixels. The 100 µm scale bar shrinks with the image.</li>
+            <li>Panel D uses a different reference. The mean of four slice ratios was 1.78 for the 20×/0.45 NA objective with relay versus the 10×/0.30 NA objective alone. The optical model predicted 1.86.</li>
+            <li>The study measured the range of raw CCD values. In the dim slice in panel B, a bright sensor corner masks part of the gain. Check where the maximum lies before attributing it to tissue.</li>
+          </ul>
+          <small class="method-links" role="note"><a href="https://doi.org/10.3390/s24186041">Myung · Sensors 2024</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
+          </div>
+          <section class="worked-example">
+            <header><small>Worked example</small><h4>Where does the extra brightness come from?</h4></header>
+            <figure class="worked-art">
+              <img loading="lazy" src="assets/research/guide-pixels.svg" width="420" height="203" alt="Where does the extra brightness come from?">
           <table class="method-example">
             <thead><tr><th scope="col">Objective × relay lens</th><th scope="col">Effective magnification</th></tr></thead>
             <tbody>
             <tr><td>20 × 0.55</td><td>11×</td></tr>
             </tbody>
           </table>
-          </div>
-          <div class="resource-content">
-          <ul class="method-findings">
-            <li>A tissue slice emits very little light. A longer exposure collects more of it, but each frame then averages over a longer time. Rapid changes become harder to see.</li>
-            <li>An objective with a high numerical aperture collects light from a wider angle. A reducing relay lens concentrates that light onto fewer camera pixels. The example shows the effective magnification used in the study.</li>
-            <li>Compare the tissue signal with the background at the same exposure. In this study the signal rose above the camera noise, allowing shorter exposures. Check the image scale before comparing the size of two regions.</li>
-          </ul>
-          <small class="method-links" role="note"><a href="https://doi.org/10.3390/s24186041">Myung · Sensors 2024</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
-          </div>
-          <section class="worked-example">
-            <header><small>Worked example</small><h4>Where does the extra brightness come from?</h4></header>
-            <img loading="lazy" src="assets/research/guide-pixels.svg" width="420" height="203" alt="Where does the extra brightness come from?">
+            </figure>
             <div>
               <p>Picture the same patch of tissue projected onto a camera. The reducing lens shrinks its image to 55% of the width and height. It now covers about 30% of the original area because 0.55 × 0.55 ≈ 0.30.</p>
               <p>Light is concentrated on fewer pixels. The tissue itself has not grown brighter. Use the scale bars when comparing sizes and subtract local background before comparing intensity.</p>
@@ -257,6 +308,7 @@
         <div class="full-figure" hidden>
           <div class="figure-tools">
             <button type="button" class="guide-back"><span aria-hidden="true">← </span>Back to guide</button>
+            <div class="panel-zoom" hidden><button type="button" class="plate-reset" aria-pressed="true">Whole figure</button><span>Enlarge detail</span></div>
             <button type="button" class="annotation-toggle" aria-pressed="true">Annotations</button>
           </div>
           <div class="annotated-plate">
@@ -275,10 +327,25 @@
       </article>
       <article class="method-guide" id="pregnancy-weight">
         <header class="guide-bar">
-          <h3 id="pregnancy-weight-title">How can maternal weight help estimate embryonic day?</h3>
+          <h3 id="pregnancy-weight-title">Embryonic brain slices and isolated choroid plexus</h3>
           <button type="button" class="guide-close" aria-label="Close" autofocus>×</button>
         </header>
         <div class="guide-body">
+          <section class="culture-method">
+            <figure class="setup">
+              <img loading="lazy" src="assets/research/setup-embryo.svg" width="420" height="212" alt="">
+              <figcaption>PER2::LUC · Whole slice and isolated fourth ventricle choroid plexus</figcaption>
+            </figure>
+            <div>
+              <h4>Culture and recording</h4>
+              <dl>
+              <div><dt>Tissue</dt><dd>The study compared 300 µm sagittal mouse head or brain slices at embryonic days E11.5, E13.5 and E15.5. An isolated E13.5 fourth ventricle choroid plexus (4VCP) tested whether its rhythm persisted outside the slice.</dd></div>
+              <div><dt>Culture</dt><dd>In preprint v4, tissue rested on a membrane insert in a sealed 35 mm dish at 37 °C with 1 mL of DMEM, B27 and 200 µM luciferin. A temperature logger sat beside the dishes.</dd></div>
+              <div><dt>Recording</dt><dd>The camera integrated each frame for 60 min with 4 × 4 binning. Separate whole-tissue LumiCycle recordings sampled every 15 min. A recording interval and an exposure describe different things.</dd></div>
+              </dl>
+            </div>
+          </section>
+          <h4 class="reading-question">When does a rhythm become detectable?</h4>
           <div>
           <figure class="guide-preview">
             <a class="figure-open" href="assets/research/embryo-fig1.webp">
@@ -287,6 +354,19 @@
             </a>
             <figcaption>Vitet et al. · Fig. 1B · v4</figcaption>
           </figure>
+          </div>
+          <div class="resource-content">
+          <ul class="method-findings">
+            <li>Read Fig. 1 from E to D to C, in order of embryonic age. At E13.5 the 4VCP trace already has repeated peaks. The ventral hypothalamic region that gives rise to the SCN shows little rhythmicity.</li>
+            <li>At E13.5 the 20–28 h band accounted for 30.0% of spectral power in the 4VCP. In the hypothalamic region it accounted for 20.7%, close to the blank level of about 20%.</li>
+            <li>Panel F shows a persistent rhythm in isolated E13.5 4VCP. This supports autonomous oscillation. The age at first detection depends on the reporter, preparation and sensitivity of the recording.</li>
+          </ul>
+          <small class="method-links" role="note"><a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v5">Vitet et al. · bioRxiv · <span>Preprint</span></a> · <a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v4">Fig. 1 · v4</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="method-credit"><span>Embryonic age from maternal weight</span> · Hélène Vitet</span></small>
+          </div>
+          <section class="worked-example">
+            <header><small>Worked example</small><h4>Keep the two time scales separate</h4></header>
+            <figure class="worked-art">
+              <img loading="lazy" src="assets/research/guide-days.svg" width="420" height="198" alt="Keep the two time scales separate">
           <table class="method-example">
             <thead><tr><th scope="col">Example · before mating → today</th><th scope="col">Gain</th></tr></thead>
             <tbody>
@@ -294,27 +374,18 @@
             <tr><td>25 g → 26 g</td><td>+1 g</td></tr>
             </tbody>
           </table>
-          </div>
-          <div class="resource-content">
-          <ul class="method-findings">
-            <li>E14.5 means embryonic day 14½. In mouse embryos, daily PER2 rhythms appeared in the choroid plexus of the fourth ventricle earlier than in the SCN. Comparing the two tissues therefore depends on knowing their age at sampling.</li>
-            <li>Compare each female’s weight with her own pre-mating weight. In the example, both mice weigh 26 g today, but one gained 4 g and the other only 1 g. Repeated measurements show how the gain changes over time.</li>
-            <li>Several embryonic ages can fit the same weight gain. Use the mating record and the weight trend together. Keep a range of possible days when the timing is uncertain. Weight alone cannot confirm pregnancy or establish an exact stage.</li>
-          </ul>
-          <small class="method-links" role="note"><a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v5">Vitet et al. · bioRxiv · <span>Preprint</span></a> · <a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v4">Fig. 1 · v4</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="method-credit"><span>Embryonic age from maternal weight</span> · Hélène Vitet</span></small>
-          </div>
-          <section class="worked-example">
-            <header><small>Worked example</small><h4>Keep the two time scales separate</h4></header>
-            <img loading="lazy" src="assets/research/guide-days.svg" width="420" height="198" alt="Keep the two time scales separate">
+            </figure>
             <div>
               <p>E13.5 describes the embryo when tissue was collected. Day 2 on a recording means two days in culture. Keep both labels, since two days in a dish cannot be assumed to reproduce the next two days of development in the animal.</p>
               <p>For example, suppose the mating record allows either E12.5 or E13.5. Record that range alongside the weight change. A gain of 4 g alone does not tell you which day to choose.</p>
             </div>
+            <aside class="staging-note"><p>Compare each female’s weight with her own pre-mating weight. In the example, both mice weigh 26 g today, but one gained 4 g and the other only 1 g. Repeated measurements show how the gain changes over time.</p><p>Several embryonic ages can fit the same weight gain. Use the mating record and the weight trend together. Keep a range of possible days when the timing is uncertain. Weight alone cannot confirm pregnancy or establish an exact stage.</p></aside>
           </section>
         </div>
         <div class="full-figure" hidden>
           <div class="figure-tools">
             <button type="button" class="guide-back"><span aria-hidden="true">← </span>Back to guide</button>
+            <div class="panel-zoom" hidden><button type="button" class="plate-reset" aria-pressed="true">Whole figure</button><span>Enlarge detail</span></div>
             <button type="button" class="annotation-toggle" aria-pressed="true">Annotations</button>
           </div>
           <div class="annotated-plate">

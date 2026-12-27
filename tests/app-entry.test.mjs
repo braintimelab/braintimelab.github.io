@@ -539,7 +539,20 @@ test('Resources links to the public calculator and published methods in every la
     for (const [i,[,id,guide]] of guides.entries()) {
       assert(guide.includes('<h3 id="'+id+'-title">'+links[i][2]+'</h3>'));
       assert.match(guide,/<button type="button" class="guide-close" aria-label="[^"]+"/);
-      const preview=guide.split('<figure ')[1].split('</figure>')[0];
+      const culture=guide.split('<section class="culture-method">')[1].split('</section>')[0];
+      const setup='assets/research/setup-'+['insert','coculture','objective','embryo'][i]+'.svg';
+      assert(culture.includes('<img loading="lazy" src="'+(lang?'/':'')+setup+'"'));
+      const diagramSource=await readFile(new URL('../'+setup,import.meta.url),'utf8');
+      assert.match(diagramSource,/^<svg /);
+      assert.doesNotMatch(diagramSource,/<(?:script|foreignObject|image|a)\b|onload=|href=/i);
+      const fields=[...culture.matchAll(/<dt>([^<]+)<\/dt><dd>([^<]+)<\/dd>/g)];
+      assert.equal(fields.length,3,id);
+      const medium=fields[1][2];
+      for(const measurement of ['35 mm','1 mL','DMEM',i===3?'200 µM':'100 µM',i===1?'NeuroBrew-21':'B27'])assert(medium.includes(measurement),id+' '+lang+' '+measurement);
+      if(i!==2)assert(medium.includes(i===0?'35 °C':'37 °C'));
+      if(i!==1)assert(fields[0][2].includes(i===3?'300 µm':'250 µm'));
+      assert(guide.includes('class="panel-zoom" hidden'));
+      const preview=guide.match(/<figure class="(?:scn-pair|guide-preview)">([\s\S]*?)<\/figure>/)[1];
       assert.match(preview,/<img loading="lazy"/);
       const original=preview.match(/href="([^"]+)"/)[1];
       const expanded=guide.split('<div class="full-figure" hidden>')[1];

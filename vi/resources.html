@@ -9,8 +9,8 @@
 <link rel="icon" href="/assets/images/braintime-121x138.png">
 <link rel="stylesheet" href="/assets/site.css?v=lab-footer-2">
 <script src="/assets/site.js?v=languages" defer></script>
-<link rel="stylesheet" href="/assets/resources.css?v=8">
-<script src="/assets/resources.js?v=guides-2" defer></script>
+<link rel="stylesheet" href="/assets/resources.css?v=9">
+<script src="/assets/resources.js?v=guides-3" defer></script>
 <!-- language metadata -->
 <link rel="stylesheet" href="/assets/languages.css">
 <script src="/assets/languages.js" defer></script>
@@ -92,17 +92,32 @@
     <section class="resource-section methods" id="culture">
       <h2>Kỹ thuật nuôi cấy và quy trình thí nghiệm</h2>
       <ul class="guide-list">
-        <li><a href="#scn-phase">Đọc bản đồ pha của SCN như thế nào?</a></li>
-        <li><a href="#scn-pace">Đám rối màng mạch có thể thay đổi tốc độ đồng hồ SCN không?</a></li>
-        <li><a href="#relay-lens">Vì sao cần thêm thấu kính chuyển tiếp vào kính hiển vi?</a></li>
-        <li><a href="#pregnancy-weight">Cân nặng của chuột mẹ giúp ước tính tuổi phôi ra sao?</a></li>
+        <li><a href="#scn-phase">Nuôi cấy lát cắt nhân trên giao thoa và lập bản đồ pha</a></li>
+        <li><a href="#scn-pace">Đồng nuôi cấy SCN và đám rối màng mạch theo cặp</a></li>
+        <li><a href="#relay-lens">Ghi ảnh ánh sáng yếu ở lát cắt SCN nuôi cấy</a></li>
+        <li><a href="#pregnancy-weight">Nuôi cấy lát cắt não phôi và đám rối màng mạch tách riêng</a></li>
       </ul>
       <article class="method-guide" id="scn-phase">
         <header class="guide-bar">
-          <h3 id="scn-phase-title">Đọc bản đồ pha của SCN như thế nào?</h3>
+          <h3 id="scn-phase-title">Nuôi cấy lát cắt nhân trên giao thoa và lập bản đồ pha</h3>
           <button type="button" class="guide-close" aria-label="Đóng" autofocus>×</button>
         </header>
         <div class="guide-body">
+          <section class="culture-method">
+            <figure class="setup">
+              <img loading="lazy" src="/assets/research/setup-insert.svg" width="420" height="212" alt="">
+              <figcaption>Bmal1-ELuc · Lát cắt đứng ngang trên màng nuôi cấy</figcaption>
+            </figure>
+            <div>
+              <h4>Nuôi cấy và ghi tín hiệu</h4>
+              <dl>
+              <div><dt>Mô</dt><dd>Hai nhân trên giao thoa thị giác (SCN) nằm hai bên não thất ba. Nhóm nghiên cứu cắt vùng dưới đồi của chuột nhắt theo mặt phẳng đứng ngang, dày 250 µm, rồi tỉa quanh SCN. Hình 3B cho thấy lát cắt gần phía sau.</dd></div>
+              <div><dt>Nuôi cấy</dt><dd>Lát cắt nằm trên màng Millicell-CM trong đĩa 35 mm đậy kín ở 35 °C. Mỗi đĩa chứa 1 mL DMEM không có đỏ phenol, bổ sung B27, penicillin–streptomycin và luciferin 100 µM.</dd></div>
+              <div><dt>Ghi tín hiệu</dt><dd>Camera CCD làm lạnh ghi hoạt tính của vùng khởi động Bmal1 trong 5–7 ngày. Với Bmal1-ELuc, mỗi ảnh phơi sáng 15 phút, gộp điểm ảnh 4 × 4. Cùng nghiên cứu này dùng 30 phút cho PER2::LUC.</dd></div>
+              </dl>
+            </div>
+          </section>
+          <h4 class="reading-question">Vùng sáng nhất có đạt đỉnh sớm nhất không?</h4>
           <div>
           <figure class="scn-pair">
             <a class="figure-open scn-open" href="/assets/research/scn-bmal1-analysis.png">
@@ -124,9 +139,9 @@
           </div>
           <div class="resource-content">
           <ul class="method-findings">
-            <li>Nhân trên giao thoa thị giác (SCN) là đồng hồ sinh học trung tâm của não. Một lát cắt mỏng của SCN vẫn duy trì nhịp ngày đêm khi được nuôi cấy. Ánh sáng từ hệ chỉ thị Bmal1-ELuc cho phép theo dõi hoạt động của gen đồng hồ Bmal1.</li>
-            <li>Một khung hình chỉ cho biết độ sáng tại một thời điểm. Hãy vẽ độ sáng của cùng một ô nhỏ theo thời gian trong toàn bộ bản ghi. Loại bỏ sự trôi chậm của đường nền rồi chuẩn hóa các đường cong để dễ so sánh thời điểm đạt đỉnh.</li>
-            <li>Gom các vùng có nhịp giống nhau thành nhóm. Trong hình này, các vùng màu đỏ đạt đỉnh trước, tiếp theo là xanh lá rồi tím. Chênh lệch thời gian này phản ánh độ lệch pha. Điểm sáng nhất trong một khung hình chưa chắc đạt đỉnh sớm nhất.</li>
+            <li>Một vùng sáng trong ảnh thô có thể do tín hiệu nền cao. Nhóm tác giả theo dõi từng vùng nhỏ cố định suốt đoạn phim, trừ xu hướng biến đổi chậm rồi ước tính pha bằng phép nhúng trễ thời gian với độ trễ 6 giờ.</li>
+            <li>Bản đồ phân cụm phổ dựa trên tương quan riêng phần giữa các đường tín hiệu đã chuẩn hóa. Màu đỏ dẫn pha, xanh lá ở giữa và tím trễ pha. Một ô lưới có thể bao gồm nhiều tế bào.</li>
+            <li>So sánh hai đường tín hiệu ở hai bên ranh giới màu. Trong Hình 4, thời điểm đạt đỉnh thay đổi đột ngột ở một số ranh giới. Nếu sóng lan liên tục, thời điểm này sẽ dịch dần. Hãy giữ tín hiệu thô để so sánh biên độ.</li>
           </ul>
           <small class="method-links" role="note"><a href="https://doi.org/10.1523/JNEUROSCI.5586-11.2012">Myung et al. · J. Neurosci. 2012</a></small>
           </div>
@@ -142,6 +157,7 @@
         <div class="full-figure" hidden>
           <div class="figure-tools">
             <button type="button" class="guide-back"><span aria-hidden="true">← </span>Trở lại phần giải thích</button>
+            <div class="panel-zoom" hidden><button type="button" class="plate-reset" aria-pressed="true">Toàn hình</button><span>Phóng to</span></div>
             <button type="button" class="annotation-toggle" aria-pressed="true">Chú thích</button>
           </div>
           <div class="annotated-plate">
@@ -160,10 +176,25 @@
       </article>
       <article class="method-guide" id="scn-pace">
         <header class="guide-bar">
-          <h3 id="scn-pace-title">Đám rối màng mạch có thể thay đổi tốc độ đồng hồ SCN không?</h3>
+          <h3 id="scn-pace-title">Đồng nuôi cấy SCN và đám rối màng mạch theo cặp</h3>
           <button type="button" class="guide-close" aria-label="Đóng" autofocus>×</button>
         </header>
         <div class="guide-body">
+          <section class="culture-method">
+            <figure class="setup">
+              <img loading="lazy" src="/assets/research/setup-coculture.svg" width="420" height="212" alt="">
+              <figcaption>PER2::LUC · Cả hai đĩa đều ghi ánh sáng từ SCN</figcaption>
+            </figure>
+            <div>
+              <h4>Nuôi cấy và ghi tín hiệu</h4>
+              <dl>
+              <div><dt>Mô</dt><dd>Hai nửa trái và phải của nhân trên giao thoa thị giác (SCN) ở cùng một con chuột tạo thành một cặp. Một nửa được nuôi riêng. Nửa kia có đám rối màng mạch (CP) của não thất tư đặt trực tiếp lên trên.</dd></div>
+              <div><dt>Nuôi cấy</dt><dd>Cả hai nửa nằm trên màng Millicell-CM ở 37 °C. Mỗi đĩa 35 mm đậy kín chứa 1 mL DMEM bổ sung NeuroBrew-21, penicillin–streptomycin và luciferin 100 µM.</dd></div>
+              <div><dt>Ghi tín hiệu</dt><dd>SCN biểu hiện PER2::LUC còn CP đặt lên trên không mang gen chỉ thị. Máy đo phát quang toàn mô lấy mẫu mỗi 15 phút. Để khảo sát chiều ngược lại, nhóm dùng CP mang gen chỉ thị.</dd></div>
+              </dl>
+            </div>
+          </section>
+          <h4 class="reading-question">Mô nào làm thay đổi chu kỳ?</h4>
           <div>
           <figure class="guide-preview">
             <a class="figure-open" href="/assets/research/cp-scn-fig5.webp">
@@ -172,6 +203,19 @@
             </a>
             <figcaption>Myung et al. · Fig. 5</figcaption>
           </figure>
+          </div>
+          <div class="resource-content">
+          <ul class="method-findings">
+            <li>So sánh đường liền và đường đứt của cùng một con chuột trong Hình 5a. Các đỉnh đầu gần như trùng nhau. Qua từng chu kỳ, SCN nuôi cùng CP đạt đỉnh ngày càng sớm hơn.</li>
+            <li>Mỗi đường ở phần trên Hình 5b đại diện cho một cặp. Cả bốn đường đều dốc xuống, cho thấy chu kỳ SCN ngắn lại khi có CP. Dù ghi được bao nhiêu đỉnh, mỗi cặp chỉ cho một giá trị chênh lệch chu kỳ.</li>
+            <li>Khi CP mang gen chỉ thị, chu kỳ của CP không thay đổi theo một chiều nhất quán ở bốn cặp. Thí nghiệm cho thấy chiều tác động trong điều kiện nuôi cấy, nhưng chưa xác định được phân tử truyền tín hiệu.</li>
+          </ul>
+          <small class="method-links" role="note"><a href="https://doi.org/10.1038/s41467-018-03507-2">Myung et al. · Nat. Commun. 2018</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
+          </div>
+          <section class="worked-example">
+            <header><small>Ví dụ minh họa</small><h4>Vì sao các đỉnh cách nhau ngày càng xa?</h4></header>
+            <figure class="worked-art">
+              <img loading="lazy" src="/assets/research/guide-pairs.svg" width="420" height="183" alt="Vì sao các đỉnh cách nhau ngày càng xa?">
           <table class="method-example">
             <thead><tr><th scope="col">Ví dụ · thời điểm các đỉnh liên tiếp (giờ)</th><th scope="col">Chu kỳ</th></tr></thead>
             <tbody>
@@ -179,18 +223,7 @@
             <tr><td>0 → 23 → 46</td><td>23 h</td></tr>
             </tbody>
           </table>
-          </div>
-          <div class="resource-content">
-          <ul class="method-findings">
-            <li>Đám rối màng mạch (CP) tạo dịch não tủy và có đồng hồ riêng. Nhóm nghiên cứu so sánh hai nửa của cùng một SCN, một nửa nuôi riêng và nửa kia nuôi cùng CP.</li>
-            <li>Trong phép so sánh này, chỉ SCN mang hệ chỉ thị phát sáng PER2::LUC. Vì vậy, dù có hai mô trong cùng một đĩa nuôi cấy, ta vẫn xác định được thay đổi của nhịp ghi nhận là từ SCN.</li>
-            <li>Khoảng thời gian giữa hai đỉnh liên tiếp là chu kỳ. Khi nuôi cùng CP, chu kỳ của SCN ngắn lại. Khi đổi sang chỉ ghi ánh sáng từ CP, nhóm nghiên cứu không phát hiện thay đổi trong chu kỳ của CP.</li>
-          </ul>
-          <small class="method-links" role="note"><a href="https://doi.org/10.1038/s41467-018-03507-2">Myung et al. · Nat. Commun. 2018</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
-          </div>
-          <section class="worked-example">
-            <header><small>Ví dụ minh họa</small><h4>Vì sao các đỉnh cách nhau ngày càng xa?</h4></header>
-            <img loading="lazy" src="/assets/research/guide-pairs.svg" width="420" height="183" alt="Vì sao các đỉnh cách nhau ngày càng xa?">
+            </figure>
             <div>
               <p>Cho hai đỉnh đầu tiên trùng nhau. Nếu A lặp lại sau 24 giờ và B sau 23 giờ, hai đỉnh tiếp theo sẽ lệch nhau một giờ. Sau ba chu kỳ, độ lệch tăng lên ba giờ.</p>
               <p>Đồ thị trong bài báo ghép hai nửa lấy từ cùng một con vật. Hãy so sánh chiều thay đổi trong từng cặp. Các mốc thời gian trong hình minh họa cách tính và độc lập với số liệu của bài báo.</p>
@@ -200,6 +233,7 @@
         <div class="full-figure" hidden>
           <div class="figure-tools">
             <button type="button" class="guide-back"><span aria-hidden="true">← </span>Trở lại phần giải thích</button>
+            <div class="panel-zoom" hidden><button type="button" class="plate-reset" aria-pressed="true">Toàn hình</button><span>Phóng to</span></div>
             <button type="button" class="annotation-toggle" aria-pressed="true">Chú thích</button>
           </div>
           <div class="annotated-plate">
@@ -218,10 +252,25 @@
       </article>
       <article class="method-guide" id="relay-lens">
         <header class="guide-bar">
-          <h3 id="relay-lens-title">Vì sao cần thêm thấu kính chuyển tiếp vào kính hiển vi?</h3>
+          <h3 id="relay-lens-title">Ghi ảnh ánh sáng yếu ở lát cắt SCN nuôi cấy</h3>
           <button type="button" class="guide-close" aria-label="Đóng" autofocus>×</button>
         </header>
         <div class="guide-body">
+          <section class="culture-method">
+            <figure class="setup">
+              <img loading="lazy" src="/assets/research/setup-objective.svg" width="420" height="212" alt="">
+              <figcaption>Vật kính 20× và thấu kính chuyển tiếp 0.55× · Độ phóng đại hiệu dụng 11×</figcaption>
+            </figure>
+            <div>
+              <h4>Nuôi cấy và ghi tín hiệu</h4>
+              <dl>
+              <div><dt>Mô</dt><dd>Để so sánh các hệ quang học, nhóm dùng lát cắt đứng ngang dày 250 µm của nhân trên giao thoa thị giác (SCN) từ bốn chuột PER2::LUC 3–4 tuần tuổi. Cùng một lát cắt được chụp với từng cấu hình.</dd></div>
+              <div><dt>Nuôi cấy</dt><dd>Lát cắt nằm trên màng PTFE có lỗ 0.4 µm, trong đĩa 35 mm đậy kín đặt trên bàn kính ổn nhiệt. Mỗi đĩa chứa 1 mL DMEM không có đỏ phenol, bổ sung B27, penicillin–streptomycin và luciferin 100 µM.</dd></div>
+              <div><dt>Ghi tín hiệu</dt><dd>Để so sánh mô, nhóm phơi sáng 5 phút và gộp điểm ảnh 8 × 8. Ảnh cấp tế bào dùng 15 phút và 4 × 4. Nên ghi cả giờ chụp và thời gian phơi sáng vì tín hiệu PER2 thay đổi theo pha sinh học ngày đêm.</dd></div>
+              </dl>
+            </div>
+          </section>
+          <h4 class="reading-question">Tín hiệu tăng 1.78 lần so với cấu hình nào?</h4>
           <div>
           <figure class="guide-preview">
             <a class="figure-open" href="/assets/research/optics-fig2.jpg">
@@ -230,24 +279,26 @@
             </a>
             <figcaption>Myung · Fig. 2A · 100 µm</figcaption>
           </figure>
+          </div>
+          <div class="resource-content">
+          <ul class="method-findings">
+            <li>So sánh ảnh giữa và ảnh phải ở Hình 2A. Cả hai đều dùng vật kính 20×. Thấu kính chuyển tiếp 0.55× gom ánh sáng lên ít điểm ảnh hơn. Thanh tỉ lệ 100 µm cũng ngắn lại khi ảnh thu nhỏ.</li>
+            <li>Phần D dùng mốc khác. So với vật kính 10× khẩu độ số 0.30 dùng riêng, vật kính 20× khẩu độ số 0.45 kèm thấu kính chuyển tiếp cho tỉ số tín hiệu trung bình 1.78 trên bốn lát cắt. Mô hình quang học dự đoán 1.86.</li>
+            <li>Nghiên cứu dùng hiệu giữa giá trị CCD thô lớn nhất và nhỏ nhất. Ở lát cắt mờ trong phần B, góc sáng của cảm biến che khuất một phần mức tăng. Hãy xem điểm cực đại có nằm trên mô hay không.</li>
+          </ul>
+          <small class="method-links" role="note"><a href="https://doi.org/10.3390/s24186041">Myung · Sensors 2024</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
+          </div>
+          <section class="worked-example">
+            <header><small>Ví dụ minh họa</small><h4>Vì sao hình ảnh sáng hơn?</h4></header>
+            <figure class="worked-art">
+              <img loading="lazy" src="/assets/research/guide-pixels.svg" width="420" height="203" alt="Vì sao hình ảnh sáng hơn?">
           <table class="method-example">
             <thead><tr><th scope="col">Độ phóng đại của vật kính × thấu kính chuyển tiếp</th><th scope="col">Độ phóng đại hiệu dụng</th></tr></thead>
             <tbody>
             <tr><td>20 × 0.55</td><td>11×</td></tr>
             </tbody>
           </table>
-          </div>
-          <div class="resource-content">
-          <ul class="method-findings">
-            <li>Lát cắt mô phát ra rất ít ánh sáng. Phơi sáng lâu hơn giúp thu nhiều ánh sáng hơn, nhưng mỗi khung hình lại lấy trung bình tín hiệu trong thời gian dài hơn. Những biến đổi nhanh vì thế khó nhận ra.</li>
-            <li>Vật kính có khẩu độ số cao thu ánh sáng từ một góc rộng hơn. Thấu kính chuyển tiếp thu nhỏ ảnh, tập trung ánh sáng vào ít điểm ảnh hơn trên cảm biến. Ví dụ minh họa độ phóng đại hiệu dụng trong nghiên cứu này.</li>
-            <li>So sánh tín hiệu từ mô với tín hiệu nền ở cùng thời gian phơi sáng. Trong nghiên cứu này, tín hiệu vượt mức nhiễu của máy ảnh nên có thể rút ngắn thời gian phơi sáng. Hãy kiểm tra thước tỷ lệ trước khi so sánh kích thước hai vùng.</li>
-          </ul>
-          <small class="method-links" role="note"><a href="https://doi.org/10.3390/s24186041">Myung · Sensors 2024</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
-          </div>
-          <section class="worked-example">
-            <header><small>Ví dụ minh họa</small><h4>Vì sao hình ảnh sáng hơn?</h4></header>
-            <img loading="lazy" src="/assets/research/guide-pixels.svg" width="420" height="203" alt="Vì sao hình ảnh sáng hơn?">
+            </figure>
             <div>
               <p>Hình dung cùng một vùng mô được chiếu lên cảm biến. Thấu kính thu nhỏ cả chiều rộng và chiều cao xuống còn 55%. Diện tích ảnh còn khoảng 30% vì 0,55 × 0,55 ≈ 0,30.</p>
               <p>Ánh sáng tập trung trên ít điểm ảnh hơn. Bản thân mô không phát sáng mạnh hơn. Dùng thanh tỷ lệ để so sánh kích thước và trừ nền tại chỗ trước khi so sánh cường độ.</p>
@@ -257,6 +308,7 @@
         <div class="full-figure" hidden>
           <div class="figure-tools">
             <button type="button" class="guide-back"><span aria-hidden="true">← </span>Trở lại phần giải thích</button>
+            <div class="panel-zoom" hidden><button type="button" class="plate-reset" aria-pressed="true">Toàn hình</button><span>Phóng to</span></div>
             <button type="button" class="annotation-toggle" aria-pressed="true">Chú thích</button>
           </div>
           <div class="annotated-plate">
@@ -275,10 +327,25 @@
       </article>
       <article class="method-guide" id="pregnancy-weight">
         <header class="guide-bar">
-          <h3 id="pregnancy-weight-title">Cân nặng của chuột mẹ giúp ước tính tuổi phôi ra sao?</h3>
+          <h3 id="pregnancy-weight-title">Nuôi cấy lát cắt não phôi và đám rối màng mạch tách riêng</h3>
           <button type="button" class="guide-close" aria-label="Đóng" autofocus>×</button>
         </header>
         <div class="guide-body">
+          <section class="culture-method">
+            <figure class="setup">
+              <img loading="lazy" src="/assets/research/setup-embryo.svg" width="420" height="212" alt="">
+              <figcaption>PER2::LUC · Toàn lát cắt và đám rối màng mạch não thất tư tách riêng</figcaption>
+            </figure>
+            <div>
+              <h4>Nuôi cấy và ghi tín hiệu</h4>
+              <dl>
+              <div><dt>Mô</dt><dd>Nghiên cứu so sánh lát cắt dọc dày 300 µm của đầu hoặc não phôi chuột ở E11.5, E13.5 và E15.5. Tách riêng đám rối màng mạch não thất tư (4VCP) ở E13.5 giúp kiểm tra xem nhịp còn duy trì ngoài lát cắt hay không.</dd></div>
+              <div><dt>Nuôi cấy</dt><dd>Theo bản tiền công bố v4, mô nằm trên màng nuôi cấy trong đĩa 35 mm đậy kín ở 37 °C với 1 mL DMEM, B27 và luciferin 200 µM. Thiết bị ghi nhiệt độ đặt cạnh các đĩa.</dd></div>
+              <div><dt>Ghi tín hiệu</dt><dd>Camera phơi sáng mỗi ảnh 60 phút, gộp điểm ảnh 4 × 4. Trong phép đo toàn mô riêng biệt bằng LumiCycle, máy lấy mẫu mỗi 15 phút. Khoảng cách giữa hai lần đo khác với thời gian phơi sáng.</dd></div>
+              </dl>
+            </div>
+          </section>
+          <h4 class="reading-question">Khi nào có thể phát hiện nhịp?</h4>
           <div>
           <figure class="guide-preview">
             <a class="figure-open" href="/assets/research/embryo-fig1.webp">
@@ -287,6 +354,19 @@
             </a>
             <figcaption>Vitet et al. · Fig. 1B · v4</figcaption>
           </figure>
+          </div>
+          <div class="resource-content">
+          <ul class="method-findings">
+            <li>Đọc Hình 1 theo tuổi phôi, từ E đến D rồi C. Ở E13.5, 4VCP đã có các đỉnh lặp lại. Vùng bụng của vùng dưới đồi, nơi sẽ phát triển thành nhân trên giao thoa thị giác (SCN), có nhịp rất yếu.</li>
+            <li>Ở E13.5, dải chu kỳ 20–28 giờ chiếm 30.0% tổng công suất phổ của 4VCP. Ở vùng dưới đồi, tỉ lệ là 20.7%, gần với mức khoảng 20% của mẫu trắng.</li>
+            <li>Phần F cho thấy 4VCP tách riêng ở E13.5 vẫn duy trì nhịp, củng cố giả thuyết mô có thể tự dao động. Tuổi phôi phát hiện được nhịp lần đầu phụ thuộc vào hệ chỉ thị, cách chuẩn bị mẫu và độ nhạy của phép đo.</li>
+          </ul>
+          <small class="method-links" role="note"><a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v5">Vitet et al. · bioRxiv · <span>Bản thảo trước xuất bản</span></a> · <a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v4">Fig. 1 · v4</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="method-credit"><span>Ước tính tuổi phôi từ cân nặng của chuột mẹ</span> · Hélène Vitet</span></small>
+          </div>
+          <section class="worked-example">
+            <header><small>Ví dụ minh họa</small><h4>Phân biệt hai thang thời gian</h4></header>
+            <figure class="worked-art">
+              <img loading="lazy" src="/assets/research/guide-days.svg" width="420" height="198" alt="Phân biệt hai thang thời gian">
           <table class="method-example">
             <thead><tr><th scope="col">Ví dụ · trước giao phối → hôm nay</th><th scope="col">Tăng</th></tr></thead>
             <tbody>
@@ -294,27 +374,18 @@
             <tr><td>25 g → 26 g</td><td>+1 g</td></tr>
             </tbody>
           </table>
-          </div>
-          <div class="resource-content">
-          <ul class="method-findings">
-            <li>E14.5 nghĩa là phôi 14 ngày rưỡi. Ở phôi chuột, nhịp ngày đêm của PER2 xuất hiện ở đám rối màng mạch của não thất tư sớm hơn ở SCN. Vì vậy, cần biết tuổi phôi khi lấy mẫu để so sánh hai mô.</li>
-            <li>So sánh cân nặng của từng con cái với cân nặng của chính nó trước khi giao phối. Trong ví dụ này, hôm nay cả hai đều nặng 26 g nhưng một con tăng 4 g, con kia chỉ tăng 1 g. Cân nhiều lần cho thấy xu hướng tăng cân.</li>
-            <li>Cùng một mức tăng cân có thể ứng với nhiều tuổi phôi. Hãy xem cả hồ sơ giao phối và diễn biến cân nặng. Nếu chưa chắc chắn, hãy ghi một khoảng tuổi. Chỉ dựa vào cân nặng thì không thể xác nhận có thai hay xác định chính xác giai đoạn phát triển.</li>
-          </ul>
-          <small class="method-links" role="note"><a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v5">Vitet et al. · bioRxiv · <span>Bản thảo trước xuất bản</span></a> · <a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v4">Fig. 1 · v4</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="method-credit"><span>Ước tính tuổi phôi từ cân nặng của chuột mẹ</span> · Hélène Vitet</span></small>
-          </div>
-          <section class="worked-example">
-            <header><small>Ví dụ minh họa</small><h4>Phân biệt hai thang thời gian</h4></header>
-            <img loading="lazy" src="/assets/research/guide-days.svg" width="420" height="198" alt="Phân biệt hai thang thời gian">
+            </figure>
             <div>
               <p>E13.5 là tuổi phôi khi lấy mô. Ngày 2 trên đồ thị là sau hai ngày nuôi cấy. Hãy giữ cả hai nhãn vì hai ngày trong đĩa nuôi cấy có thể khác hai ngày phát triển tiếp theo trong cơ thể.</p>
               <p>Ví dụ, nếu hồ sơ giao phối cho phép cả E12.5 và E13.5, hãy ghi khoảng này cùng mức thay đổi cân nặng. Chỉ biết chuột mẹ tăng 4 g thì chưa thể chọn một trong hai ngày.</p>
             </div>
+            <aside class="staging-note"><p>So sánh cân nặng của từng con cái với cân nặng của chính nó trước khi giao phối. Trong ví dụ này, hôm nay cả hai đều nặng 26 g nhưng một con tăng 4 g, con kia chỉ tăng 1 g. Cân nhiều lần cho thấy xu hướng tăng cân.</p><p>Cùng một mức tăng cân có thể ứng với nhiều tuổi phôi. Hãy xem cả hồ sơ giao phối và diễn biến cân nặng. Nếu chưa chắc chắn, hãy ghi một khoảng tuổi. Chỉ dựa vào cân nặng thì không thể xác nhận có thai hay xác định chính xác giai đoạn phát triển.</p></aside>
           </section>
         </div>
         <div class="full-figure" hidden>
           <div class="figure-tools">
             <button type="button" class="guide-back"><span aria-hidden="true">← </span>Trở lại phần giải thích</button>
+            <div class="panel-zoom" hidden><button type="button" class="plate-reset" aria-pressed="true">Toàn hình</button><span>Phóng to</span></div>
             <button type="button" class="annotation-toggle" aria-pressed="true">Chú thích</button>
           </div>
           <div class="annotated-plate">

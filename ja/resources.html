@@ -9,8 +9,8 @@
 <link rel="icon" href="/assets/images/braintime-121x138.png">
 <link rel="stylesheet" href="/assets/site.css?v=lab-footer-2">
 <script src="/assets/site.js?v=languages" defer></script>
-<link rel="stylesheet" href="/assets/resources.css?v=8">
-<script src="/assets/resources.js?v=guides-2" defer></script>
+<link rel="stylesheet" href="/assets/resources.css?v=9">
+<script src="/assets/resources.js?v=guides-3" defer></script>
 <!-- language metadata -->
 <link rel="stylesheet" href="/assets/languages.css">
 <script src="/assets/languages.js" defer></script>
@@ -92,17 +92,32 @@
     <section class="resource-section methods" id="culture">
       <h2>培養技術と実験プロトコル</h2>
       <ul class="guide-list">
-        <li><a href="#scn-phase">SCN の位相マップはどう読む？</a></li>
-        <li><a href="#scn-pace">脈絡叢は SCN の時計の進み方を変える？</a></li>
-        <li><a href="#relay-lens">顕微鏡にリレーレンズを加えるのはなぜ？</a></li>
-        <li><a href="#pregnancy-weight">母マウスの体重から胎生日齢をどう推定する？</a></li>
+        <li><a href="#scn-phase">視交叉上核のスライス培養と位相マッピング</a></li>
+        <li><a href="#scn-pace">視交叉上核と脈絡叢の共培養によるペア比較</a></li>
+        <li><a href="#relay-lens">培養視交叉上核スライスの微弱光イメージング</a></li>
+        <li><a href="#pregnancy-weight">胎生期の脳スライスと単離脈絡叢の培養</a></li>
       </ul>
       <article class="method-guide" id="scn-phase">
         <header class="guide-bar">
-          <h3 id="scn-phase-title">SCN の位相マップはどう読む？</h3>
+          <h3 id="scn-phase-title">視交叉上核のスライス培養と位相マッピング</h3>
           <button type="button" class="guide-close" aria-label="閉じる" autofocus>×</button>
         </header>
         <div class="guide-body">
+          <section class="culture-method">
+            <figure class="setup">
+              <img loading="lazy" src="/assets/research/setup-insert.svg" width="420" height="212" alt="">
+              <figcaption>Bmal1-ELuc · 培養膜上の冠状断スライス</figcaption>
+            </figure>
+            <div>
+              <h4>培養と記録</h4>
+              <dl>
+              <div><dt>組織</dt><dd>左右の視交叉上核（SCN）は第三脳室を挟んで位置する。マウス視床下部の厚さ 250 µm の冠状断スライスを作製し、SCN 周囲をトリミングした。図 3B は後方寄りの断面を示す。</dd></div>
+              <div><dt>培養</dt><dd>スライスを Millicell-CM 膜に載せ、密封した 35 mm ディッシュ内で 35 °C に保った。培地はフェノールレッド不含 DMEM 1 mL に B27、ペニシリン・ストレプトマイシン、ルシフェリン 100 µM を添加したものを用いた。</dd></div>
+              <div><dt>記録</dt><dd>冷却 CCD で Bmal1 プロモーター活性を 5–7 日間記録した。Bmal1-ELuc は 4 × 4 ビニング、1 枚あたりの露光時間は 15 分。同じ研究の PER2::LUC では 30 分だった。</dd></div>
+              </dl>
+            </div>
+          </section>
+          <h4 class="reading-question">最も明るい領域が最初にピークを迎えるか？</h4>
           <div>
           <figure class="scn-pair">
             <a class="figure-open scn-open" href="/assets/research/scn-bmal1-analysis.png">
@@ -124,9 +139,9 @@
           </div>
           <div class="resource-content">
           <ul class="method-findings">
-            <li>視交叉上核（SCN）は脳の中枢時計です。薄い切片にして培養しても、時を刻み続けます。Bmal1-ELuc というレポーターの発光から、時計遺伝子 Bmal1 の活性の変化を追えます。</li>
-            <li>1 枚の画像が示すのは、ある瞬間の明るさです。記録全体にわたって同じ小さな区画の明るさを追うと、リズムが描けます。ベースラインの緩やかな変動を除き、波形を正規化すると、タイミングを比較しやすくなります。</li>
-            <li>リズムが似た領域をまとめます。この図では赤の領域が最初にピークを迎え、緑、紫の順に続きます。このタイミングの違いが位相差です。ある瞬間に最も明るい場所が最初にピークを迎えるとは限りません。</li>
+            <li>原画像の明るさは高いベースラインを反映することがある。動画全体で同じ小領域を追跡し、緩やかなトレンドを除去してから、遅れ時間 6 時間の時間遅延埋め込みで位相を推定した。</li>
+            <li>正規化した波形間の偏相関を用いてスペクトラルクラスタリングを行った。赤は位相が進み、緑は中間、紫は遅れる。各格子には複数の細胞が含まれうる。</li>
+            <li>色の境界を挟んで隣り合う波形を比べる。図 4 では一部の境界でピーク時刻が不連続に変化する。連続的な進行波ならば緩やかにずれるはずだ。振幅の比較には元の波形を残しておく。</li>
           </ul>
           <small class="method-links" role="note"><a href="https://doi.org/10.1523/JNEUROSCI.5586-11.2012">Myung et al. · J. Neurosci. 2012</a></small>
           </div>
@@ -142,6 +157,7 @@
         <div class="full-figure" hidden>
           <div class="figure-tools">
             <button type="button" class="guide-back"><span aria-hidden="true">← </span>解説に戻る</button>
+            <div class="panel-zoom" hidden><button type="button" class="plate-reset" aria-pressed="true">図全体</button><span>部分拡大</span></div>
             <button type="button" class="annotation-toggle" aria-pressed="true">図の注釈</button>
           </div>
           <div class="annotated-plate">
@@ -160,10 +176,25 @@
       </article>
       <article class="method-guide" id="scn-pace">
         <header class="guide-bar">
-          <h3 id="scn-pace-title">脈絡叢は SCN の時計の進み方を変える？</h3>
+          <h3 id="scn-pace-title">視交叉上核と脈絡叢の共培養によるペア比較</h3>
           <button type="button" class="guide-close" aria-label="閉じる" autofocus>×</button>
         </header>
         <div class="guide-body">
+          <section class="culture-method">
+            <figure class="setup">
+              <img loading="lazy" src="/assets/research/setup-coculture.svg" width="420" height="212" alt="">
+              <figcaption>PER2::LUC · いずれのディッシュでも発光源は SCN</figcaption>
+            </figure>
+            <div>
+              <h4>培養と記録</h4>
+              <dl>
+              <div><dt>組織</dt><dd>同じマウスの左右の視交叉上核（SCN）を一対とした。一方は単独で培養し、もう一方は第四脳室脈絡叢（CP）を直上に重ねて培養した。</dd></div>
+              <div><dt>培養</dt><dd>両方とも Millicell-CM 膜に載せて 37 °C で培養した。密封した 35 mm ディッシュごとに DMEM 1 mL を用い、NeuroBrew-21、ペニシリン・ストレプトマイシン、ルシフェリン 100 µM を添加した。</dd></div>
+              <div><dt>記録</dt><dd>SCN は PER2::LUC を発現し、加えた CP はレポーターを持たない。組織全体の発光量を 15 分ごとに記録した。逆方向の作用は CP 側にレポーターを持たせて調べた。</dd></div>
+              </dl>
+            </div>
+          </section>
+          <h4 class="reading-question">どちらの組織が周期を変えるか？</h4>
           <div>
           <figure class="guide-preview">
             <a class="figure-open" href="/assets/research/cp-scn-fig5.webp">
@@ -172,6 +203,19 @@
             </a>
             <figcaption>Myung et al. · Fig. 5</figcaption>
           </figure>
+          </div>
+          <div class="resource-content">
+          <ul class="method-findings">
+            <li>図 5a の同じ個体に由来する実線と破線を比べる。最初のピークはほぼ重なるが、周期を重ねるにつれ、CP と共培養した SCN のピークが次第に先行する。</li>
+            <li>図 5b 上段の各線は一対に対応し、4 本とも右下がりである。CP との共培養で SCN の周期が短くなった。ピークがいくつ記録されても、一対から得られる周期差は一つだ。</li>
+            <li>CP がレポーターを持つ場合、4 対の CP の周期に一定方向の変化はなかった。この結果から培養下での作用の向きがわかるが、それを担う分子は特定できない。</li>
+          </ul>
+          <small class="method-links" role="note"><a href="https://doi.org/10.1038/s41467-018-03507-2">Myung et al. · Nat. Commun. 2018</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
+          </div>
+          <section class="worked-example">
+            <header><small>計算例</small><h4>なぜピークが次第にずれる？</h4></header>
+            <figure class="worked-art">
+              <img loading="lazy" src="/assets/research/guide-pairs.svg" width="420" height="183" alt="なぜピークが次第にずれる？">
           <table class="method-example">
             <thead><tr><th scope="col">例 · 連続するピークの時刻（時間）</th><th scope="col">周期</th></tr></thead>
             <tbody>
@@ -179,18 +223,7 @@
             <tr><td>0 → 23 → 46</td><td>23 h</td></tr>
             </tbody>
           </table>
-          </div>
-          <div class="resource-content">
-          <ul class="method-findings">
-            <li>脳脊髄液を作る脈絡叢（CP）には独自の時計があります。SCN への影響を調べるため、同じ SCN の片側を単独で、もう片側を脈絡叢と一緒に培養して比較しました。</li>
-            <li>この比較では、発光レポーター PER2::LUC を持つのは SCN だけです。培養皿の中に 2 種類の組織があっても、記録したリズムの変化が SCN に由来するとわかります。</li>
-            <li>あるピークから次のピークまでの時間が周期です。脈絡叢との共培養で SCN の周期は短くなりました。逆に脈絡叢だけが発光する条件では、脈絡叢の周期に明らかな変化は見られませんでした。</li>
-          </ul>
-          <small class="method-links" role="note"><a href="https://doi.org/10.1038/s41467-018-03507-2">Myung et al. · Nat. Commun. 2018</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
-          </div>
-          <section class="worked-example">
-            <header><small>計算例</small><h4>なぜピークが次第にずれる？</h4></header>
-            <img loading="lazy" src="/assets/research/guide-pairs.svg" width="420" height="183" alt="なぜピークが次第にずれる？">
+            </figure>
             <div>
               <p>例の二つの波形で最初のピークをそろえます。A が 24 時間、B が 23 時間周期なら、次のピークは 1 時間ずれ、3 周期後には 3 時間ずれます。</p>
               <p>論文では各個体の SCN の左右を対にしています。各対で変化の向きを比べてください。模式図の時刻は計算例です。実測値は論文の図で確認できます。</p>
@@ -200,6 +233,7 @@
         <div class="full-figure" hidden>
           <div class="figure-tools">
             <button type="button" class="guide-back"><span aria-hidden="true">← </span>解説に戻る</button>
+            <div class="panel-zoom" hidden><button type="button" class="plate-reset" aria-pressed="true">図全体</button><span>部分拡大</span></div>
             <button type="button" class="annotation-toggle" aria-pressed="true">図の注釈</button>
           </div>
           <div class="annotated-plate">
@@ -218,10 +252,25 @@
       </article>
       <article class="method-guide" id="relay-lens">
         <header class="guide-bar">
-          <h3 id="relay-lens-title">顕微鏡にリレーレンズを加えるのはなぜ？</h3>
+          <h3 id="relay-lens-title">培養視交叉上核スライスの微弱光イメージング</h3>
           <button type="button" class="guide-close" aria-label="閉じる" autofocus>×</button>
         </header>
         <div class="guide-body">
+          <section class="culture-method">
+            <figure class="setup">
+              <img loading="lazy" src="/assets/research/setup-objective.svg" width="420" height="212" alt="">
+              <figcaption>20× 対物レンズと 0.55× リレーレンズ · 実効倍率 11×</figcaption>
+            </figure>
+            <div>
+              <h4>培養と記録</h4>
+              <dl>
+              <div><dt>組織</dt><dd>光学系の比較には、生後 3–4 週の PER2::LUC マウス 4 匹から得た厚さ 250 µm の視交叉上核（SCN）冠状断スライスを用いた。同じスライスを異なる光学系で撮像した。</dd></div>
+              <div><dt>培養</dt><dd>孔径 0.4 µm の PTFE 膜にスライスを載せ、密封した 35 mm ディッシュを保温ステージに置いた。フェノールレッド不含 DMEM 1 mL に B27、ペニシリン・ストレプトマイシン、ルシフェリン 100 µM を加えた。</dd></div>
+              <div><dt>記録</dt><dd>組織全体の比較は露光 5 分、8 × 8 ビニング、細胞レベルの撮像は露光 15 分、4 × 4 ビニングで行った。PER2 の発光は概日位相により変動するため、露光時間と撮影時刻をともに記録する。</dd></div>
+              </dl>
+            </div>
+          </section>
+          <h4 class="reading-question">信号が 1.78 倍になったのはどの比較か？</h4>
           <div>
           <figure class="guide-preview">
             <a class="figure-open" href="/assets/research/optics-fig2.jpg">
@@ -230,24 +279,26 @@
             </a>
             <figcaption>Myung · Fig. 2A · 100 µm</figcaption>
           </figure>
+          </div>
+          <div class="resource-content">
+          <ul class="method-findings">
+            <li>図 2A の中央と右を比べる。どちらも対物レンズは 20× だが、中央の 0.55× リレーレンズは光を少数の画素に集める。像とともに 100 µm のスケールバーも短くなる。</li>
+            <li>パネル D は基準が異なる。20×・開口数 0.45 の対物レンズとリレーレンズの組み合わせを 10×・開口数 0.30 単独と比較した。スライス 4 枚の信号比の平均は 1.78、光学モデルの予測値は 1.86 だった。</li>
+            <li>信号は CCD 生データの最大値と最小値の差で評価した。パネル B の暗いスライスでは、センサーの隅が明るいために改善の一部が見えにくい。最大値が組織内にあるかを確かめる。</li>
+          </ul>
+          <small class="method-links" role="note"><a href="https://doi.org/10.3390/s24186041">Myung · Sensors 2024</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
+          </div>
+          <section class="worked-example">
+            <header><small>計算例</small><h4>なぜ明るく見える？</h4></header>
+            <figure class="worked-art">
+              <img loading="lazy" src="/assets/research/guide-pixels.svg" width="420" height="203" alt="なぜ明るく見える？">
           <table class="method-example">
             <thead><tr><th scope="col">対物レンズの倍率 × リレーレンズの倍率</th><th scope="col">実効倍率</th></tr></thead>
             <tbody>
             <tr><td>20 × 0.55</td><td>11×</td></tr>
             </tbody>
           </table>
-          </div>
-          <div class="resource-content">
-          <ul class="method-findings">
-            <li>組織切片の発光は非常に微弱です。露光を長くすれば多くの光を集められますが、1 枚の画像に長い時間の信号が平均され、速い変化を捉えにくくなります。</li>
-            <li>開口数の大きい対物レンズは、より広い角度から光を集めます。縮小リレーレンズでその光をカメラの少数の画素に集めます。例はこの研究で使った実効倍率です。</li>
-            <li>同じ露光時間で組織の信号と背景を比べます。この研究では信号がカメラのノイズを上回り、露光時間を短縮できました。領域の大きさを比べる前に画像のスケールを確認しましょう。</li>
-          </ul>
-          <small class="method-links" role="note"><a href="https://doi.org/10.3390/s24186041">Myung · Sensors 2024</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
-          </div>
-          <section class="worked-example">
-            <header><small>計算例</small><h4>なぜ明るく見える？</h4></header>
-            <img loading="lazy" src="/assets/research/guide-pixels.svg" width="420" height="203" alt="なぜ明るく見える？">
+            </figure>
             <div>
               <p>同じ組織をカメラに投影します。縮小レンズで像の幅と高さがそれぞれ 55% になると、面積は 0.55 × 0.55 ≈ 0.30、元の約 30% です。</p>
               <p>少ない画素に光が集まり、組織自体の発光量は変わりません。大きさの比較にはスケールバーを使い、強度を比べる前に近くの背景信号を引きます。</p>
@@ -257,6 +308,7 @@
         <div class="full-figure" hidden>
           <div class="figure-tools">
             <button type="button" class="guide-back"><span aria-hidden="true">← </span>解説に戻る</button>
+            <div class="panel-zoom" hidden><button type="button" class="plate-reset" aria-pressed="true">図全体</button><span>部分拡大</span></div>
             <button type="button" class="annotation-toggle" aria-pressed="true">図の注釈</button>
           </div>
           <div class="annotated-plate">
@@ -275,10 +327,25 @@
       </article>
       <article class="method-guide" id="pregnancy-weight">
         <header class="guide-bar">
-          <h3 id="pregnancy-weight-title">母マウスの体重から胎生日齢をどう推定する？</h3>
+          <h3 id="pregnancy-weight-title">胎生期の脳スライスと単離脈絡叢の培養</h3>
           <button type="button" class="guide-close" aria-label="閉じる" autofocus>×</button>
         </header>
         <div class="guide-body">
+          <section class="culture-method">
+            <figure class="setup">
+              <img loading="lazy" src="/assets/research/setup-embryo.svg" width="420" height="212" alt="">
+              <figcaption>PER2::LUC · スライス全体と単離した第四脳室脈絡叢</figcaption>
+            </figure>
+            <div>
+              <h4>培養と記録</h4>
+              <dl>
+              <div><dt>組織</dt><dd>胎齢 E11.5、E13.5、E15.5 のマウスの頭部または脳から得た厚さ 300 µm の矢状断スライスを比較した。E13.5 の第四脳室脈絡叢（4VCP）を単離し、スライスから離してもリズムが続くかを調べた。</dd></div>
+              <div><dt>培養</dt><dd>プレプリント第 4 版では組織を培養膜に載せ、密封した 35 mm ディッシュ内で 37 °C に保った。培地は DMEM 1 mL に B27 とルシフェリン 200 µM を加えた。ディッシュの隣に温度ロガーを置いた。</dd></div>
+              <div><dt>記録</dt><dd>撮像は露光 60 分、4 × 4 ビニングで行った。別に実施した LumiCycle による組織全体の発光測定では 15 分ごとに記録した。記録間隔と露光時間を区別する。</dd></div>
+              </dl>
+            </div>
+          </section>
+          <h4 class="reading-question">リズムはいつ検出できるようになるか？</h4>
           <div>
           <figure class="guide-preview">
             <a class="figure-open" href="/assets/research/embryo-fig1.webp">
@@ -287,6 +354,19 @@
             </a>
             <figcaption>Vitet et al. · Fig. 1B · v4</figcaption>
           </figure>
+          </div>
+          <div class="resource-content">
+          <ul class="method-findings">
+            <li>図 1 を胎齢の順に E、D、C と読む。E13.5 の 4VCP ではすでにピークが繰り返し現れる。一方、後に視交叉上核（SCN）になる視床下部腹側ではリズムがほとんど見えない。</li>
+            <li>E13.5 の 4VCP では、周期 20–28 時間の成分が全スペクトルパワーの 30.0% を占めた。視床下部では 20.7% で、ブランクの約 20% に近い。</li>
+            <li>パネル F では単離した E13.5 の 4VCP でもリズムが持続し、自律振動が支持される。検出できる最初の胎齢はレポーター、標本の調製法、記録感度に左右される。</li>
+          </ul>
+          <small class="method-links" role="note"><a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v5">Vitet et al. · bioRxiv · <span>プレプリント</span></a> · <a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v4">Fig. 1 · v4</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="method-credit"><span>母体重からの胎生日齢の推定</span> · Hélène Vitet</span></small>
+          </div>
+          <section class="worked-example">
+            <header><small>計算例</small><h4>二つの時間軸を区別する</h4></header>
+            <figure class="worked-art">
+              <img loading="lazy" src="/assets/research/guide-days.svg" width="420" height="198" alt="二つの時間軸を区別する">
           <table class="method-example">
             <thead><tr><th scope="col">例 · 交配前 → 今日</th><th scope="col">増加量</th></tr></thead>
             <tbody>
@@ -294,27 +374,18 @@
             <tr><td>25 g → 26 g</td><td>+1 g</td></tr>
             </tbody>
           </table>
-          </div>
-          <div class="resource-content">
-          <ul class="method-findings">
-            <li>E14.5 は胎生 14 日半を表します。マウスの胚では PER2 の概日リズムが SCN よりも先に第四脳室の脈絡叢に現れました。両組織の比較には採取時の胎生日齢が重要です。</li>
-            <li>それぞれの母マウスについて交配前の体重と比較します。例では現在の体重はどちらも 26 g ですが、一方は 4 g、もう一方は 1 g しか増えていません。繰り返し測ると増加の経過がわかります。</li>
-            <li>同じ体重増加に複数の胎生日齢が当てはまることがあります。交配記録と体重の推移を併せて判断し、時期が不確かな場合は日齢に幅を持たせます。体重だけで妊娠の有無や正確な発生段階は確定できません。</li>
-          </ul>
-          <small class="method-links" role="note"><a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v5">Vitet et al. · bioRxiv · <span>プレプリント</span></a> · <a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v4">Fig. 1 · v4</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="method-credit"><span>母体重からの胎生日齢の推定</span> · Hélène Vitet</span></small>
-          </div>
-          <section class="worked-example">
-            <header><small>計算例</small><h4>二つの時間軸を区別する</h4></header>
-            <img loading="lazy" src="/assets/research/guide-days.svg" width="420" height="198" alt="二つの時間軸を区別する">
+            </figure>
             <div>
               <p>E13.5 は採取時の胎生日齢で、記録の 2 日目は培養を始めてからの時間です。培養皿での 2 日間が生体内での発生の 2 日間に相当するとは限らないので、両方を記録します。</p>
               <p>例えば交配記録から E12.5 と E13.5 の両方が考えられるなら、体重変化と一緒にその幅を残します。4 g の増加だけではどちらかに決められません。</p>
             </div>
+            <aside class="staging-note"><p>それぞれの母マウスについて交配前の体重と比較します。例では現在の体重はどちらも 26 g ですが、一方は 4 g、もう一方は 1 g しか増えていません。繰り返し測ると増加の経過がわかります。</p><p>同じ体重増加に複数の胎生日齢が当てはまることがあります。交配記録と体重の推移を併せて判断し、時期が不確かな場合は日齢に幅を持たせます。体重だけで妊娠の有無や正確な発生段階は確定できません。</p></aside>
           </section>
         </div>
         <div class="full-figure" hidden>
           <div class="figure-tools">
             <button type="button" class="guide-back"><span aria-hidden="true">← </span>解説に戻る</button>
+            <div class="panel-zoom" hidden><button type="button" class="plate-reset" aria-pressed="true">図全体</button><span>部分拡大</span></div>
             <button type="button" class="annotation-toggle" aria-pressed="true">図の注釈</button>
           </div>
           <div class="annotated-plate">

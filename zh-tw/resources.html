@@ -9,8 +9,8 @@
 <link rel="icon" href="/assets/images/braintime-121x138.png">
 <link rel="stylesheet" href="/assets/site.css?v=lab-footer-2">
 <script src="/assets/site.js?v=languages" defer></script>
-<link rel="stylesheet" href="/assets/resources.css?v=8">
-<script src="/assets/resources.js?v=guides-2" defer></script>
+<link rel="stylesheet" href="/assets/resources.css?v=9">
+<script src="/assets/resources.js?v=guides-3" defer></script>
 <!-- language metadata -->
 <link rel="stylesheet" href="/assets/languages.css">
 <script src="/assets/languages.js" defer></script>
@@ -92,17 +92,32 @@
     <section class="resource-section methods" id="culture">
       <h2>培養技術與實驗流程</h2>
       <ul class="guide-list">
-        <li><a href="#scn-phase">如何解讀 SCN 相位圖？</a></li>
-        <li><a href="#scn-pace">脈絡叢能改變 SCN 時鐘的快慢嗎？</a></li>
-        <li><a href="#relay-lens">顯微鏡為什麼要加裝中繼鏡頭？</a></li>
-        <li><a href="#pregnancy-weight">如何用母鼠體重推估胚胎日齡？</a></li>
+        <li><a href="#scn-phase">視交叉上核切片培養與相位分布</a></li>
+        <li><a href="#scn-pace">視交叉上核與脈絡叢的配對共培養</a></li>
+        <li><a href="#relay-lens">培養中視交叉上核切片的微光成像</a></li>
+        <li><a href="#pregnancy-weight">胚胎腦切片與離體脈絡叢培養</a></li>
       </ul>
       <article class="method-guide" id="scn-phase">
         <header class="guide-bar">
-          <h3 id="scn-phase-title">如何解讀 SCN 相位圖？</h3>
+          <h3 id="scn-phase-title">視交叉上核切片培養與相位分布</h3>
           <button type="button" class="guide-close" aria-label="關閉" autofocus>×</button>
         </header>
         <div class="guide-body">
+          <section class="culture-method">
+            <figure class="setup">
+              <img loading="lazy" src="/assets/research/setup-insert.svg" width="420" height="212" alt="">
+              <figcaption>Bmal1-ELuc · 培養膜上的冠狀切片</figcaption>
+            </figure>
+            <div>
+              <h4>培養與記錄</h4>
+              <dl>
+              <div><dt>組織</dt><dd>一對視交叉上核（SCN）位於第三腦室兩側。研究團隊將小鼠下視丘切成 250 µm 厚的冠狀切片，修去 SCN 周圍多餘的組織。圖 3B 取自偏後側的切面。</dd></div>
+              <div><dt>培養</dt><dd>切片置於 Millicell-CM 培養膜上，在密封的 35 mm 培養皿中以 35 °C 培養。每皿含 1 mL 無酚紅 DMEM，另添加 B27、青黴素與鏈黴素及 100 µM 螢光素。</dd></div>
+              <div><dt>記錄</dt><dd>以冷卻式 CCD 連續記錄 Bmal1 啟動子活性 5–7 天。Bmal1-ELuc 影像採 4 × 4 像素合併，每張曝光 15 分鐘。同一研究中，PER2::LUC 每張曝光 30 分鐘。</dd></div>
+              </dl>
+            </div>
+          </section>
+          <h4 class="reading-question">最亮的區域最早達到峰值嗎？</h4>
           <div>
           <figure class="scn-pair">
             <a class="figure-open scn-open" href="/assets/research/scn-bmal1-analysis.png">
@@ -124,9 +139,9 @@
           </div>
           <div class="resource-content">
           <ul class="method-findings">
-            <li>視交叉上核（SCN）是大腦的晝夜節律中樞。將薄切片放在體外培養，它仍會維持自身的節律。透過 Bmal1-ELuc 報導系統發出的光，可以追蹤時鐘基因 Bmal1 的活性變化。</li>
-            <li>一張影像只顯示某一瞬間的亮度。追蹤整段影像中同一小格的亮度，就能畫出節律曲線。先去除基線的緩慢漂移，再將曲線正規化，方便比較時間上的差異。</li>
-            <li>將節律相似的區域分組。圖中紅色區域最先達到高峰，接著是綠色，最後是紫色。這種時間上的先後反映了相位差。單張影像中最亮的地方未必最早達到高峰。</li>
+            <li>原始影像中較亮的區域可能只是基線較高。作者在整段影像中追蹤相同的小區域，扣除緩慢變動的趨勢，再以延遲 6 小時的時間延遲嵌入法估計相位。</li>
+            <li>以標準化曲線間的偏相關進行譜分群。紅色區域的相位領先，綠色居中，紫色落後。每個網格取樣的範圍可能涵蓋多個細胞。</li>
+            <li>比較顏色分界兩側相鄰的曲線。圖 4 中部分交界處的峰值時間突然跳變，連續傳播的波則會逐漸偏移。若要比較振幅，請保留原始曲線。</li>
           </ul>
           <small class="method-links" role="note"><a href="https://doi.org/10.1523/JNEUROSCI.5586-11.2012">Myung et al. · J. Neurosci. 2012</a></small>
           </div>
@@ -142,6 +157,7 @@
         <div class="full-figure" hidden>
           <div class="figure-tools">
             <button type="button" class="guide-back"><span aria-hidden="true">← </span>返回解說</button>
+            <div class="panel-zoom" hidden><button type="button" class="plate-reset" aria-pressed="true">完整圖版</button><span>放大細節</span></div>
             <button type="button" class="annotation-toggle" aria-pressed="true">圖上標註</button>
           </div>
           <div class="annotated-plate">
@@ -160,10 +176,25 @@
       </article>
       <article class="method-guide" id="scn-pace">
         <header class="guide-bar">
-          <h3 id="scn-pace-title">脈絡叢能改變 SCN 時鐘的快慢嗎？</h3>
+          <h3 id="scn-pace-title">視交叉上核與脈絡叢的配對共培養</h3>
           <button type="button" class="guide-close" aria-label="關閉" autofocus>×</button>
         </header>
         <div class="guide-body">
+          <section class="culture-method">
+            <figure class="setup">
+              <img loading="lazy" src="/assets/research/setup-coculture.svg" width="420" height="212" alt="">
+              <figcaption>PER2::LUC · 兩皿的發光訊號皆來自 SCN</figcaption>
+            </figure>
+            <div>
+              <h4>培養與記錄</h4>
+              <dl>
+              <div><dt>組織</dt><dd>同一隻小鼠的左、右視交叉上核（SCN）構成一對。一側單獨培養，另一側上方直接覆蓋第四腦室脈絡叢（CP）。</dd></div>
+              <div><dt>培養</dt><dd>兩側均置於 Millicell-CM 培養膜上，以 37 °C 培養。每個密封的 35 mm 培養皿含 1 mL DMEM，另添加 NeuroBrew-21、青黴素與鏈黴素及 100 µM 螢光素。</dd></div>
+              <div><dt>記錄</dt><dd>SCN 表現 PER2::LUC，加入的 CP 不帶此報導基因。每 15 分鐘記錄一次整體組織的發光量。另將報導基因改由 CP 表現，以檢驗反向作用。</dd></div>
+              </dl>
+            </div>
+          </section>
+          <h4 class="reading-question">哪個組織改變了節律的快慢？</h4>
           <div>
           <figure class="guide-preview">
             <a class="figure-open" href="/assets/research/cp-scn-fig5.webp">
@@ -172,6 +203,19 @@
             </a>
             <figcaption>Myung et al. · Fig. 5</figcaption>
           </figure>
+          </div>
+          <div class="resource-content">
+          <ul class="method-findings">
+            <li>比較圖 5a 中來自同一隻小鼠的實線和虛線。最初的峰值幾乎重合。隨著週期推進，與 CP 共培養的 SCN 越來越早達到峰值。</li>
+            <li>圖 5b 上圖每條線代表一對，四條線都向下傾斜。與 CP 共培養時，SCN 的週期縮短。無論記錄到多少個峰值，每對只貢獻一個差值。</li>
+            <li>當 CP 帶有報導基因時，四對樣本的 CP 週期沒有一致的變化。共培養結果支持特定的作用方向，負責傳遞訊息的分子仍待釐清。</li>
+          </ul>
+          <small class="method-links" role="note"><a href="https://doi.org/10.1038/s41467-018-03507-2">Myung et al. · Nat. Commun. 2018</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
+          </div>
+          <section class="worked-example">
+            <header><small>範例解析</small><h4>高峰為什麼會逐漸錯開？</h4></header>
+            <figure class="worked-art">
+              <img loading="lazy" src="/assets/research/guide-pairs.svg" width="420" height="183" alt="高峰為什麼會逐漸錯開？">
           <table class="method-example">
             <thead><tr><th scope="col">範例 · 連續高峰出現的時間（小時）</th><th scope="col">週期</th></tr></thead>
             <tbody>
@@ -179,18 +223,7 @@
             <tr><td>0 → 23 → 46</td><td>23 h</td></tr>
             </tbody>
           </table>
-          </div>
-          <div class="resource-content">
-          <ul class="method-findings">
-            <li>脈絡叢（CP）會分泌腦脊髓液，也有自己的生理時鐘。為了檢驗它對 SCN 的影響，研究團隊將同一個 SCN 分成兩半，一半單獨培養，另一半與脈絡叢共同培養。</li>
-            <li>在這組比較中，只有 SCN 帶有會發光的 PER2::LUC 報導系統。因此，即使培養皿裡有兩種組織，記錄到的節律變化仍可歸因於 SCN。</li>
-            <li>相鄰兩個高峰的時間間隔就是週期。與脈絡叢共同培養時，SCN 的週期縮短了。改由脈絡叢發光時，研究團隊並未測得脈絡叢的週期有明顯變化。</li>
-          </ul>
-          <small class="method-links" role="note"><a href="https://doi.org/10.1038/s41467-018-03507-2">Myung et al. · Nat. Commun. 2018</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
-          </div>
-          <section class="worked-example">
-            <header><small>範例解析</small><h4>高峰為什麼會逐漸錯開？</h4></header>
-            <img loading="lazy" src="/assets/research/guide-pairs.svg" width="420" height="183" alt="高峰為什麼會逐漸錯開？">
+            </figure>
             <div>
               <p>將兩條示例曲線的第一個高峰對齊。若 A 每 24 小時、B 每 23 小時重複一次，下一次高峰會相差 1 小時。經過三個週期，就會相差 3 小時。</p>
               <p>論文將每隻動物的左右兩半 SCN 配對。請觀察每對的變化方向。示意圖中的時間點僅用來說明計算方式，論文的實測值見原圖。</p>
@@ -200,6 +233,7 @@
         <div class="full-figure" hidden>
           <div class="figure-tools">
             <button type="button" class="guide-back"><span aria-hidden="true">← </span>返回解說</button>
+            <div class="panel-zoom" hidden><button type="button" class="plate-reset" aria-pressed="true">完整圖版</button><span>放大細節</span></div>
             <button type="button" class="annotation-toggle" aria-pressed="true">圖上標註</button>
           </div>
           <div class="annotated-plate">
@@ -218,10 +252,25 @@
       </article>
       <article class="method-guide" id="relay-lens">
         <header class="guide-bar">
-          <h3 id="relay-lens-title">顯微鏡為什麼要加裝中繼鏡頭？</h3>
+          <h3 id="relay-lens-title">培養中視交叉上核切片的微光成像</h3>
           <button type="button" class="guide-close" aria-label="關閉" autofocus>×</button>
         </header>
         <div class="guide-body">
+          <section class="culture-method">
+            <figure class="setup">
+              <img loading="lazy" src="/assets/research/setup-objective.svg" width="420" height="212" alt="">
+              <figcaption>20× 物鏡搭配 0.55× 中繼鏡 · 有效放大倍率為 11×</figcaption>
+            </figure>
+            <div>
+              <h4>培養與記錄</h4>
+              <dl>
+              <div><dt>組織</dt><dd>光學比較採用四隻 3–4 週齡 PER2::LUC 小鼠的視交叉上核（SCN）冠狀切片，厚度為 250 µm。以同一切片比較各組鏡頭的效果。</dd></div>
+              <div><dt>培養</dt><dd>切片置於孔徑 0.4 µm 的 PTFE 膜上，密封的 35 mm 培養皿放在恆溫載物臺。每皿含 1 mL 無酚紅 DMEM，另添加 B27、青黴素與鏈黴素及 100 µM 螢光素。</dd></div>
+              <div><dt>記錄</dt><dd>比較組織訊號時曝光 5 分鐘，合併 8 × 8 像素。觀察細胞時曝光 15 分鐘，合併 4 × 4 像素。PER2 訊號會隨晝夜相位改變，因此需同時記下拍攝時刻與曝光時間。</dd></div>
+              </dl>
+            </div>
+          </section>
+          <h4 class="reading-question">訊號增為 1.78 倍，是和哪一組比較？</h4>
           <div>
           <figure class="guide-preview">
             <a class="figure-open" href="/assets/research/optics-fig2.jpg">
@@ -230,24 +279,26 @@
             </a>
             <figcaption>Myung · Fig. 2A · 100 µm</figcaption>
           </figure>
+          </div>
+          <div class="resource-content">
+          <ul class="method-findings">
+            <li>比較圖 2A 中間與右側的影像。兩者都使用 20× 物鏡。0.55× 中繼鏡將光集中到較少的像素上，100 µm 的比例尺也隨影像縮短。</li>
+            <li>圖 D 採用另一個基準。以 20×、數值孔徑 0.45 的物鏡搭配中繼鏡，與單用 10×、數值孔徑 0.30 的物鏡相比，四片切片的訊號比值平均為 1.78，光學模型預測為 1.86。</li>
+            <li>研究以 CCD 原始讀值的最大值與最小值之差衡量訊號。圖 B 切片較暗，感測器角落偏亮，掩蓋了部分增益。先確認最大值的位置是否落在組織上。</li>
+          </ul>
+          <small class="method-links" role="note"><a href="https://doi.org/10.3390/s24186041">Myung · Sensors 2024</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
+          </div>
+          <section class="worked-example">
+            <header><small>範例解析</small><h4>為什麼影像變亮了？</h4></header>
+            <figure class="worked-art">
+              <img loading="lazy" src="/assets/research/guide-pixels.svg" width="420" height="203" alt="為什麼影像變亮了？">
           <table class="method-example">
             <thead><tr><th scope="col">物鏡倍率 × 中繼鏡頭倍率</th><th scope="col">實際放大倍率</th></tr></thead>
             <tbody>
             <tr><td>20 × 0.55</td><td>11×</td></tr>
             </tbody>
           </table>
-          </div>
-          <div class="resource-content">
-          <ul class="method-findings">
-            <li>組織切片發出的光非常微弱。延長曝光時間雖能收集更多光，但每張影像也會將更長時間內的訊號平均，較難看出快速變化。</li>
-            <li>數值孔徑較大的物鏡能接收更大角度範圍的光。縮小影像的中繼鏡頭再將光集中到較少的相機像素上。圖例顯示研究所用的實際放大倍率。</li>
-            <li>在相同的曝光時間下比較組織訊號與背景。本研究的訊號高於相機雜訊，因此能縮短曝光時間。比較兩個區域的大小之前，請先確認影像比例尺。</li>
-          </ul>
-          <small class="method-links" role="note"><a href="https://doi.org/10.3390/s24186041">Myung · Sensors 2024</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
-          </div>
-          <section class="worked-example">
-            <header><small>範例解析</small><h4>為什麼影像變亮了？</h4></header>
-            <img loading="lazy" src="/assets/research/guide-pixels.svg" width="420" height="203" alt="為什麼影像變亮了？">
+            </figure>
             <div>
               <p>想像同一塊組織投影在相機感光元件上。縮小鏡會將影像的寬和高都縮至 55%。因為 0.55 × 0.55 ≈ 0.30，影像面積約為原來的 30%。</p>
               <p>光集中在較少的像素上，組織本身的發光量沒有增加。比較大小時請參照比例尺，比較強度前則要扣除鄰近的背景訊號。</p>
@@ -257,6 +308,7 @@
         <div class="full-figure" hidden>
           <div class="figure-tools">
             <button type="button" class="guide-back"><span aria-hidden="true">← </span>返回解說</button>
+            <div class="panel-zoom" hidden><button type="button" class="plate-reset" aria-pressed="true">完整圖版</button><span>放大細節</span></div>
             <button type="button" class="annotation-toggle" aria-pressed="true">圖上標註</button>
           </div>
           <div class="annotated-plate">
@@ -275,10 +327,25 @@
       </article>
       <article class="method-guide" id="pregnancy-weight">
         <header class="guide-bar">
-          <h3 id="pregnancy-weight-title">如何用母鼠體重推估胚胎日齡？</h3>
+          <h3 id="pregnancy-weight-title">胚胎腦切片與離體脈絡叢培養</h3>
           <button type="button" class="guide-close" aria-label="關閉" autofocus>×</button>
         </header>
         <div class="guide-body">
+          <section class="culture-method">
+            <figure class="setup">
+              <img loading="lazy" src="/assets/research/setup-embryo.svg" width="420" height="212" alt="">
+              <figcaption>PER2::LUC · 完整切片與分離的第四腦室脈絡叢</figcaption>
+            </figure>
+            <div>
+              <h4>培養與記錄</h4>
+              <dl>
+              <div><dt>組織</dt><dd>研究比較胚齡 E11.5、E13.5 和 E15.5 的小鼠頭部或腦部矢狀切片，厚度為 300 µm。另取 E13.5 的第四腦室脈絡叢（4VCP）單獨培養，觀察其節律能否持續。</dd></div>
+              <div><dt>培養</dt><dd>依預印本第 4 版，組織置於培養膜上，於密封的 35 mm 培養皿中以 37 °C 培養。每皿含 1 mL DMEM、B27 和 200 µM 螢光素。溫度記錄器放在培養皿旁。</dd></div>
+              <div><dt>記錄</dt><dd>相機每張曝光 60 分鐘，合併 4 × 4 像素。另一組以 LumiCycle 記錄整體組織發光量的實驗則每 15 分鐘取樣一次。取樣間隔和單次曝光時間是不同的參數。</dd></div>
+              </dl>
+            </div>
+          </section>
+          <h4 class="reading-question">何時能偵測到節律？</h4>
           <div>
           <figure class="guide-preview">
             <a class="figure-open" href="/assets/research/embryo-fig1.webp">
@@ -287,6 +354,19 @@
             </a>
             <figcaption>Vitet et al. · Fig. 1B · v4</figcaption>
           </figure>
+          </div>
+          <div class="resource-content">
+          <ul class="method-findings">
+            <li>依胚齡從小到大，按 E、D、C 的順序閱讀圖 1。E13.5 時，4VCP 曲線已反覆出現峰值，日後形成視交叉上核（SCN）的腹側下視丘區域則幾乎看不出節律。</li>
+            <li>E13.5 時，週期為 20–28 小時的訊號占 4VCP 總頻譜功率的 30.0%。下視丘區域為 20.7%，接近空白對照的約 20%。</li>
+            <li>圖 F 顯示，單獨培養的 E13.5 4VCP 仍有持續節律，支持其自主振盪。最早可偵測到節律的胚齡會隨報導系統、樣本製備方式與記錄靈敏度而異。</li>
+          </ul>
+          <small class="method-links" role="note"><a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v5">Vitet et al. · bioRxiv · <span>預印本</span></a> · <a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v4">Fig. 1 · v4</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="method-credit"><span>由母鼠體重推估胚胎日齡</span> · Hélène Vitet</span></small>
+          </div>
+          <section class="worked-example">
+            <header><small>範例解析</small><h4>分清楚兩種時間尺度</h4></header>
+            <figure class="worked-art">
+              <img loading="lazy" src="/assets/research/guide-days.svg" width="420" height="198" alt="分清楚兩種時間尺度">
           <table class="method-example">
             <thead><tr><th scope="col">範例 · 交配前 → 今天</th><th scope="col">增加</th></tr></thead>
             <tbody>
@@ -294,27 +374,18 @@
             <tr><td>25 g → 26 g</td><td>+1 g</td></tr>
             </tbody>
           </table>
-          </div>
-          <div class="resource-content">
-          <ul class="method-findings">
-            <li>E14.5 代表胚胎第 14 天半。在小鼠胚胎中，第四腦室脈絡叢比 SCN 更早出現 PER2 的晝夜節律。因此，比較兩種組織時，必須知道取樣時的胚胎日齡。</li>
-            <li>將每隻母鼠的體重與牠自己交配前的體重比較。範例中兩隻母鼠今天都是 26 g，但一隻增加了 4 g，另一隻只增加了 1 g。持續測量才能看出體重增加的趨勢。</li>
-            <li>同樣的增重可能對應不同的胚胎日齡。請合併參考交配紀錄和體重趨勢。若時間不確定，請保留可能的日齡範圍。單憑體重無法確認懷孕或判定確切的發育階段。</li>
-          </ul>
-          <small class="method-links" role="note"><a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v5">Vitet et al. · bioRxiv · <span>預印本</span></a> · <a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v4">Fig. 1 · v4</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="method-credit"><span>由母鼠體重推估胚胎日齡</span> · Hélène Vitet</span></small>
-          </div>
-          <section class="worked-example">
-            <header><small>範例解析</small><h4>分清楚兩種時間尺度</h4></header>
-            <img loading="lazy" src="/assets/research/guide-days.svg" width="420" height="198" alt="分清楚兩種時間尺度">
+            </figure>
             <div>
               <p>E13.5 是取樣時的胚胎日齡。記錄中的第 2 天表示已培養兩天。請保留兩個標記，因為體外培養兩天未必等同於在動物體內繼續發育兩天。</p>
               <p>例如交配記錄顯示可能是 E12.5 或 E13.5，就在體重變化旁記下這個範圍。只知道增加了 4 g，還不足以選定其中一天。</p>
             </div>
+            <aside class="staging-note"><p>將每隻母鼠的體重與牠自己交配前的體重比較。範例中兩隻母鼠今天都是 26 g，但一隻增加了 4 g，另一隻只增加了 1 g。持續測量才能看出體重增加的趨勢。</p><p>同樣的增重可能對應不同的胚胎日齡。請合併參考交配紀錄和體重趨勢。若時間不確定，請保留可能的日齡範圍。單憑體重無法確認懷孕或判定確切的發育階段。</p></aside>
           </section>
         </div>
         <div class="full-figure" hidden>
           <div class="figure-tools">
             <button type="button" class="guide-back"><span aria-hidden="true">← </span>返回解說</button>
+            <div class="panel-zoom" hidden><button type="button" class="plate-reset" aria-pressed="true">完整圖版</button><span>放大細節</span></div>
             <button type="button" class="annotation-toggle" aria-pressed="true">圖上標註</button>
           </div>
           <div class="annotated-plate">

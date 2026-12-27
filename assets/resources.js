@@ -13,11 +13,62 @@ if (methods && dialog.showModal) {
   const ordinaryClick = event => !event.defaultPrevented && event.button === 0 &&
     !event.ctrlKey && !event.metaKey && !event.altKey && !event.shiftKey;
 
+  // Each outline already defines a region in the source image. Use those same
+  // proportions for the enlarged view, including when the phone rotates.
+  function zoomPanel(figure, number) {
+    const art = figure.querySelector('.plate-art');
+    const link = art.querySelector('a');
+    const img = link.querySelector('img');
+    const frames = art.querySelectorAll('.marks span');
+    // Restore the uncropped image before measuring the relative rectangles.
+    link.removeAttribute('style');
+    img.removeAttribute('style');
+    art.classList.remove('magnified');
+    if (number && img.naturalWidth) {
+      const box = img.getBoundingClientRect();
+      const rect = frames[number-1].getBoundingClientRect();
+      const w = rect.width / box.width, h = rect.height / box.height;
+      const x = (rect.left-box.left) / box.width, y = (rect.top-box.top) / box.height;
+      art.classList.add('magnified');
+      link.style.aspectRatio = (img.naturalWidth*w) + ' / ' + (img.naturalHeight*h);
+      link.style.maxWidth = Math.min(img.naturalWidth*w, Math.min(470, innerHeight*0.44)*rect.width/rect.height) + 'px';
+      img.style.width = (100/w) + '%';
+      img.style.transform = 'translate(' + (-x*100) + '%, ' + (-y*100) + '%)';
+    } else number = 0;
+    figure.querySelectorAll('.panel-zoom button').forEach((btn,i) =>
+      btn.setAttribute('aria-pressed', String(i === number)));
+    figure.querySelectorAll('.figure-notes li').forEach((note,i) =>
+      note.classList.toggle('selected', i === number-1));
+  }
+
+  for (const guide of guides) {
+    const figure = guide.querySelector('.full-figure');
+    const controls = figure.querySelector('.panel-zoom');
+    const reset = controls.querySelector('button');
+    const image = figure.querySelector('img');
+    reset.addEventListener('click', () => zoomPanel(figure, 0));
+    figure.querySelectorAll('.figure-notes li').forEach((note, i) => {
+      note.dataset.number = String(i+1);
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = i+1;
+      button.setAttribute('aria-label', (i+1)+' · '+note.querySelector('strong').textContent);
+      button.setAttribute('aria-pressed','false');
+      button.addEventListener('click', () => zoomPanel(figure, i+1));
+      controls.append(button);
+    });
+    image.addEventListener('load', () => {controls.hidden = false;});
+    image.addEventListener('error', () => {controls.hidden = true;});
+  }
+
   function showFigure(expanded) {
     const body = current.querySelector('.guide-body');
     const figure = current.querySelector('.full-figure');
     if (expanded) {
       readingPosition = dialog.scrollTop;
+      figure.classList.remove('plain');
+      figure.querySelector('.annotation-toggle').setAttribute('aria-pressed', 'true');
+      zoomPanel(figure, 0);
       const image = figure.querySelector('img');
       if (!image.hasAttribute('src')) image.src = image.parentElement.href;
     }
@@ -47,7 +98,7 @@ if (methods && dialog.showModal) {
     dialog.setAttribute('aria-labelledby', current.querySelector('h3').id);
     dialog.append(current);
     // A previously hidden lazy image can otherwise wait for a scroll in WebKit.
-    current.querySelectorAll('.figure-open img, .worked-example img').forEach(image => { image.loading = 'eager'; });
+    current.querySelectorAll('.setup img, .figure-open img, .worked-example img').forEach(image => { image.loading = 'eager'; });
     dialog.showModal();
     dialog.scrollTop = 0;
   }
@@ -79,6 +130,7 @@ if (methods && dialog.showModal) {
     const toggle = event.target.closest('.annotation-toggle');
     if (toggle) {
       const plain = current.querySelector('.full-figure').classList.toggle('plain');
+      zoomPanel(current.querySelector('.full-figure'), 0);
       toggle.setAttribute('aria-pressed', String(!plain));
     } else if (event.target.closest('.figure-open')) {
       event.preventDefault();
