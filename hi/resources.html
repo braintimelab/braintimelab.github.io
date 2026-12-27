@@ -9,6 +9,7 @@
 <link rel="icon" href="/assets/images/braintime-121x138.png">
 <link rel="stylesheet" href="/assets/site.css?v=compact-footer">
 <script src="/assets/site.js?v=languages" defer></script>
+<link rel="stylesheet" href="/assets/resources.css">
 <!-- language metadata -->
 <link rel="stylesheet" href="/assets/languages.css">
 <script src="/assets/languages.js" defer></script>
@@ -29,7 +30,7 @@
 <header class="site-header"><div class="header-inner">
 <a class="brand" href="/hi/"><img src="/assets/images/braintime-121x138.png" alt="" width="48" height="55"><span>Braintime Lab<small>Taipei Medical University</small></span></a>
 <button class="menu-button" type="button" aria-expanded="false" aria-controls="navigation" data-menu-open-label="मुख्य मेन्यू खोलें" data-menu-close-label="मुख्य मेन्यू बंद करें">मेन्यू <span aria-hidden="true">☰</span></button>
-<nav id="navigation" class="site-nav" aria-label="मुख्य मेन्यू"><a href="/hi/#research">परियोजनाएँ</a><a href="/hi/members.html">सदस्य</a><a href="/hi/publications.html">प्रकाशन</a><a href="/hi/lectures.html">व्याख्यान</a><a href="/hi/resources.html" aria-current="page">संसाधन</a><a href="/hi/join.html">हमसे क्यों जुड़ें?</a><a href="/internal/" class="tools-link">कार्यक्षेत्र</a></nav>
+<nav id="navigation" class="site-nav" aria-label="मुख्य मेन्यू"><a href="/hi/#research">परियोजनाएँ</a><a href="/hi/members.html">सदस्य</a><a href="/hi/publications.html">प्रकाशन</a><a href="/hi/lectures.html">व्याख्यान</a><a href="/hi/resources.html" aria-current="page">संसाधन</a><a href="/hi/join.html">हमसे क्यों जुड़ें?</a><a href="https://workspace.braintime.science/workspace/" class="tools-link">कार्यक्षेत्र</a></nav>
 <!-- language picker -->
 <details class="language-picker">
 <summary aria-label="भाषा" title="भाषा">
@@ -47,17 +48,78 @@
 </ul>
 </details>
 <!-- /language picker --></div></header>
-<main id="main"><section class="page-heading wrap"><h1>संसाधन</h1><p>सम्मेलनों के पोस्टर, सॉफ़्टवेयर, 3D मॉडल, उपकरण और सेवाएँ</p></section><div class="resources wrap"><section class="resource-section"><h2>पोस्टर</h2><div class="resource-content"><h3><a href="/hi/posters/">सम्मेलनों के पोस्टर</a></h3><p>Braintime Lab के पोस्टर देखें।</p><ul><li><a href="/hi/posters/sfn2026-truong/">Vuong Truong · SfN 2026 पोस्टर</a></li><li><a href="/hi/posters/sfn2026-byer/">Lily Byer · SfN 2026 पोस्टर</a></li></ul></div></section><section class="resource-section"><h2><i><b>सॉफ़्टवेयर और डेटा</b> यहाँ से पाएँ — <a href="https://github.com/JihwanMyung">GitHub</a> और <a href="https://sourceforge.net/u/jihwan/profile/">SourceForge</a>।</i></h2><div class="resource-content"><h3>इमेजिंग और ल्यूमिनोमेट्री से मिले आँकड़ों का विश्लेषण</h3><p>
+<main id="main" class="library">
+  <div class="page-heading wrap">
+    <h1>संसाधन</h1>
+    <nav class="section-nav" aria-label="संसाधन">
+      <a href="#culture">संवर्धन तकनीकें और प्रोटोकॉल</a>
+      <a href="#software">सॉफ़्टवेयर और डेटा</a>
+      <a href="#models">3D मॉडल</a>
+      <a href="#equipment">उपकरण और सेवाएँ</a>
+      <a href="#posters">पोस्टर</a>
+    </nav>
+  </div>
+  <div class="resources wrap">
+    <section id="calculator" class="calculator-feature">
+      <div>
+        <h2>Braintime Calculator</h2>
+        <p>सर्केडियन नमूनों का समय तय करें, ZT और घड़ी के समय को एक-दूसरे में बदलें या तनुकरण और मोलरता की गणना करें।</p>
+        <a class="launch" href="/tools/calculator/" rel="noreferrer">कैलकुलेटर खोलें<span aria-hidden="true"> →</span></a>
+        <small>गणना ब्राउज़र में ही होती है। साइन इन की ज़रूरत नहीं है।</small>
+      </div>
+      <svg class="rhythm" viewBox="0 0 348 126" aria-hidden="true" fill="none">
+        <defs><clipPath id="cycle"><rect x="6" y="1" width="336" height="100" rx="8"/></clippath></defs>
+        <g clip-path="url(#cycle)">
+          <path fill="#fff1c3" d="M6 1h168v100H6z"/>
+          <path fill="#223e60" d="M174 1h168v100H174z"/>
+          <path stroke="#fff" stroke-opacity=".45" stroke-dasharray="3 5" d="M6 51h336M258 8v88"/>
+          <path stroke="#b38836" stroke-opacity=".55" stroke-dasharray="3 5" d="M6 51h168M90 8v88"/>
+          <path d="M6 51C36 51 53 19 90 19S144 51 174 51" stroke="#24618e" stroke-width="3"/>
+          <path d="M174 51C204 51 221 83 258 83S312 51 342 51" stroke="#9fdbe8" stroke-width="3"/>
+          <g fill="#f9fcfe" stroke="#24618e" stroke-width="2.5"><circle cx="48" cy="35" r="4"/><circle cx="132" cy="35" r="4"/></g>
+          <g fill="#223e60" stroke="#a9e0eb" stroke-width="2.5"><circle cx="216" cy="67" r="4"/><circle cx="300" cy="67" r="4"/></g>
+          <circle cx="31" cy="79" r="6" fill="#c88919"/>
+          <path stroke="#ae7412" stroke-linecap="round" stroke-width="1.5" d="M31 69v-3m0 23v3m10-13h3m-23 0h-3m20-7 2-2M24 86l-2 2m16-2 2 2M24 72l-2-2"/>
+          <path fill="#fff0bc" d="M316 14a10 10 0 1 0 11 13 11 11 0 0 1-11-13"/>
+        </g>
+        <g fill="#395571" font-family="system-ui,sans-serif" font-size="12" font-weight="500">
+          <text x="6" y="120">ZT 0</text><text x="174" y="120" text-anchor="middle">ZT 12</text><text x="342" y="120" text-anchor="end">ZT 24</text>
+        </g>
+      </svg>
+    </section>
+    <section class="resource-section methods" id="culture">
+      <div>
+        <h2>संवर्धन तकनीकें और प्रोटोकॉल</h2>
+        <img src="/assets/research/vitet-brain-slice.webp" alt="चूहे के भ्रूण के मस्तिष्क की पतली काट और चौथे निलय से अलग किए गए कोरॉइड प्लेक्सस को कल्चर में रखकर उनकी छवियाँ ली जाती हैं।" width="900" height="235" decoding="async">
+      </div>
+      <ul class="method-links">
+        <li><a href="https://doi.org/10.3791/2439">
+          <strong>SCN स्लाइस का संवर्धन और लूसिफ़रेज़ संकेतों की रिकॉर्डिंग</strong>
+          <small><span>प्रकाशित प्रोटोकॉल</span> · Savelyev et al. · JoVE, 2011</small>
+        </a></li>
+        <li><a href="https://doi.org/10.1038/s41467-018-03507-2">
+          <strong>कोरॉइड प्लेक्सस और SCN का सह-संवर्धन</strong>
+          <small><span>शोध लेख</span> · Myung et al. · Nature Communications, 2018</small>
+        </a></li>
+        <li><a href="https://doi.org/10.3390/s24186041">
+          <strong>ऊतक एक्सप्लांट की जैवदीप्ति इमेजिंग</strong>
+          <small><span>शोध लेख</span> · Myung · Sensors, 2024</small>
+        </a></li>
+      </ul>
+    </section>
+    <section id="software" class="resource-section"><h2>सॉफ़्टवेयर और डेटा</h2><div class="resource-content"><p class="repo-links"><a href="https://github.com/JihwanMyung">GitHub</a> · <a href="https://sourceforge.net/u/jihwan/profile/">SourceForge</a></p><h3>इमेजिंग और ल्यूमिनोमेट्री से मिले आँकड़ों का विश्लेषण</h3><p>
                 ·   <a href="https://github.com/JihwanMyung/ImagingAnalysis">ImagingAnalysis</a> (Mathematica के लिए)
                 </p><h3>व्यवहार संबंधी आँकड़े जुटाना</h3><p>
                 ·   <a href="https://github.com/JihwanMyung/LocoBox">LocoBox</a> (Python और Arduino के लिए) | <a href="https://www.mdpi.com/1424-8220/23/23/9469">शोधपत्र</a> (डिज़ाइन के नक्शों सहित)
-                </p></div></section><section class="resource-section"><h2><i><b>3D मॉडल</b> (PLA से प्रिंट करने के लिए)</i></h2><div class="resource-content"><p>
+                </p></div></section>
+    <section id="models" class="resource-section"><h2>3D मॉडल<small>(PLA से प्रिंट करने के लिए)</small></h2><div class="resource-content"><p>
                 · चूहे के मस्तिष्क को जमाने के लिए छोटा साँचा <a href="/assets/downloads/OCT_brain_holder.stl">STL</a> | <a href="/assets/downloads/OCTcase.png">PNG</a> (मॉडल की माप)<br/>
 </p><p>
                 · LumiCycle 32 के लिए रोशनी रोकने वाले छल्ले (BIOFIL की 35 मिमी डिश) <a href="/assets/downloads/BIOFIL_Ring.stl">STL</a> <br/>
 </p><p>
                 · LumiCycle 32 के लिए रोशनी रोकने वाले छल्ले (Corning की 35 मिमी डिश)  <a href="/assets/downloads/Corning_Ring.stl">STL</a> <br/>
-</p></div></section><section class="resource-section"><h2><i><b>उपकरण और सेवाएँ</b> (लैब में उपलब्ध)</i></h2><div class="resource-content"><h3>व्यवहार संबंधी परीक्षण</h3><p>
+</p></div></section>
+    <section id="equipment" class="resource-section"><h2>उपकरण और सेवाएँ</h2><div class="resource-content"><h3>व्यवहार संबंधी परीक्षण</h3><p>
                 · LocoBox से गतिविधि की माप, 60 चैनल, 5 स्टेशन
                 </p><p>
                 · सक्रिय क्षतिपूर्ति वाले घूमते प्लेटफ़ॉर्म पर वीडियो से माप, 1 उपकरण
@@ -81,7 +143,10 @@
                 · Original Prusa से 3D प्रिंटिंग, 2 मशीनें
                 </p><p>
                 · Flux Beamo से लेज़र कटाई, 1 मशीन
-                </p></div></section></div></main>
+                </p></div></section>
+    <section id="posters" class="resource-section"><h2>पोस्टर</h2><div class="resource-content"><h3><a href="/hi/posters/">सम्मेलनों के पोस्टर</a></h3><p>Braintime Lab के पोस्टर देखें।</p><ul><li><a href="/hi/posters/sfn2026-truong/">Vuong Truong · SfN 2026 पोस्टर</a></li><li><a href="/hi/posters/sfn2026-byer/">Lily Byer · SfN 2026 पोस्टर</a></li></ul></div></section>
+  </div>
+</main>
 <footer class="site-footer"><div class="footer-main wrap">
   <div class="footer-lab"><a class="footer-brand" href="/hi/">Braintime Lab</a><p>Taipei Medical University</p></div>
   <a class="footer-email" href="mailto:jihwan@tmu.edu.tw">jihwan@tmu.edu.tw</a>

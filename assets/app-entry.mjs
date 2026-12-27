@@ -82,31 +82,15 @@ export function probeMain({fetchImpl,timeout=4000,signal=new AbortController().s
   return probe(MAIN,{fetchImpl,timeout,signal,now,validate:mainReady});
 }
 
-// Only Workspace receives a UI preference. App deep links retain their own routes.
-const workspaceMessages={
- 'zh-TW':['工作區','開啟工作區','正在開啟工作區…','無法連線至工作區。請檢查網路連線或稍後再試。','再試一次'],
- ja:['ワークスペース','ワークスペースを開く','ワークスペースを開いています…','ワークスペースに接続できません。接続を確認するか、しばらくしてからもう一度お試しください。','再試行'],
- ko:['워크스페이스','워크스페이스 열기','워크스페이스를 여는 중…','워크스페이스에 연결할 수 없습니다. 인터넷 연결을 확인하거나 잠시 후 다시 시도하세요.','다시 시도'],
- vi:['Không gian làm việc','Mở không gian làm việc','Đang mở không gian làm việc…','Không thể kết nối. Hãy kiểm tra kết nối mạng hoặc thử lại sau.','Thử lại'],
- id:['Ruang kerja','Buka ruang kerja','Membuka ruang kerja…','Tidak dapat terhubung. Periksa koneksi internet atau coba lagi nanti.','Coba lagi'],
- ta:['பணியிடம்','பணியிடத்தைத் திற','பணியிடம் திறக்கப்படுகிறது…','இணைக்க முடியவில்லை. இணைய இணைப்பைச் சரிபார்க்கவும் அல்லது சிறிது நேரம் கழித்து மீண்டும் முயலவும்.','மீண்டும் முயலவும்']
-};
-
 export async function openApp({doc,location,fetchImpl,timeout=4000,now=Date.now}) {
   const link=doc.querySelector('[data-main-entry]'), status=doc.getElementById('workspace-entry-status');
   if (!link || !status) return;
   const app=Object.hasOwn(PATHS,doc.body?.dataset.appEntry) ? doc.body.dataset.appEntry : 'workspace';
   const {main}=destinations(app,location.hash);
   link.href=main;
-  const code=app==='workspace' && /^#lang\/([^/]+)$/.exec(location.hash)?.[1];
-  const messages=Object.hasOwn(workspaceMessages,code)?workspaceMessages[code]:null;
-  if(messages){
-    doc.documentElement.lang=code;
-    const heading=doc.querySelector('main h1'),brand=doc.querySelector('main a.brand');
-    if(heading)heading.textContent=doc.title='Braintime '+messages[0];
-    if(brand)brand.href='/'+code.toLowerCase()+'/';
-    link.textContent=messages[1];
-  }
+  // Public pages link directly. Old Workspace bookmarks only forward safe
+  // menu or language fragments, even with a legacy server-choice query.
+  if (app==='workspace') {location.replace(main);return;}
   // Older chooser bookmarks still allow manual navigation to the requested app.
   const params=new URLSearchParams(location.search);
   if (params.has('choose')) return;
@@ -115,19 +99,18 @@ export async function openApp({doc,location,fetchImpl,timeout=4000,now=Date.now}
   const controller=new AbortController();
   const manual=()=>{controller.abort();status.textContent='';};
   link.addEventListener('click',manual,{once:true}); link.addEventListener('focusin',manual,{once:true});
-  status.textContent=messages?.[2]||'Connecting…';
+  status.textContent='Connecting…';
   try {
     const primary=await probeMain({fetchImpl,timeout,signal:controller.signal,now});
     if(controller.signal.aborted)return;
     if(primary){location.replace(main);return;}
     // A failed probe is local to this browser. Keep the app link usable even
     // when the status endpoint is unavailable or the device clock is wrong.
-    status.textContent=messages?.[3]||'Couldn’t connect. Check your connection or try again in a moment.';
-    link.textContent=messages?.[4]||'Try again';
+    status.textContent='Couldn’t connect. Check your connection or try again in a moment.';
+    link.textContent='Try again';
     if(doc.createElement){
       const note=doc.createElement('p'),check=doc.createElement('a');
-      const labels={'zh-TW':'檢查工作區狀態',ja:'接続状況を確認',ko:'연결 상태 확인',vi:'Kiểm tra kết nối',hi:'कनेक्शन जाँचें',id:'Periksa koneksi',ta:'இணைப்பைச் சரிபார்க்கவும்'};
-      check.textContent=Object.hasOwn(labels,code)?labels[code]:'Check Workspace status';
+      check.textContent='Check Workspace status';
       check.href='/status/';
       note.append(check);status.after(note);
     }

@@ -509,5 +509,14 @@
   "SCN phase maps and dorsal and ventral Bmal1 traces from mice entrained to short or long days.": "낮이 짧거나 긴 명암 주기에 적응한 생쥐의 시교차상핵 위상 지도와 등쪽·배쪽의 Bmal1 리듬 곡선.",
   "PER2 and Bmal1 bioluminescence traces from the choroid plexus and SCN, with more closely aligned peaks in the choroid plexus.": "맥락총과 시교차상핵의 PER2 및 Bmal1 생물발광 곡선. 맥락총에서는 부위별 정점 시각이 더 가깝습니다.",
   "Simulated collective circadian period across oscillator coupling strengths and spreads of individual periods.": "진동자 사이의 결합 강도와 개별 주기의 분산 정도에 따라 달라지는 집단 리듬의 주기를 모의실험으로 나타낸 그림.",
-  "Model potential curves and heat maps showing how the affective landscape changes with circadian phase.": "일주기 위상에 따라 정서 상태의 지형이 어떻게 변하는지 보여 주는 모형의 퍼텐셜 곡선과 열지도."
+  "Model potential curves and heat maps showing how the affective landscape changes with circadian phase.": "일주기 위상에 따라 정서 상태의 지형이 어떻게 변하는지 보여 주는 모형의 퍼텐셜 곡선과 열지도.",
+  "Culture techniques and protocols": "배양 기법과 실험 프로토콜",
+  "Plan circadian sampling, convert between ZT and clock time, or calculate dilutions and molarity.": "일주기 리듬 시료 채취 일정을 짜고, ZT와 시각을 서로 변환하거나 희석과 몰 농도를 계산할 수 있습니다.",
+  "Open calculator": "계산기 열기",
+  "Runs in your browser. No sign-in required.": "로그인 없이 브라우저에서 계산합니다.",
+  "SCN slice culture and luciferase recording": "시교차상핵(SCN) 절편 배양과 루시페라아제 발광 기록",
+  "Co-culture of the choroid plexus and SCN": "맥락얼기와 시교차상핵의 공동 배양",
+  "Bioluminescence imaging of tissue explants": "조직 절편의 생물 발광 이미징",
+  "Published protocol": "발표된 프로토콜",
+  "Research article": "연구 논문"
 }

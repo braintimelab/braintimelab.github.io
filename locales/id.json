@@ -509,5 +509,14 @@
   "SCN phase maps and dorsal and ventral Bmal1 traces from mice entrained to short or long days.": "Peta fase SCN dan kurva Bmal1 di bagian dorsal dan ventral pada mencit yang telah menyesuaikan ritmenya dengan siang pendek atau panjang.",
   "PER2 and Bmal1 bioluminescence traces from the choroid plexus and SCN, with more closely aligned peaks in the choroid plexus.": "Kurva bioluminesensi PER2 dan Bmal1 di pleksus koroid dan SCN. Puncak-puncak ritme di pleksus koroid lebih berdekatan waktunya.",
   "Simulated collective circadian period across oscillator coupling strengths and spreads of individual periods.": "Simulasi periode ritme sirkadian bersama untuk berbagai kekuatan kopling dan variasi periode masing-masing osilator.",
-  "Model potential curves and heat maps showing how the affective landscape changes with circadian phase.": "Kurva potensial dan peta panas dari model menunjukkan bagaimana pola kestabilan suasana hati berubah mengikuti fase sirkadian."
+  "Model potential curves and heat maps showing how the affective landscape changes with circadian phase.": "Kurva potensial dan peta panas dari model menunjukkan bagaimana pola kestabilan suasana hati berubah mengikuti fase sirkadian.",
+  "Culture techniques and protocols": "Teknik kultur dan protokol",
+  "Plan circadian sampling, convert between ZT and clock time, or calculate dilutions and molarity.": "Jadwalkan pengambilan sampel sirkadian, konversikan ZT dan waktu jam, atau hitung pengenceran dan molaritas.",
+  "Open calculator": "Buka kalkulator",
+  "Runs in your browser. No sign-in required.": "Berjalan di peramban tanpa perlu masuk.",
+  "SCN slice culture and luciferase recording": "Kultur irisan SCN dan perekaman sinyal lusiferase",
+  "Co-culture of the choroid plexus and SCN": "Kokultur pleksus koroid dan SCN",
+  "Bioluminescence imaging of tissue explants": "Pencitraan bioluminesensi eksplan jaringan",
+  "Published protocol": "Protokol terbitan",
+  "Research article": "Artikel penelitian"
 }

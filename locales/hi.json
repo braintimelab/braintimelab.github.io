@@ -509,5 +509,14 @@
   "SCN phase maps and dorsal and ventral Bmal1 traces from mice entrained to short or long days.": "छोटे या लंबे दिनों से तालमेल बिठा चुके चूहों में SCN के फ़ेज़ के मानचित्र और उसके पृष्ठीय व अधरीय हिस्सों में Bmal1 के वक्र।",
   "PER2 and Bmal1 bioluminescence traces from the choroid plexus and SCN, with more closely aligned peaks in the choroid plexus.": "कोरॉइड प्लेक्सस और SCN में PER2 और Bmal1 की जैवसंदीप्ति के वक्र। कोरॉइड प्लेक्सस में इन संकेतों के शिखरों के बीच समय का अंतर SCN की तुलना में कम है।",
   "Simulated collective circadian period across oscillator coupling strengths and spreads of individual periods.": "मॉडल में दोलकों के आपसी जुड़ाव की ताक़त और उनके चक्रों की अवधि में फैलाव बदलने पर सामूहिक सर्कैडियन चक्र की अवधि कैसे बदलती है।",
-  "Model potential curves and heat maps showing how the affective landscape changes with circadian phase.": "मॉडल के विभव वक्र और हीट मैप दिखाते हैं कि सर्कैडियन चक्र के अलग-अलग फ़ेज़ में मनोदशा के विभव की सतह कैसे बदलती है।"
+  "Model potential curves and heat maps showing how the affective landscape changes with circadian phase.": "मॉडल के विभव वक्र और हीट मैप दिखाते हैं कि सर्कैडियन चक्र के अलग-अलग फ़ेज़ में मनोदशा के विभव की सतह कैसे बदलती है।",
+  "Culture techniques and protocols": "संवर्धन तकनीकें और प्रोटोकॉल",
+  "Plan circadian sampling, convert between ZT and clock time, or calculate dilutions and molarity.": "सर्केडियन नमूनों का समय तय करें, ZT और घड़ी के समय को एक-दूसरे में बदलें या तनुकरण और मोलरता की गणना करें।",
+  "Open calculator": "कैलकुलेटर खोलें",
+  "Runs in your browser. No sign-in required.": "गणना ब्राउज़र में ही होती है। साइन इन की ज़रूरत नहीं है।",
+  "SCN slice culture and luciferase recording": "SCN स्लाइस का संवर्धन और लूसिफ़रेज़ संकेतों की रिकॉर्डिंग",
+  "Co-culture of the choroid plexus and SCN": "कोरॉइड प्लेक्सस और SCN का सह-संवर्धन",
+  "Bioluminescence imaging of tissue explants": "ऊतक एक्सप्लांट की जैवदीप्ति इमेजिंग",
+  "Published protocol": "प्रकाशित प्रोटोकॉल",
+  "Research article": "शोध लेख"
 }

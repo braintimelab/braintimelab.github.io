@@ -1,4 +1,4 @@
-import {probeMain} from './app-entry.mjs?v=6';
+import {probeMain} from './app-entry.mjs?v=7';
 
 // A failed browser check can also mean a local network problem. Never infer
 // that a member lost access, or move a session, from a failed request.

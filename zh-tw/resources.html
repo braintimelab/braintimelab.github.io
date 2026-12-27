@@ -9,6 +9,7 @@
 <link rel="icon" href="/assets/images/braintime-121x138.png">
 <link rel="stylesheet" href="/assets/site.css?v=compact-footer">
 <script src="/assets/site.js?v=languages" defer></script>
+<link rel="stylesheet" href="/assets/resources.css">
 <!-- language metadata -->
 <link rel="stylesheet" href="/assets/languages.css">
 <script src="/assets/languages.js" defer></script>
@@ -29,7 +30,7 @@
 <header class="site-header"><div class="header-inner">
 <a class="brand" href="/zh-tw/"><img src="/assets/images/braintime-121x138.png" alt="" width="48" height="55"><span>腦時間研究室<small>臺北醫學大學</small></span></a>
 <button class="menu-button" type="button" aria-expanded="false" aria-controls="navigation" data-menu-open-label="開啟主要導覽" data-menu-close-label="關閉主要導覽">選單 <span aria-hidden="true">☰</span></button>
-<nav id="navigation" class="site-nav" aria-label="主要導覽"><a href="/zh-tw/#research">研究主題</a><a href="/zh-tw/members.html">團隊成員</a><a href="/zh-tw/publications.html">研究成果</a><a href="/zh-tw/lectures.html">講座與課程</a><a href="/zh-tw/resources.html" aria-current="page">資源</a><a href="/zh-tw/join.html">加入研究室</a><a href="/internal/#lang/zh-TW" class="tools-link">工作區</a></nav>
+<nav id="navigation" class="site-nav" aria-label="主要導覽"><a href="/zh-tw/#research">研究主題</a><a href="/zh-tw/members.html">團隊成員</a><a href="/zh-tw/publications.html">研究成果</a><a href="/zh-tw/lectures.html">講座與課程</a><a href="/zh-tw/resources.html" aria-current="page">資源</a><a href="/zh-tw/join.html">加入研究室</a><a href="https://workspace.braintime.science/workspace/#lang/zh-TW" class="tools-link">工作區</a></nav>
 <!-- language picker -->
 <details class="language-picker">
 <summary aria-label="選擇語言" title="選擇語言">
@@ -47,17 +48,78 @@
 </ul>
 </details>
 <!-- /language picker --></div></header>
-<main id="main"><section class="page-heading wrap"><h1>資源</h1><p>研討會海報、軟體、3D 模型、研究設備與服務</p></section><div class="resources wrap"><section class="resource-section"><h2>研討會發表</h2><div class="resource-content"><h3><a href="/zh-tw/posters/">海報專區</a></h3><p>這裡收錄了研究室成員在各場研討會發表的海報。</p><ul><li><a href="/zh-tw/posters/sfn2026-truong/">Vuong Truong · 2026 年 SfN 海報</a></li><li><a href="/zh-tw/posters/sfn2026-byer/">Lily Byer · 2026 年 SfN 海報</a></li></ul></div></section><section class="resource-section"><h2><i><b>軟體與資料</b> 下載連結 <a href="https://github.com/JihwanMyung">GitHub</a> 和 <a href="https://sourceforge.net/u/jihwan/profile/">SourceForge</a></i></h2><div class="resource-content"><h3>影像與發光資料分析</h3><p>
+<main id="main" class="library">
+  <div class="page-heading wrap">
+    <h1>資源</h1>
+    <nav class="section-nav" aria-label="資源">
+      <a href="#culture">培養技術與實驗流程</a>
+      <a href="#software">軟體與資料</a>
+      <a href="#models">3D 模型</a>
+      <a href="#equipment">設備與服務</a>
+      <a href="#posters">研討會發表</a>
+    </nav>
+  </div>
+  <div class="resources wrap">
+    <section id="calculator" class="calculator-feature">
+      <div>
+        <h2>Braintime Calculator</h2>
+        <p>規劃晝夜節律採樣時間、換算授時因子時間（ZT）與時鐘時間，或計算稀釋比例與體積莫耳濃度。</p>
+        <a class="launch" href="/tools/calculator/" rel="noreferrer">開啟計算工具<span aria-hidden="true"> →</span></a>
+        <small>直接在瀏覽器中運算，無須登入。</small>
+      </div>
+      <svg class="rhythm" viewBox="0 0 348 126" aria-hidden="true" fill="none">
+        <defs><clipPath id="cycle"><rect x="6" y="1" width="336" height="100" rx="8"/></clippath></defs>
+        <g clip-path="url(#cycle)">
+          <path fill="#fff1c3" d="M6 1h168v100H6z"/>
+          <path fill="#223e60" d="M174 1h168v100H174z"/>
+          <path stroke="#fff" stroke-opacity=".45" stroke-dasharray="3 5" d="M6 51h336M258 8v88"/>
+          <path stroke="#b38836" stroke-opacity=".55" stroke-dasharray="3 5" d="M6 51h168M90 8v88"/>
+          <path d="M6 51C36 51 53 19 90 19S144 51 174 51" stroke="#24618e" stroke-width="3"/>
+          <path d="M174 51C204 51 221 83 258 83S312 51 342 51" stroke="#9fdbe8" stroke-width="3"/>
+          <g fill="#f9fcfe" stroke="#24618e" stroke-width="2.5"><circle cx="48" cy="35" r="4"/><circle cx="132" cy="35" r="4"/></g>
+          <g fill="#223e60" stroke="#a9e0eb" stroke-width="2.5"><circle cx="216" cy="67" r="4"/><circle cx="300" cy="67" r="4"/></g>
+          <circle cx="31" cy="79" r="6" fill="#c88919"/>
+          <path stroke="#ae7412" stroke-linecap="round" stroke-width="1.5" d="M31 69v-3m0 23v3m10-13h3m-23 0h-3m20-7 2-2M24 86l-2 2m16-2 2 2M24 72l-2-2"/>
+          <path fill="#fff0bc" d="M316 14a10 10 0 1 0 11 13 11 11 0 0 1-11-13"/>
+        </g>
+        <g fill="#395571" font-family="system-ui,sans-serif" font-size="12" font-weight="500">
+          <text x="6" y="120">ZT 0</text><text x="174" y="120" text-anchor="middle">ZT 12</text><text x="342" y="120" text-anchor="end">ZT 24</text>
+        </g>
+      </svg>
+    </section>
+    <section class="resource-section methods" id="culture">
+      <div>
+        <h2>培養技術與實驗流程</h2>
+        <img src="/assets/research/vitet-brain-slice.webp" alt="將小鼠胚胎的腦切片及單獨分離的第四腦室脈絡叢分別培養並進行影像紀錄。" width="900" height="235" decoding="async">
+      </div>
+      <ul class="method-links">
+        <li><a href="https://doi.org/10.3791/2439">
+          <strong>視交叉上核（SCN）切片培養與螢光素酶發光記錄</strong>
+          <small><span>已發表的實驗流程</span> · Savelyev et al. · JoVE, 2011</small>
+        </a></li>
+        <li><a href="https://doi.org/10.1038/s41467-018-03507-2">
+          <strong>脈絡叢與視交叉上核的共培養</strong>
+          <small><span>研究論文</span> · Myung et al. · Nature Communications, 2018</small>
+        </a></li>
+        <li><a href="https://doi.org/10.3390/s24186041">
+          <strong>離體組織的生物發光成像</strong>
+          <small><span>研究論文</span> · Myung · Sensors, 2024</small>
+        </a></li>
+      </ul>
+    </section>
+    <section id="software" class="resource-section"><h2>軟體與資料</h2><div class="resource-content"><p class="repo-links"><a href="https://github.com/JihwanMyung">GitHub</a> · <a href="https://sourceforge.net/u/jihwan/profile/">SourceForge</a></p><h3>影像與發光資料分析</h3><p>
                 ·   <a href="https://github.com/JihwanMyung/ImagingAnalysis">ImagingAnalysis</a> （適用於 Mathematica）
                 </p><h3>行為資料擷取</h3><p>
                 ·   <a href="https://github.com/JihwanMyung/LocoBox">LocoBox</a> （適用於 Python 和 Arduino） | <a href="https://www.mdpi.com/1424-8220/23/23/9469">研究論文</a> （附設計圖）
-                </p></div></section><section class="resource-section"><h2><i><b>3D 模型</b> （適用於 PLA 3D 列印）</i></h2><div class="resource-content"><p>
+                </p></div></section>
+    <section id="models" class="resource-section"><h2>3D 模型<small>（適用於 PLA 3D 列印）</small></h2><div class="resource-content"><p>
                 · 小鼠腦組織用的小型冷凍包埋模具 <a href="/assets/downloads/OCT_brain_holder.stl">STL</a> | <a href="/assets/downloads/OCTcase.png">PNG</a> （模型尺寸）<br/>
 </p><p>
                 · LumiCycle 32 遮光環（BIOFIL 35 mm 培養皿） <a href="/assets/downloads/BIOFIL_Ring.stl">STL</a> <br/>
 </p><p>
                 · LumiCycle 32 遮光環（Corning 35 mm 培養皿）  <a href="/assets/downloads/Corning_Ring.stl">STL</a> <br/>
-</p></div></section><section class="resource-section"><h2><i><b>設備與服務</b> </i></h2><div class="resource-content"><h3>行為實驗</h3><p>
+</p></div></section>
+    <section id="equipment" class="resource-section"><h2>設備與服務</h2><div class="resource-content"><h3>行為實驗</h3><p>
                 · LocoBox 活動量測系統（60 個通道、5 個工作站）
                 </p><p>
                 · 配備主動補償旋轉平台的影像量測系統，1 臺
@@ -81,7 +143,10 @@
                 · Original Prusa 3D 列印機，2 臺
                 </p><p>
                 · Flux Beamo 雷射切割機，1 臺
-                </p></div></section></div></main>
+                </p></div></section>
+    <section id="posters" class="resource-section"><h2>研討會發表</h2><div class="resource-content"><h3><a href="/zh-tw/posters/">海報專區</a></h3><p>這裡收錄了研究室成員在各場研討會發表的海報。</p><ul><li><a href="/zh-tw/posters/sfn2026-truong/">Vuong Truong · 2026 年 SfN 海報</a></li><li><a href="/zh-tw/posters/sfn2026-byer/">Lily Byer · 2026 年 SfN 海報</a></li></ul></div></section>
+  </div>
+</main>
 <footer class="site-footer"><div class="footer-main wrap">
   <div class="footer-lab"><a class="footer-brand" href="/zh-tw/">腦時間研究室</a><p>臺北醫學大學</p></div>
   <a class="footer-email" href="mailto:jihwan@tmu.edu.tw">jihwan@tmu.edu.tw</a>

@@ -9,6 +9,7 @@
 <link rel="icon" href="/assets/images/braintime-121x138.png">
 <link rel="stylesheet" href="/assets/site.css?v=compact-footer">
 <script src="/assets/site.js?v=languages" defer></script>
+<link rel="stylesheet" href="/assets/resources.css">
 <!-- language metadata -->
 <link rel="stylesheet" href="/assets/languages.css">
 <script src="/assets/languages.js" defer></script>
@@ -29,7 +30,7 @@
 <header class="site-header"><div class="header-inner">
 <a class="brand" href="/id/"><img src="/assets/images/braintime-121x138.png" alt="" width="48" height="55"><span>Braintime Lab<small>Taipei Medical University</small></span></a>
 <button class="menu-button" type="button" aria-expanded="false" aria-controls="navigation" data-menu-open-label="Buka menu utama" data-menu-close-label="Tutup menu utama">Menu <span aria-hidden="true">☰</span></button>
-<nav id="navigation" class="site-nav" aria-label="Navigasi utama"><a href="/id/#research">Proyek</a><a href="/id/members.html">Anggota</a><a href="/id/publications.html">Publikasi</a><a href="/id/lectures.html">Kuliah</a><a href="/id/resources.html" aria-current="page">Sumber daya</a><a href="/id/join.html">Mengapa bergabung?</a><a href="/internal/#lang/id" class="tools-link">Ruang kerja</a></nav>
+<nav id="navigation" class="site-nav" aria-label="Navigasi utama"><a href="/id/#research">Proyek</a><a href="/id/members.html">Anggota</a><a href="/id/publications.html">Publikasi</a><a href="/id/lectures.html">Kuliah</a><a href="/id/resources.html" aria-current="page">Sumber daya</a><a href="/id/join.html">Mengapa bergabung?</a><a href="https://workspace.braintime.science/workspace/#lang/id" class="tools-link">Ruang kerja</a></nav>
 <!-- language picker -->
 <details class="language-picker">
 <summary aria-label="Bahasa" title="Bahasa">
@@ -47,17 +48,78 @@
 </ul>
 </details>
 <!-- /language picker --></div></header>
-<main id="main"><section class="page-heading wrap"><h1>Sumber daya</h1><p>Poster konferensi, perangkat lunak, model 3D, peralatan, dan layanan</p></section><div class="resources wrap"><section class="resource-section"><h2>Poster</h2><div class="resource-content"><h3><a href="/id/posters/">Poster konferensi</a></h3><p>Lihat poster yang dipresentasikan tim Braintime Lab.</p><ul><li><a href="/id/posters/sfn2026-truong/">Vuong Truong · Poster SfN 2026</a></li><li><a href="/id/posters/sfn2026-byer/">Lily Byer · Poster SfN 2026</a></li></ul></div></section><section class="resource-section"><h2><i><b>Perangkat lunak dan data</b> tersedia di <a href="https://github.com/JihwanMyung">GitHub</a> dan <a href="https://sourceforge.net/u/jihwan/profile/">SourceForge</a>.</i></h2><div class="resource-content"><h3>Analisis data pencitraan dan luminometri</h3><p>
+<main id="main" class="library">
+  <div class="page-heading wrap">
+    <h1>Sumber daya</h1>
+    <nav class="section-nav" aria-label="Sumber daya">
+      <a href="#culture">Teknik kultur dan protokol</a>
+      <a href="#software">Perangkat lunak dan data</a>
+      <a href="#models">Model 3D</a>
+      <a href="#equipment">Peralatan dan layanan</a>
+      <a href="#posters">Poster</a>
+    </nav>
+  </div>
+  <div class="resources wrap">
+    <section id="calculator" class="calculator-feature">
+      <div>
+        <h2>Braintime Calculator</h2>
+        <p>Jadwalkan pengambilan sampel sirkadian, konversikan ZT dan waktu jam, atau hitung pengenceran dan molaritas.</p>
+        <a class="launch" href="/tools/calculator/" rel="noreferrer">Buka kalkulator<span aria-hidden="true"> →</span></a>
+        <small>Berjalan di peramban tanpa perlu masuk.</small>
+      </div>
+      <svg class="rhythm" viewBox="0 0 348 126" aria-hidden="true" fill="none">
+        <defs><clipPath id="cycle"><rect x="6" y="1" width="336" height="100" rx="8"/></clippath></defs>
+        <g clip-path="url(#cycle)">
+          <path fill="#fff1c3" d="M6 1h168v100H6z"/>
+          <path fill="#223e60" d="M174 1h168v100H174z"/>
+          <path stroke="#fff" stroke-opacity=".45" stroke-dasharray="3 5" d="M6 51h336M258 8v88"/>
+          <path stroke="#b38836" stroke-opacity=".55" stroke-dasharray="3 5" d="M6 51h168M90 8v88"/>
+          <path d="M6 51C36 51 53 19 90 19S144 51 174 51" stroke="#24618e" stroke-width="3"/>
+          <path d="M174 51C204 51 221 83 258 83S312 51 342 51" stroke="#9fdbe8" stroke-width="3"/>
+          <g fill="#f9fcfe" stroke="#24618e" stroke-width="2.5"><circle cx="48" cy="35" r="4"/><circle cx="132" cy="35" r="4"/></g>
+          <g fill="#223e60" stroke="#a9e0eb" stroke-width="2.5"><circle cx="216" cy="67" r="4"/><circle cx="300" cy="67" r="4"/></g>
+          <circle cx="31" cy="79" r="6" fill="#c88919"/>
+          <path stroke="#ae7412" stroke-linecap="round" stroke-width="1.5" d="M31 69v-3m0 23v3m10-13h3m-23 0h-3m20-7 2-2M24 86l-2 2m16-2 2 2M24 72l-2-2"/>
+          <path fill="#fff0bc" d="M316 14a10 10 0 1 0 11 13 11 11 0 0 1-11-13"/>
+        </g>
+        <g fill="#395571" font-family="system-ui,sans-serif" font-size="12" font-weight="500">
+          <text x="6" y="120">ZT 0</text><text x="174" y="120" text-anchor="middle">ZT 12</text><text x="342" y="120" text-anchor="end">ZT 24</text>
+        </g>
+      </svg>
+    </section>
+    <section class="resource-section methods" id="culture">
+      <div>
+        <h2>Teknik kultur dan protokol</h2>
+        <img src="/assets/research/vitet-brain-slice.webp" alt="Pencitraan dua jenis kultur jaringan dari embrio mencit, yaitu irisan otak dan pleksus koroid yang dipisahkan dari ventrikel keempat." width="900" height="235" decoding="async">
+      </div>
+      <ul class="method-links">
+        <li><a href="https://doi.org/10.3791/2439">
+          <strong>Kultur irisan SCN dan perekaman sinyal lusiferase</strong>
+          <small><span>Protokol terbitan</span> · Savelyev et al. · JoVE, 2011</small>
+        </a></li>
+        <li><a href="https://doi.org/10.1038/s41467-018-03507-2">
+          <strong>Kokultur pleksus koroid dan SCN</strong>
+          <small><span>Artikel penelitian</span> · Myung et al. · Nature Communications, 2018</small>
+        </a></li>
+        <li><a href="https://doi.org/10.3390/s24186041">
+          <strong>Pencitraan bioluminesensi eksplan jaringan</strong>
+          <small><span>Artikel penelitian</span> · Myung · Sensors, 2024</small>
+        </a></li>
+      </ul>
+    </section>
+    <section id="software" class="resource-section"><h2>Perangkat lunak dan data</h2><div class="resource-content"><p class="repo-links"><a href="https://github.com/JihwanMyung">GitHub</a> · <a href="https://sourceforge.net/u/jihwan/profile/">SourceForge</a></p><h3>Analisis data pencitraan dan luminometri</h3><p>
                 ·   <a href="https://github.com/JihwanMyung/ImagingAnalysis">ImagingAnalysis</a> untuk Mathematica
                 </p><h3>Pengumpulan data perilaku</h3><p>
                 ·   <a href="https://github.com/JihwanMyung/LocoBox">LocoBox</a> untuk Python dan Arduino | <a href="https://www.mdpi.com/1424-8220/23/23/9469">Publikasi</a> (termasuk gambar rancangan)
-                </p></div></section><section class="resource-section"><h2><i><b>Model 3D</b> untuk dicetak dengan bahan PLA</i></h2><div class="resource-content"><p>
+                </p></div></section>
+    <section id="models" class="resource-section"><h2>Model 3D<small>untuk dicetak dengan bahan PLA</small></h2><div class="resource-content"><p>
                 · Cetakan kecil untuk pembekuan jaringan otak mencit <a href="/assets/downloads/OCT_brain_holder.stl">STL</a> | <a href="/assets/downloads/OCTcase.png">PNG</a> (dimensi model)<br/>
 </p><p>
                 · Cincin penahan cahaya untuk LumiCycle 32 (cawan BIOFIL 35 mm) <a href="/assets/downloads/BIOFIL_Ring.stl">STL</a> <br/>
 </p><p>
                 · Cincin penahan cahaya untuk LumiCycle 32 (cawan Corning 35 mm)  <a href="/assets/downloads/Corning_Ring.stl">STL</a> <br/>
-</p></div></section><section class="resource-section"><h2><i><b>Peralatan dan layanan</b> yang tersedia di laboratorium</i></h2><div class="resource-content"><h3>Uji perilaku</h3><p>
+</p></div></section>
+    <section id="equipment" class="resource-section"><h2>Peralatan dan layanan</h2><div class="resource-content"><h3>Uji perilaku</h3><p>
                 · Pengukuran aktivitas dengan LocoBox, 60 kanal di 5 stasiun
                 </p><p>
                 · Pengukuran berbasis video dengan meja putar yang dilengkapi sistem kompensasi aktif, 1 unit
@@ -81,7 +143,10 @@
                 · Printer 3D Original Prusa, 2 unit
                 </p><p>
                 · Mesin pemotong laser Flux Beamo, 1 unit
-                </p></div></section></div></main>
+                </p></div></section>
+    <section id="posters" class="resource-section"><h2>Poster</h2><div class="resource-content"><h3><a href="/id/posters/">Poster konferensi</a></h3><p>Lihat poster yang dipresentasikan tim Braintime Lab.</p><ul><li><a href="/id/posters/sfn2026-truong/">Vuong Truong · Poster SfN 2026</a></li><li><a href="/id/posters/sfn2026-byer/">Lily Byer · Poster SfN 2026</a></li></ul></div></section>
+  </div>
+</main>
 <footer class="site-footer"><div class="footer-main wrap">
   <div class="footer-lab"><a class="footer-brand" href="/id/">Braintime Lab</a><p>Taipei Medical University</p></div>
   <a class="footer-email" href="mailto:jihwan@tmu.edu.tw">jihwan@tmu.edu.tw</a>

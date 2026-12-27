@@ -9,6 +9,7 @@
 <link rel="icon" href="/assets/images/braintime-121x138.png">
 <link rel="stylesheet" href="/assets/site.css?v=compact-footer">
 <script src="/assets/site.js?v=languages" defer></script>
+<link rel="stylesheet" href="/assets/resources.css">
 <!-- language metadata -->
 <link rel="stylesheet" href="/assets/languages.css">
 <script src="/assets/languages.js" defer></script>
@@ -29,7 +30,7 @@
 <header class="site-header"><div class="header-inner">
 <a class="brand" href="/ta/"><img src="/assets/images/braintime-121x138.png" alt="" width="48" height="55"><span>Braintime Lab<small>Taipei Medical University</small></span></a>
 <button class="menu-button" type="button" aria-expanded="false" aria-controls="navigation" data-menu-open-label="முதன்மைப் பட்டியைத் திற" data-menu-close-label="முதன்மைப் பட்டியை மூடு">பட்டி <span aria-hidden="true">☰</span></button>
-<nav id="navigation" class="site-nav" aria-label="முதன்மைப் பட்டி"><a href="/ta/#research">திட்டங்கள்</a><a href="/ta/members.html">உறுப்பினர்கள்</a><a href="/ta/publications.html">வெளியீடுகள்</a><a href="/ta/lectures.html">விரிவுரைகள்</a><a href="/ta/resources.html" aria-current="page">வளங்கள்</a><a href="/ta/join.html">ஏன் சேர வேண்டும்?</a><a href="/internal/#lang/ta" class="tools-link">பணியிடம்</a></nav>
+<nav id="navigation" class="site-nav" aria-label="முதன்மைப் பட்டி"><a href="/ta/#research">திட்டங்கள்</a><a href="/ta/members.html">உறுப்பினர்கள்</a><a href="/ta/publications.html">வெளியீடுகள்</a><a href="/ta/lectures.html">விரிவுரைகள்</a><a href="/ta/resources.html" aria-current="page">வளங்கள்</a><a href="/ta/join.html">ஏன் சேர வேண்டும்?</a><a href="https://workspace.braintime.science/workspace/#lang/ta" class="tools-link">பணியிடம்</a></nav>
 <!-- language picker -->
 <details class="language-picker">
 <summary aria-label="மொழி" title="மொழி">
@@ -47,17 +48,78 @@
 </ul>
 </details>
 <!-- /language picker --></div></header>
-<main id="main"><section class="page-heading wrap"><h1>வளங்கள்</h1><p>மாநாட்டுச் சுவரொட்டிகள், மென்பொருள், 3D மாதிரிகள், கருவிகள் மற்றும் சேவைகள்</p></section><div class="resources wrap"><section class="resource-section"><h2>சுவரொட்டிகள்</h2><div class="resource-content"><h3><a href="/ta/posters/">மாநாட்டுச் சுவரொட்டிகள்</a></h3><p>Braintime Lab ஆய்வுச் சுவரொட்டிகளைப் பாருங்கள்.</p><ul><li><a href="/ta/posters/sfn2026-truong/">Vuong Truong · SfN 2026 சுவரொட்டி</a></li><li><a href="/ta/posters/sfn2026-byer/">Lily Byer · SfN 2026 சுவரொட்டி</a></li></ul></div></section><section class="resource-section"><h2><i><b>மென்பொருளும் தரவுகளும்</b> கிடைக்கும் இணையதளங்கள் <a href="https://github.com/JihwanMyung">GitHub</a> மற்றும் <a href="https://sourceforge.net/u/jihwan/profile/">SourceForge</a>.</i></h2><div class="resource-content"><h3>படங்கள் மற்றும் ஒளியளவீட்டுத் தரவுகளின் பகுப்பாய்வு</h3><p>
+<main id="main" class="library">
+  <div class="page-heading wrap">
+    <h1>வளங்கள்</h1>
+    <nav class="section-nav" aria-label="வளங்கள்">
+      <a href="#culture">திசு வளர்ப்பு நுட்பங்களும் செய்முறைகளும்</a>
+      <a href="#software">மென்பொருளும் தரவுகளும்</a>
+      <a href="#models">3D மாதிரிகள்</a>
+      <a href="#equipment">ஆய்வகத்தில் கிடைக்கும் கருவிகளும்</a>
+      <a href="#posters">சுவரொட்டிகள்</a>
+    </nav>
+  </div>
+  <div class="resources wrap">
+    <section id="calculator" class="calculator-feature">
+      <div>
+        <h2>Braintime Calculator</h2>
+        <p>நாள்சுழற்சிக்கு ஏற்ப மாதிரி எடுக்கும் நேரத்தைத் திட்டமிடலாம், ZT நேரத்தையும் கடிகார நேரத்தையும் ஒன்றிலிருந்து மற்றொன்றுக்கு மாற்றலாம். நீர்த்தலையும் மோலார் செறிவையும் கணக்கிடலாம்.</p>
+        <a class="launch" href="/tools/calculator/" rel="noreferrer">கணிப்பானைத் திறக்கவும்<span aria-hidden="true"> →</span></a>
+        <small>உலாவியிலேயே இயங்கும். உள்நுழையத் தேவையில்லை.</small>
+      </div>
+      <svg class="rhythm" viewBox="0 0 348 126" aria-hidden="true" fill="none">
+        <defs><clipPath id="cycle"><rect x="6" y="1" width="336" height="100" rx="8"/></clippath></defs>
+        <g clip-path="url(#cycle)">
+          <path fill="#fff1c3" d="M6 1h168v100H6z"/>
+          <path fill="#223e60" d="M174 1h168v100H174z"/>
+          <path stroke="#fff" stroke-opacity=".45" stroke-dasharray="3 5" d="M6 51h336M258 8v88"/>
+          <path stroke="#b38836" stroke-opacity=".55" stroke-dasharray="3 5" d="M6 51h168M90 8v88"/>
+          <path d="M6 51C36 51 53 19 90 19S144 51 174 51" stroke="#24618e" stroke-width="3"/>
+          <path d="M174 51C204 51 221 83 258 83S312 51 342 51" stroke="#9fdbe8" stroke-width="3"/>
+          <g fill="#f9fcfe" stroke="#24618e" stroke-width="2.5"><circle cx="48" cy="35" r="4"/><circle cx="132" cy="35" r="4"/></g>
+          <g fill="#223e60" stroke="#a9e0eb" stroke-width="2.5"><circle cx="216" cy="67" r="4"/><circle cx="300" cy="67" r="4"/></g>
+          <circle cx="31" cy="79" r="6" fill="#c88919"/>
+          <path stroke="#ae7412" stroke-linecap="round" stroke-width="1.5" d="M31 69v-3m0 23v3m10-13h3m-23 0h-3m20-7 2-2M24 86l-2 2m16-2 2 2M24 72l-2-2"/>
+          <path fill="#fff0bc" d="M316 14a10 10 0 1 0 11 13 11 11 0 0 1-11-13"/>
+        </g>
+        <g fill="#395571" font-family="system-ui,sans-serif" font-size="12" font-weight="500">
+          <text x="6" y="120">ZT 0</text><text x="174" y="120" text-anchor="middle">ZT 12</text><text x="342" y="120" text-anchor="end">ZT 24</text>
+        </g>
+      </svg>
+    </section>
+    <section class="resource-section methods" id="culture">
+      <div>
+        <h2>திசு வளர்ப்பு நுட்பங்களும் செய்முறைகளும்</h2>
+        <img src="/assets/research/vitet-brain-slice.webp" alt="சுண்டெலிக் கருவின் மூளைத் துண்டுகளையும் நான்காவது வென்ட்ரிக்கிளிலிருந்து பிரித்தெடுத்த கோராய்டு பிளெக்சஸ் திசுவையும் ஆய்வகத்தில் வளர்த்துப் படமெடுக்கிறோம்." width="900" height="235" decoding="async">
+      </div>
+      <ul class="method-links">
+        <li><a href="https://doi.org/10.3791/2439">
+          <strong>SCN திசுத் துண்டு வளர்ப்பும் லூசிஃபரேஸ் ஒளிப்பதிவும்</strong>
+          <small><span>வெளியிடப்பட்ட செய்முறை</span> · Savelyev et al. · JoVE, 2011</small>
+        </a></li>
+        <li><a href="https://doi.org/10.1038/s41467-018-03507-2">
+          <strong>கோராய்டு பிளெக்சஸ் மற்றும் SCN இணை வளர்ப்பு</strong>
+          <small><span>ஆய்வுக் கட்டுரை</span> · Myung et al. · Nature Communications, 2018</small>
+        </a></li>
+        <li><a href="https://doi.org/10.3390/s24186041">
+          <strong>வளர்க்கப்பட்ட திசுத் துண்டுகளின் உயிரொளிப் படமெடுப்பு</strong>
+          <small><span>ஆய்வுக் கட்டுரை</span> · Myung · Sensors, 2024</small>
+        </a></li>
+      </ul>
+    </section>
+    <section id="software" class="resource-section"><h2>மென்பொருளும் தரவுகளும்</h2><div class="resource-content"><p class="repo-links"><a href="https://github.com/JihwanMyung">GitHub</a> · <a href="https://sourceforge.net/u/jihwan/profile/">SourceForge</a></p><h3>படங்கள் மற்றும் ஒளியளவீட்டுத் தரவுகளின் பகுப்பாய்வு</h3><p>
                 ·   <a href="https://github.com/JihwanMyung/ImagingAnalysis">ImagingAnalysis</a> (Mathematica-வுக்கு)
                 </p><h3>நடத்தைத் தரவு சேகரிப்பு</h3><p>
                 ·   <a href="https://github.com/JihwanMyung/LocoBox">LocoBox</a> (Python மற்றும் Arduino-வுக்கு) | <a href="https://www.mdpi.com/1424-8220/23/23/9469">ஆய்வுக் கட்டுரை</a> (வடிவமைப்பு வரைபடங்களுடன்)
-                </p></div></section><section class="resource-section"><h2><i><b>3D மாதிரிகள்</b> (PLA கொண்டு அச்சிட)</i></h2><div class="resource-content"><p>
+                </p></div></section>
+    <section id="models" class="resource-section"><h2>3D மாதிரிகள்<small>(PLA கொண்டு அச்சிட)</small></h2><div class="resource-content"><p>
                 · சுண்டெலி மூளைத் திசுவை உறைய வைப்பதற்கான சிறிய அச்சு <a href="/assets/downloads/OCT_brain_holder.stl">STL</a> | <a href="/assets/downloads/OCTcase.png">PNG</a> (மாதிரி அளவுகள்)<br/>
 </p><p>
                 · LumiCycle 32 ஒளித்தடுப்பு வளையங்கள் (BIOFIL 35 மிமீ தட்டு) <a href="/assets/downloads/BIOFIL_Ring.stl">STL</a> <br/>
 </p><p>
                 · LumiCycle 32 ஒளித்தடுப்பு வளையங்கள் (Corning 35 மிமீ தட்டு)  <a href="/assets/downloads/Corning_Ring.stl">STL</a> <br/>
-</p></div></section><section class="resource-section"><h2><i><b>ஆய்வகத்தில் கிடைக்கும் கருவிகளும்</b> சேவைகளும்</i></h2><div class="resource-content"><h3>நடத்தைச் சோதனைகள்</h3><p>
+</p></div></section>
+    <section id="equipment" class="resource-section"><h2>ஆய்வகத்தில் கிடைக்கும் கருவிகளும்</h2><div class="resource-content"><h3>நடத்தைச் சோதனைகள்</h3><p>
                 · LocoBox மூலம் உடல் அசைவுகளை அளவிடுதல், 60 தடங்கள், 5 நிலையங்கள்
                 </p><p>
                 · இயக்கத்தை ஈடுசெய்யும் சுழல் மேடையில் காணொளி வழி அளவீடு, 1 கருவி
@@ -81,7 +143,10 @@
                 · Original Prusa 3D அச்சிடல், 2 கருவிகள்
                 </p><p>
                 · Flux Beamo லேசர் வெட்டுதல், 1 கருவி
-                </p></div></section></div></main>
+                </p></div></section>
+    <section id="posters" class="resource-section"><h2>சுவரொட்டிகள்</h2><div class="resource-content"><h3><a href="/ta/posters/">மாநாட்டுச் சுவரொட்டிகள்</a></h3><p>Braintime Lab ஆய்வுச் சுவரொட்டிகளைப் பாருங்கள்.</p><ul><li><a href="/ta/posters/sfn2026-truong/">Vuong Truong · SfN 2026 சுவரொட்டி</a></li><li><a href="/ta/posters/sfn2026-byer/">Lily Byer · SfN 2026 சுவரொட்டி</a></li></ul></div></section>
+  </div>
+</main>
 <footer class="site-footer"><div class="footer-main wrap">
   <div class="footer-lab"><a class="footer-brand" href="/ta/">Braintime Lab</a><p>Taipei Medical University</p></div>
   <a class="footer-email" href="mailto:jihwan@tmu.edu.tw">jihwan@tmu.edu.tw</a>

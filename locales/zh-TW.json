@@ -511,5 +511,14 @@
   "SCN phase maps and dorsal and ventral Bmal1 traces from mice entrained to short or long days.": "短日照與長日照條件下，小鼠視交叉上核的相位分布圖，以及背側與腹側的 Bmal1 節律曲線。",
   "PER2 and Bmal1 bioluminescence traces from the choroid plexus and SCN, with more closely aligned peaks in the choroid plexus.": "脈絡叢與視交叉上核的 PER2 和 Bmal1 生物發光曲線。脈絡叢各處的高峰時間較接近。",
   "Simulated collective circadian period across oscillator coupling strengths and spreads of individual periods.": "不同的振盪器耦合強度和個別週期分散程度下，模擬得到的整體晝夜週期。",
-  "Model potential curves and heat maps showing how the affective landscape changes with circadian phase.": "模型的位能曲線與熱圖，呈現情緒地形如何隨晝夜節律的相位而變化。"
+  "Model potential curves and heat maps showing how the affective landscape changes with circadian phase.": "模型的位能曲線與熱圖，呈現情緒地形如何隨晝夜節律的相位而變化。",
+  "Culture techniques and protocols": "培養技術與實驗流程",
+  "Plan circadian sampling, convert between ZT and clock time, or calculate dilutions and molarity.": "規劃晝夜節律採樣時間、換算授時因子時間（ZT）與時鐘時間，或計算稀釋比例與體積莫耳濃度。",
+  "Open calculator": "開啟計算工具",
+  "Runs in your browser. No sign-in required.": "直接在瀏覽器中運算，無須登入。",
+  "SCN slice culture and luciferase recording": "視交叉上核（SCN）切片培養與螢光素酶發光記錄",
+  "Co-culture of the choroid plexus and SCN": "脈絡叢與視交叉上核的共培養",
+  "Bioluminescence imaging of tissue explants": "離體組織的生物發光成像",
+  "Published protocol": "已發表的實驗流程",
+  "Research article": "研究論文"
 }

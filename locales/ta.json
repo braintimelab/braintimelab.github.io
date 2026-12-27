@@ -509,5 +509,14 @@
   "SCN phase maps and dorsal and ventral Bmal1 traces from mice entrained to short or long days.": "குறுகிய அல்லது நீண்ட பகலுக்கேற்பச் சுழற்சி ஒத்திசைந்த சுண்டெலிகளில் SCN கட்ட வரைபடங்களும் முதுகுப்புற, வயிற்றுப்புற Bmal1 பதிவுகளும்.",
   "PER2 and Bmal1 bioluminescence traces from the choroid plexus and SCN, with more closely aligned peaks in the choroid plexus.": "கோராய்டு பிளெக்சஸ் மற்றும் SCN-இன் PER2, Bmal1 உயிரொளிப் பதிவுகள். SCN-ஐவிடக் கோராய்டு பிளெக்சஸில் உச்சங்கள் நிகழும் நேரங்களில் வேறுபாடு குறைவாக உள்ளது.",
   "Simulated collective circadian period across oscillator coupling strengths and spreads of individual periods.": "அலைவிகளின் இணைப்பு வலிமையும் அவற்றின் தனித்தனி சுழற்சிக்காலங்களின் பரவலும் மாறும்போது ஒட்டுமொத்த நாள்சுழற்சியின் கால அளவு எப்படி மாறுகிறது என்பதைக் காட்டும் கணினி மாதிரி.",
-  "Model potential curves and heat maps showing how the affective landscape changes with circadian phase.": "நாள்சுழற்சியின் வெவ்வேறு கட்டங்களில் மனநிலைக்கான ஆற்றல் பரப்பு எப்படி மாறுகிறது என்பதைக் காட்டும் நிலை ஆற்றல் வளைவுகளும் வெப்ப வரைபடங்களும்."
+  "Model potential curves and heat maps showing how the affective landscape changes with circadian phase.": "நாள்சுழற்சியின் வெவ்வேறு கட்டங்களில் மனநிலைக்கான ஆற்றல் பரப்பு எப்படி மாறுகிறது என்பதைக் காட்டும் நிலை ஆற்றல் வளைவுகளும் வெப்ப வரைபடங்களும்.",
+  "Culture techniques and protocols": "திசு வளர்ப்பு நுட்பங்களும் செய்முறைகளும்",
+  "Plan circadian sampling, convert between ZT and clock time, or calculate dilutions and molarity.": "நாள்சுழற்சிக்கு ஏற்ப மாதிரி எடுக்கும் நேரத்தைத் திட்டமிடலாம், ZT நேரத்தையும் கடிகார நேரத்தையும் ஒன்றிலிருந்து மற்றொன்றுக்கு மாற்றலாம். நீர்த்தலையும் மோலார் செறிவையும் கணக்கிடலாம்.",
+  "Open calculator": "கணிப்பானைத் திறக்கவும்",
+  "Runs in your browser. No sign-in required.": "உலாவியிலேயே இயங்கும். உள்நுழையத் தேவையில்லை.",
+  "SCN slice culture and luciferase recording": "SCN திசுத் துண்டு வளர்ப்பும் லூசிஃபரேஸ் ஒளிப்பதிவும்",
+  "Co-culture of the choroid plexus and SCN": "கோராய்டு பிளெக்சஸ் மற்றும் SCN இணை வளர்ப்பு",
+  "Bioluminescence imaging of tissue explants": "வளர்க்கப்பட்ட திசுத் துண்டுகளின் உயிரொளிப் படமெடுப்பு",
+  "Published protocol": "வெளியிடப்பட்ட செய்முறை",
+  "Research article": "ஆய்வுக் கட்டுரை"
 }

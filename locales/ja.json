@@ -511,5 +511,14 @@
   "SCN phase maps and dorsal and ventral Bmal1 traces from mice entrained to short or long days.": "短日と長日の条件に同調させたマウスのSCNの位相マップと、背側および腹側のBmal1生物発光の時系列。",
   "PER2 and Bmal1 bioluminescence traces from the choroid plexus and SCN, with more closely aligned peaks in the choroid plexus.": "脈絡叢とSCNのPER2およびBmal1生物発光の時系列。脈絡叢のほうがピーク時刻がよくそろっています。",
   "Simulated collective circadian period across oscillator coupling strengths and spreads of individual periods.": "振動子どうしの結合の強さと個々の周期のばらつきを変えたときの、集団全体の概日周期のシミュレーション。",
-  "Model potential curves and heat maps showing how the affective landscape changes with circadian phase.": "気分の状態を表すポテンシャル地形が概日位相によってどう変わるかを示す曲線とヒートマップ。"
+  "Model potential curves and heat maps showing how the affective landscape changes with circadian phase.": "気分の状態を表すポテンシャル地形が概日位相によってどう変わるかを示す曲線とヒートマップ。",
+  "Culture techniques and protocols": "培養技術と実験プロトコル",
+  "Plan circadian sampling, convert between ZT and clock time, or calculate dilutions and molarity.": "概日リズムのサンプリング計画、ZT と時刻の換算、希釈やモル濃度の計算ができます。",
+  "Open calculator": "計算ツールを開く",
+  "Runs in your browser. No sign-in required.": "ブラウザー上で計算できます。ログインは不要です。",
+  "SCN slice culture and luciferase recording": "視交叉上核（SCN）のスライス培養とルシフェラーゼ発光記録",
+  "Co-culture of the choroid plexus and SCN": "脈絡叢と視交叉上核の共培養",
+  "Bioluminescence imaging of tissue explants": "組織片の生物発光イメージング",
+  "Published protocol": "公開プロトコル",
+  "Research article": "研究論文"
 }

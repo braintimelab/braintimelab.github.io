@@ -9,6 +9,7 @@
 <link rel="icon" href="/assets/images/braintime-121x138.png">
 <link rel="stylesheet" href="/assets/site.css?v=compact-footer">
 <script src="/assets/site.js?v=languages" defer></script>
+<link rel="stylesheet" href="/assets/resources.css">
 <!-- language metadata -->
 <link rel="stylesheet" href="/assets/languages.css">
 <script src="/assets/languages.js" defer></script>
@@ -29,7 +30,7 @@
 <header class="site-header"><div class="header-inner">
 <a class="brand" href="/ja/"><img src="/assets/images/braintime-121x138.png" alt="" width="48" height="55"><span>ブレインタイム研究室<small>台北医学大学</small></span></a>
 <button class="menu-button" type="button" aria-expanded="false" aria-controls="navigation" data-menu-open-label="メインメニューを開く" data-menu-close-label="メインメニューを閉じる">メニュー <span aria-hidden="true">☰</span></button>
-<nav id="navigation" class="site-nav" aria-label="メインメニュー"><a href="/ja/#research">研究</a><a href="/ja/members.html">メンバー</a><a href="/ja/publications.html">研究業績</a><a href="/ja/lectures.html">講義・セミナー</a><a href="/ja/resources.html" aria-current="page">資料</a><a href="/ja/join.html">研究室案内</a><a href="/internal/#lang/ja" class="tools-link">ワークスペース</a></nav>
+<nav id="navigation" class="site-nav" aria-label="メインメニュー"><a href="/ja/#research">研究</a><a href="/ja/members.html">メンバー</a><a href="/ja/publications.html">研究業績</a><a href="/ja/lectures.html">講義・セミナー</a><a href="/ja/resources.html" aria-current="page">資料</a><a href="/ja/join.html">研究室案内</a><a href="https://workspace.braintime.science/workspace/#lang/ja" class="tools-link">ワークスペース</a></nav>
 <!-- language picker -->
 <details class="language-picker">
 <summary aria-label="言語を選択" title="言語を選択">
@@ -47,17 +48,78 @@
 </ul>
 </details>
 <!-- /language picker --></div></header>
-<main id="main"><section class="page-heading wrap"><h1>資料</h1><p>学会発表ポスター、ソフトウェア、3Dモデル、研究機器・サービス</p></section><div class="resources wrap"><section class="resource-section"><h2>学会発表</h2><div class="resource-content"><h3><a href="/ja/posters/">ポスター一覧</a></h3><p>研究室メンバーの学会発表ポスターを掲載しています。</p><ul><li><a href="/ja/posters/sfn2026-truong/">Vuong Truong（SfN 2026 ポスター）</a></li><li><a href="/ja/posters/sfn2026-byer/">Lily Byer（SfN 2026 ポスター）</a></li></ul></div></section><section class="resource-section"><h2><i><b>ソフトウェア・データ</b> 配布先 <a href="https://github.com/JihwanMyung">GitHub</a> と <a href="https://sourceforge.net/u/jihwan/profile/">SourceForge</a></i></h2><div class="resource-content"><h3>画像・発光測定データの解析</h3><p>
+<main id="main" class="library">
+  <div class="page-heading wrap">
+    <h1>資料</h1>
+    <nav class="section-nav" aria-label="資料">
+      <a href="#culture">培養技術と実験プロトコル</a>
+      <a href="#software">ソフトウェア・データ</a>
+      <a href="#models">3Dモデル</a>
+      <a href="#equipment">研究機器・サービス</a>
+      <a href="#posters">学会発表</a>
+    </nav>
+  </div>
+  <div class="resources wrap">
+    <section id="calculator" class="calculator-feature">
+      <div>
+        <h2>Braintime Calculator</h2>
+        <p>概日リズムのサンプリング計画、ZT と時刻の換算、希釈やモル濃度の計算ができます。</p>
+        <a class="launch" href="/tools/calculator/" rel="noreferrer">計算ツールを開く<span aria-hidden="true"> →</span></a>
+        <small>ブラウザー上で計算できます。ログインは不要です。</small>
+      </div>
+      <svg class="rhythm" viewBox="0 0 348 126" aria-hidden="true" fill="none">
+        <defs><clipPath id="cycle"><rect x="6" y="1" width="336" height="100" rx="8"/></clippath></defs>
+        <g clip-path="url(#cycle)">
+          <path fill="#fff1c3" d="M6 1h168v100H6z"/>
+          <path fill="#223e60" d="M174 1h168v100H174z"/>
+          <path stroke="#fff" stroke-opacity=".45" stroke-dasharray="3 5" d="M6 51h336M258 8v88"/>
+          <path stroke="#b38836" stroke-opacity=".55" stroke-dasharray="3 5" d="M6 51h168M90 8v88"/>
+          <path d="M6 51C36 51 53 19 90 19S144 51 174 51" stroke="#24618e" stroke-width="3"/>
+          <path d="M174 51C204 51 221 83 258 83S312 51 342 51" stroke="#9fdbe8" stroke-width="3"/>
+          <g fill="#f9fcfe" stroke="#24618e" stroke-width="2.5"><circle cx="48" cy="35" r="4"/><circle cx="132" cy="35" r="4"/></g>
+          <g fill="#223e60" stroke="#a9e0eb" stroke-width="2.5"><circle cx="216" cy="67" r="4"/><circle cx="300" cy="67" r="4"/></g>
+          <circle cx="31" cy="79" r="6" fill="#c88919"/>
+          <path stroke="#ae7412" stroke-linecap="round" stroke-width="1.5" d="M31 69v-3m0 23v3m10-13h3m-23 0h-3m20-7 2-2M24 86l-2 2m16-2 2 2M24 72l-2-2"/>
+          <path fill="#fff0bc" d="M316 14a10 10 0 1 0 11 13 11 11 0 0 1-11-13"/>
+        </g>
+        <g fill="#395571" font-family="system-ui,sans-serif" font-size="12" font-weight="500">
+          <text x="6" y="120">ZT 0</text><text x="174" y="120" text-anchor="middle">ZT 12</text><text x="342" y="120" text-anchor="end">ZT 24</text>
+        </g>
+      </svg>
+    </section>
+    <section class="resource-section methods" id="culture">
+      <div>
+        <h2>培養技術と実験プロトコル</h2>
+        <img src="/assets/research/vitet-brain-slice.webp" alt="マウス胎仔の脳切片と、単離した第四脳室の脈絡叢を培養しながら撮影します。" width="900" height="235" decoding="async">
+      </div>
+      <ul class="method-links">
+        <li><a href="https://doi.org/10.3791/2439">
+          <strong>視交叉上核（SCN）のスライス培養とルシフェラーゼ発光記録</strong>
+          <small><span>公開プロトコル</span> · Savelyev et al. · JoVE, 2011</small>
+        </a></li>
+        <li><a href="https://doi.org/10.1038/s41467-018-03507-2">
+          <strong>脈絡叢と視交叉上核の共培養</strong>
+          <small><span>研究論文</span> · Myung et al. · Nature Communications, 2018</small>
+        </a></li>
+        <li><a href="https://doi.org/10.3390/s24186041">
+          <strong>組織片の生物発光イメージング</strong>
+          <small><span>研究論文</span> · Myung · Sensors, 2024</small>
+        </a></li>
+      </ul>
+    </section>
+    <section id="software" class="resource-section"><h2>ソフトウェア・データ</h2><div class="resource-content"><p class="repo-links"><a href="https://github.com/JihwanMyung">GitHub</a> · <a href="https://sourceforge.net/u/jihwan/profile/">SourceForge</a></p><h3>画像・発光測定データの解析</h3><p>
                 ·   <a href="https://github.com/JihwanMyung/ImagingAnalysis">ImagingAnalysis</a> （Mathematica用）
                 </p><h3>行動データの収集</h3><p>
                 ·   <a href="https://github.com/JihwanMyung/LocoBox">LocoBox</a> （Python・Arduino用）｜ <a href="https://www.mdpi.com/1424-8220/23/23/9469">関連論文</a> （設計図付き）
-                </p></div></section><section class="resource-section"><h2><i><b>3Dモデル</b> （PLAでの3Dプリント用）</i></h2><div class="resource-content"><p>
+                </p></div></section>
+    <section id="models" class="resource-section"><h2>3Dモデル<small>（PLAでの3Dプリント用）</small></h2><div class="resource-content"><p>
                 · マウス脳用の小型凍結包埋モールド <a href="/assets/downloads/OCT_brain_holder.stl">STL</a> | <a href="/assets/downloads/OCTcase.png">PNG</a> （モデル寸法）<br/>
 </p><p>
                 · LumiCycle 32用の遮光リング（BIOFIL製35 mm培養皿） <a href="/assets/downloads/BIOFIL_Ring.stl">STL</a> <br/>
 </p><p>
                 · LumiCycle 32用の遮光リング（Corning製35 mm培養皿）  <a href="/assets/downloads/Corning_Ring.stl">STL</a> <br/>
-</p></div></section><section class="resource-section"><h2><i><b>研究機器・サービス</b> </i></h2><div class="resource-content"><h3>行動試験</h3><p>
+</p></div></section>
+    <section id="equipment" class="resource-section"><h2>研究機器・サービス</h2><div class="resource-content"><h3>行動試験</h3><p>
                 · LocoBox活動量測定システム（60チャンネル、5ステーション）
                 </p><p>
                 · 能動補正機能付き回転ステージを備えた動画計測装置、1台
@@ -81,7 +143,10 @@
                 · Original Prusa 3Dプリンター、2台
                 </p><p>
                 · FLUX Beamoレーザー加工機、1台
-                </p></div></section></div></main>
+                </p></div></section>
+    <section id="posters" class="resource-section"><h2>学会発表</h2><div class="resource-content"><h3><a href="/ja/posters/">ポスター一覧</a></h3><p>研究室メンバーの学会発表ポスターを掲載しています。</p><ul><li><a href="/ja/posters/sfn2026-truong/">Vuong Truong（SfN 2026 ポスター）</a></li><li><a href="/ja/posters/sfn2026-byer/">Lily Byer（SfN 2026 ポスター）</a></li></ul></div></section>
+  </div>
+</main>
 <footer class="site-footer"><div class="footer-main wrap">
   <div class="footer-lab"><a class="footer-brand" href="/ja/">ブレインタイム研究室</a><p>台北医学大学</p></div>
   <a class="footer-email" href="mailto:jihwan@tmu.edu.tw">jihwan@tmu.edu.tw</a>

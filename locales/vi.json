@@ -509,5 +509,14 @@
   "SCN phase maps and dorsal and ventral Bmal1 traces from mice entrained to short or long days.": "Bản đồ pha của SCN và đồ thị tín hiệu Bmal1 ở phần lưng và phần bụng của SCN ở chuột đã đồng bộ với chế độ ngày ngắn hoặc ngày dài.",
   "PER2 and Bmal1 bioluminescence traces from the choroid plexus and SCN, with more closely aligned peaks in the choroid plexus.": "Đồ thị tín hiệu phát quang sinh học PER2 và Bmal1 ở đám rối màng mạch và SCN. Ở đám rối màng mạch, các tín hiệu đạt đỉnh gần nhau hơn về thời gian.",
   "Simulated collective circadian period across oscillator coupling strengths and spreads of individual periods.": "Mô phỏng chu kỳ ngày đêm của cả mạng khi thay đổi độ mạnh liên kết giữa các bộ dao động và độ phân tán của các chu kỳ riêng.",
-  "Model potential curves and heat maps showing how the affective landscape changes with circadian phase.": "Các đường cong thế năng và bản đồ nhiệt của mô hình cho thấy bề mặt thế năng mô tả cảm xúc thay đổi theo pha của nhịp ngày đêm."
+  "Model potential curves and heat maps showing how the affective landscape changes with circadian phase.": "Các đường cong thế năng và bản đồ nhiệt của mô hình cho thấy bề mặt thế năng mô tả cảm xúc thay đổi theo pha của nhịp ngày đêm.",
+  "Culture techniques and protocols": "Kỹ thuật nuôi cấy và quy trình thí nghiệm",
+  "Plan circadian sampling, convert between ZT and clock time, or calculate dilutions and molarity.": "Lập lịch lấy mẫu theo nhịp sinh học ngày đêm, chuyển đổi giữa ZT và giờ đồng hồ, tính độ pha loãng và nồng độ mol.",
+  "Open calculator": "Mở công cụ tính",
+  "Runs in your browser. No sign-in required.": "Tính trực tiếp trên trình duyệt, không cần đăng nhập.",
+  "SCN slice culture and luciferase recording": "Nuôi cấy lát cắt SCN và ghi tín hiệu phát quang luciferase",
+  "Co-culture of the choroid plexus and SCN": "Đồng nuôi cấy đám rối màng mạch và SCN",
+  "Bioluminescence imaging of tissue explants": "Ghi hình phát quang sinh học của mẫu mô nuôi cấy",
+  "Published protocol": "Quy trình đã công bố",
+  "Research article": "Bài báo nghiên cứu"
 }
