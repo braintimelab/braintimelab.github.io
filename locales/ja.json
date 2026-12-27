@@ -48,17 +48,17 @@
   "and": "と",
   "ex vivo": "摘出した組織",
   ". We seek clinical applications of these findings to quickly stabilize circadian rhythms under unusual seasonal conditions or after abrupt transitions to a new day-night cycle.": "の両方で試すことができます。季節外れの日の長さや、昼夜の周期の急な変化に対して、どうすれば体内時計を早く安定させられるか。臨床での応用を念頭に研究を進めています。",
-  "A two-oscillator SCN model with period adaptation ... (2026, bioRxiv)": "周期の適応を取り入れたSCNの二振動子モデル…（2026年、bioRxiv）",
+  "A two-oscillator SCN model with period adaptation ... (Journal of Biological Rhythms, accepted 2026)": "周期の適応を取り入れたSCNの二振動子モデル…（Journal of Biological Rhythms, 2026年受理）",
   "Love and hate of two circadian clocks (2018)": "二つの概日時計の愛憎関係（2018年）",
   "Encoding seasonal information in a two-oscillator model ... (2018)": "二振動子モデルにおける季節情報の符号化…（2018年）",
   "GABA-mediated repulsive coupling ... (2015)": "GABAを介した反発性結合…（2015年）",
   "Animated illustration of coupled circadian oscillators from the original lab website": "旧研究室ウェブサイトの、結合した概日振動子を示すアニメーション",
   "Emergence of circadian clocks": "体内時計はいつ動き始めるのか",
   "When does the first circadian clock emerge in the brain? In the embryonic mouse brain, we discovered that the choroid plexus of the fourth ventricle (4VCP) starts to tick independently about two days prior to the suprachiasmatic nucleus (SCN). The clock assembles in steps. The periods of single cells first approach 24 hours. Only later do the cells start to tick together. A temperature cycle of only 0.5 °C, within the daily range of the mother’s body temperature, can entrain the young clock in culture. A few days later, the same signal no longer entrains it.": "脳で最初の体内時計が動き始めるのはいつでしょうか。私たちは、マウスの胎仔の脳で、第四脳室の脈絡叢（4VCP）が視交叉上核（SCN）よりも約2日早く自律的に時を刻み始めることを見いだしました。時計は段階を追って組み上がります。まず一つひとつの細胞の周期が24時間に近づき、その後、細胞どうしが歩調を合わせ始めます。発生初期の脈絡叢を培養すると、母体の日々の体温変動の範囲に収まる、わずか0.5°Cの温度周期にも同調します。数日後の胎仔から取り出した脈絡叢は、同じ温度周期にはもう同調しません。",
-  "Together with Prof. Chao-Ching Huang at National Cheng Kung University (NCKU), we are also asking when daily rhythms of heart rate emerge in preterm infants in the neonatal intensive care unit (NICU). This work is supported by Taiwan’s collaborative project grant (MOST PPG).": "国立成功大学（NCKU）のChao-Ching Huang教授とともに、新生児集中治療室（NICU）で過ごす早産児の心拍数に、いつごろから一日のリズムが現れるのかも調べています。台湾科学技術部の助成（MOST PPG）を受けた共同研究です。",
+  "Together with Prof. Chao-Ching Huang at National Cheng Kung University (NCKU), we are also asking when daily rhythms of heart rate emerge in preterm infants in the neonatal intensive care unit (NICU). This work is supported by Taiwan’s collaborative project grant (MOST PPG, now NSTC).": "国立成功大学（NCKU）のChao-Ching Huang教授とともに、新生児集中治療室（NICU）で過ごす早産児の心拍数に、いつごろから一日のリズムが現れるのかも調べています。台湾科学技術部の助成（MOST PPG, 現NSTC）を受けた共同研究です。",
   "Embryonic mouse brain slices and isolated fourth ventricle choroid plexus tissue are imaged in culture.": "マウス胎仔の脳切片と、単離した第四脳室の脈絡叢を培養しながら撮影します。",
   "In the embryonic mouse brain, PER2 rhythms appear in the fourth ventricle choroid plexus about two days before the SCN.": "マウス胎仔の第四脳室脈絡叢では、視交叉上核より約2日早くPER2のリズムが現れます。",
-  "A circadian clock assembles in stages ... (2026, bioRxiv)": "概日時計は段階的に形成される…（2026年、bioRxiv）",
+  "A circadian clock assembles in stages ... (bioRxiv, 2025, updated 2026)": "概日時計は段階的に形成される…（bioRxiv, 2025年、2026年更新）",
   "Development of circadian clock functions, volume II (2024)": "概日時計の機能の発達、第2巻（2024年）",
   "Development of Circadian Clock Functions (2021)": "概日時計の機能の発達（2021年）",
   "Circadian Regulation of Time Perception and Mood": "時間の感じ方と気分は、一日の中でどう変わるか",
@@ -647,5 +647,6 @@
   "When does a rhythm become detectable?": "リズムはいつ検出できるようになるか？",
   "Read Fig. 1 from E to D to C, in order of embryonic age. At E13.5 the 4VCP trace already has repeated peaks. The ventral hypothalamic region that gives rise to the SCN shows little rhythmicity.": "図 1 を胎齢の順に E、D、C と読む。E13.5 の 4VCP ではすでにピークが繰り返し現れる。一方、後に視交叉上核（SCN）になる視床下部腹側ではリズムがほとんど見えない。",
   "At E13.5 the 20–28 h band accounted for 30.0% of spectral power in the 4VCP. In the hypothalamic region it accounted for 20.7%, close to the blank level of about 20%.": "E13.5 の 4VCP では、周期 20–28 時間の成分が全スペクトルパワーの 30.0% を占めた。視床下部では 20.7% で、ブランクの約 20% に近い。",
-  "Panel F shows a persistent rhythm in isolated E13.5 4VCP. This supports autonomous oscillation. The age at first detection depends on the reporter, preparation and sensitivity of the recording.": "パネル F では単離した E13.5 の 4VCP でもリズムが持続し、自律振動が支持される。検出できる最初の胎齢はレポーター、標本の調製法、記録感度に左右される。"
+  "Panel F shows a persistent rhythm in isolated E13.5 4VCP. This supports autonomous oscillation. The age at first detection depends on the reporter, preparation and sensitivity of the recording.": "パネル F では単離した E13.5 の 4VCP でもリズムが持続し、自律振動が支持される。検出できる最初の胎齢はレポーター、標本の調製法、記録感度に左右される。",
+  "GIMBC profile": "GIMBC プロフィール"
 }

@@ -48,17 +48,17 @@
   "and": "和",
   "ex vivo": "離體組織",
   ". We seek clinical applications of these findings to quickly stabilize circadian rhythms under unusual seasonal conditions or after abrupt transitions to a new day-night cycle.": "中驗證。如果日照長短異於平常，或是晝夜交替的時間突然改變，有沒有辦法讓生理時鐘盡快穩定下來？這是我們希望在臨床上解決的問題。",
-  "A two-oscillator SCN model with period adaptation ... (2026, bioRxiv)": "納入週期調適的視交叉上核雙振盪器模型…（2026，bioRxiv）",
+  "A two-oscillator SCN model with period adaptation ... (Journal of Biological Rhythms, accepted 2026)": "納入週期調適的視交叉上核雙振盪器模型…（Journal of Biological Rhythms, 2026 年接受刊登）",
   "Love and hate of two circadian clocks (2018)": "兩個晝夜時鐘的愛與恨（2018）",
   "Encoding seasonal information in a two-oscillator model ... (2018)": "雙振盪器模型如何編碼季節資訊……（2018）",
   "GABA-mediated repulsive coupling ... (2015)": "GABA 介導的排斥性耦合……（2015）",
   "Animated illustration of coupled circadian oscillators from the original lab website": "實驗室舊站的耦合晝夜振盪器動畫",
   "Emergence of circadian clocks": "生理時鐘從什麼時候開始走？",
   "When does the first circadian clock emerge in the brain? In the embryonic mouse brain, we discovered that the choroid plexus of the fourth ventricle (4VCP) starts to tick independently about two days prior to the suprachiasmatic nucleus (SCN). The clock assembles in steps. The periods of single cells first approach 24 hours. Only later do the cells start to tick together. A temperature cycle of only 0.5 °C, within the daily range of the mother’s body temperature, can entrain the young clock in culture. A few days later, the same signal no longer entrains it.": "腦中第一座生理時鐘何時開始走？我們發現，在小鼠胚胎的腦中，第四腦室脈絡叢（4VCP）比視交叉上核（SCN）早約兩天開始自主產生節律。這座時鐘是一步步組裝起來的。起初，個別細胞的週期逐漸接近 24 小時，之後細胞才開始同步。把發育初期的脈絡叢取出培養，只要讓溫度週期性起伏 0.5°C，就能讓它的節律跟著走。這還在母鼠一天的體溫變化範圍內。從多發育幾天的胚胎取出的脈絡叢，就不再跟著同樣的溫度週期走了。",
-  "Together with Prof. Chao-Ching Huang at National Cheng Kung University (NCKU), we are also asking when daily rhythms of heart rate emerge in preterm infants in the neonatal intensive care unit (NICU). This work is supported by Taiwan’s collaborative project grant (MOST PPG).": "我們也和國立成功大學（NCKU）黃朝慶教授合作，探討新生兒加護病房（NICU）裡的早產兒，心率何時開始出現晝夜節律。這項研究獲科技部整合型研究計畫（MOST PPG）補助。",
+  "Together with Prof. Chao-Ching Huang at National Cheng Kung University (NCKU), we are also asking when daily rhythms of heart rate emerge in preterm infants in the neonatal intensive care unit (NICU). This work is supported by Taiwan’s collaborative project grant (MOST PPG, now NSTC).": "我們也和國立成功大學（NCKU）黃朝慶教授合作，探討新生兒加護病房（NICU）裡的早產兒，心率何時開始出現晝夜節律。這項研究獲科技部整合型研究計畫（MOST PPG, 現為國科會）補助。",
   "Embryonic mouse brain slices and isolated fourth ventricle choroid plexus tissue are imaged in culture.": "將小鼠胚胎的腦切片及單獨分離的第四腦室脈絡叢分別培養並進行影像紀錄。",
   "In the embryonic mouse brain, PER2 rhythms appear in the fourth ventricle choroid plexus about two days before the SCN.": "小鼠胚胎的第四腦室脈絡叢比視交叉上核早約兩天出現 PER2 節律。",
-  "A circadian clock assembles in stages ... (2026, bioRxiv)": "生理時鐘分階段形成…（2026，bioRxiv）",
+  "A circadian clock assembles in stages ... (bioRxiv, 2025, updated 2026)": "生理時鐘分階段形成…（bioRxiv, 2025 年，2026 年更新）",
   "Development of circadian clock functions, volume II (2024)": "晝夜時鐘功能的發育，第二卷（2024）",
   "Development of Circadian Clock Functions (2021)": "晝夜時鐘功能的發育（2021）",
   "Circadian Regulation of Time Perception and Mood": "時間感、情緒與晝夜節律",
@@ -647,5 +647,6 @@
   "When does a rhythm become detectable?": "何時能偵測到節律？",
   "Read Fig. 1 from E to D to C, in order of embryonic age. At E13.5 the 4VCP trace already has repeated peaks. The ventral hypothalamic region that gives rise to the SCN shows little rhythmicity.": "依胚齡從小到大，按 E、D、C 的順序閱讀圖 1。E13.5 時，4VCP 曲線已反覆出現峰值，日後形成視交叉上核（SCN）的腹側下視丘區域則幾乎看不出節律。",
   "At E13.5 the 20–28 h band accounted for 30.0% of spectral power in the 4VCP. In the hypothalamic region it accounted for 20.7%, close to the blank level of about 20%.": "E13.5 時，週期為 20–28 小時的訊號占 4VCP 總頻譜功率的 30.0%。下視丘區域為 20.7%，接近空白對照的約 20%。",
-  "Panel F shows a persistent rhythm in isolated E13.5 4VCP. This supports autonomous oscillation. The age at first detection depends on the reporter, preparation and sensitivity of the recording.": "圖 F 顯示，單獨培養的 E13.5 4VCP 仍有持續節律，支持其自主振盪。最早可偵測到節律的胚齡會隨報導系統、樣本製備方式與記錄靈敏度而異。"
+  "Panel F shows a persistent rhythm in isolated E13.5 4VCP. This supports autonomous oscillation. The age at first detection depends on the reporter, preparation and sensitivity of the recording.": "圖 F 顯示，單獨培養的 E13.5 4VCP 仍有持續節律，支持其自主振盪。最早可偵測到節律的胚齡會隨報導系統、樣本製備方式與記錄靈敏度而異。",
+  "GIMBC profile": "GIMBC 個人簡介"
 }

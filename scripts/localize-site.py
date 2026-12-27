@@ -14,7 +14,7 @@ LANGUAGES = {
     'en': ('', 'English'),
     'zh-TW': ('zh-tw', '繁體中文'),
     'ja': ('ja', '日本語'),
-    'ko': ('ko', '한글'),
+    'ko': ('ko', '한국어'),
     'vi': ('vi', 'Tiếng Việt'),
     'id': ('id', 'Bahasa Indonesia'),
     'hi': ('hi', 'हिन्दी'),

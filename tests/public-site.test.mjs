@@ -8,7 +8,7 @@ const languages = [
  {code:'en', prefix:'', label:'English'},
  {code:'zh-TW', prefix:'zh-tw/', label:'繁體中文'},
  {code:'ja', prefix:'ja/', label:'日本語'},
- {code:'ko', prefix:'ko/', label:'한글'},
+ {code:'ko', prefix:'ko/', label:'한국어'},
  {code:'vi', prefix:'vi/', label:'Tiếng Việt'},
  {code:'id', prefix:'id/', label:'Bahasa Indonesia'},
  {code:'hi', prefix:'hi/', label:'हिन्दी'},

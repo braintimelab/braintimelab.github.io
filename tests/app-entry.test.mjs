@@ -581,7 +581,9 @@ test('the public calculator is self-contained and distinct from the member app',
   const dir=new URL('../tools/calculator/',import.meta.url);
   assert.deepEqual(await readdir(dir),['index.html']);
   const html=await readFile(new URL('index.html',dir),'utf8');
-  assert.doesNotMatch(html,/<(?:a(?:\s|>)|iframe|object|embed|script\s|form[^>]*\saction=)|(?:localStorage|sessionStorage|cookie|XMLHttpRequest|sendBeacon|postMessage|fetch\()|(?:\.ts\.net|\.braintime\.|docs\.google|\/api\/|workspace|labbook|access[-_ ]?(?:log|stat|activity))/i);
+  const back='<a href="/resources.html" rel="noreferrer">← Resources</a>';
+  assert(html.includes(back));
+  assert.doesNotMatch(html.replace(back,''),/<(?:a(?:\s|>)|iframe|object|embed|script\s|form[^>]*\saction=)|(?:localStorage|sessionStorage|cookie|XMLHttpRequest|sendBeacon|postMessage|fetch\()|(?:\.ts\.net|\.braintime\.|docs\.google|\/api\/|workspace|labbook|access[-_ ]?(?:log|stat|activity))/i);
   const policy=html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)[1];
   for(const key of ['default','connect','worker'])assert(policy.includes(key+"-src 'none'"));
   assert(policy.includes("form-action 'none'"));
