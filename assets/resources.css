@@ -1,12 +1,10 @@
 .library { overflow-wrap: anywhere; }
-.library .page-heading { display: flex; align-items: center; gap: 12px 42px; flex-wrap: wrap; border: 0; padding-block: 32px 24px; }
-.library .page-heading h1, .library .page-heading > h1 + .section-nav { margin: 0; }
-.library .section-nav { gap: 0 22px; }
 .library .resource-section { grid-template-columns: minmax(0, 1fr) minmax(0, 1.72fr); gap: 5%; padding-block: 32px; }
 .library .resource-section h2 { text-wrap: balance; line-height: 1.32; }
 .library .resource-content h3 { margin-bottom: 6px; color: var(--ink); font-weight: 570; }
 .library .resource-content :last-child { margin-bottom: 0; }
 .library .calculator-feature {
+  margin-top: var(--section-space);
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(220px, 34%);
   align-items: center;
@@ -178,7 +176,6 @@ html:has(.guide-view[open]) { overflow: hidden; }
 .library .repo-links { margin: 0; font-size: 1rem; }
 .library .repo-links + h3 { margin-top: 16px; }
 @media(max-width:850px) {
-  .library .page-heading { padding-block: 24px 16px; }
   .library .resource-section { grid-template-columns: 1fr; gap: 16px; padding-block: 26px; }
   .library .calculator-feature p { font-size: 1rem; }
   .library .calculator-feature small { display: block; }
@@ -186,8 +183,6 @@ html:has(.guide-view[open]) { overflow: hidden; }
 @media(max-width:650px) {
   .library .calculator-feature { grid-template-columns: minmax(0, 1fr); padding: 20px; }
   .library .rhythm { display: none; }
-  .library .page-heading { gap: 8px; padding-block: 19px 12px; }
-  .library .section-nav { gap: 0 16px; font-size: .94rem; line-height: 1.36; }
   .library .resource-section h2 { font-size: 1.35rem; }
 }
 @media(prefers-reduced-motion:reduce) {

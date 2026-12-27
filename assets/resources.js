@@ -1,6 +1,41 @@
-// With no dialog support the four fragment links reveal the same articles inline.
 const methods = document.querySelector('.methods');
 const dialog = document.createElement('dialog');
+
+// Keep native fragment links, including the language switcher's deep links.
+// A guide inside the dialog still belongs to its parent section.
+const sectionLinks = [...document.querySelectorAll('.library .section-nav a')];
+const sections = sectionLinks.map(link => document.getElementById(link.hash.slice(1)));
+function markSection(section) {
+  const selected = sectionLinks[sections.indexOf(section)] || sectionLinks[0];
+  if (selected.hasAttribute('aria-current')) return;
+  for (const link of sectionLinks) {
+    if (link === selected) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+}
+function linkedSection() {
+  return document.getElementById(location.hash.slice(1))?.closest('.resource-section');
+}
+function followSection() {
+  if (dialog.open) return;
+  const root = document.documentElement;
+  const top = parseFloat(getComputedStyle(root).scrollPaddingTop) + 1;
+  // Near the footer multiple short sections can share the last scroll position.
+  const linked = linkedSection();
+  const atEnd = scrollY + root.clientHeight >= root.scrollHeight - 1;
+  const section = atEnd && scrollY > 0
+    ? (linked && linked.getBoundingClientRect().top >= top - 2 ? linked : sections.at(-1))
+    : sections.findLast(item => item.getBoundingClientRect().top <= top);
+  // Returning to the index (including browser history restoring scrollY=0)
+  // should show the last chosen link until a section comes into view.
+  markSection(section || linked);
+}
+window.addEventListener('hashchange', () => markSection(linkedSection()));
+window.addEventListener('scroll', followSection, {passive:true});
+window.addEventListener('resize', followSection);
+markSection(linkedSection());
+
+// With no dialog support the four fragment links reveal the same articles inline.
 if (methods && dialog.showModal) {
   const links = [...methods.querySelectorAll('.guide-list a')];
   const guides = links.map(link => document.getElementById(link.hash.slice(1)));
@@ -95,6 +130,7 @@ if (methods && dialog.showModal) {
     }
     current = next;
     if (!current) return;
+    markSection(methods);
     dialog.setAttribute('aria-labelledby', current.querySelector('h3').id);
     dialog.append(current);
     // A previously hidden lazy image can otherwise wait for a scroll in WebKit.
