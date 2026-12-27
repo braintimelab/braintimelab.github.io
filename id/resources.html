@@ -9,8 +9,8 @@
 <link rel="icon" href="/assets/images/braintime-121x138.png">
 <link rel="stylesheet" href="/assets/site.css?v=lab-footer-2">
 <script src="/assets/site.js?v=languages" defer></script>
-<link rel="stylesheet" href="/assets/resources.css?v=6">
-<script src="/assets/resources.js" defer></script>
+<link rel="stylesheet" href="/assets/resources.css?v=7">
+<script src="/assets/resources.js?v=guides-1" defer></script>
 <!-- language metadata -->
 <link rel="stylesheet" href="/assets/languages.css">
 <script src="/assets/languages.js" defer></script>
@@ -31,7 +31,7 @@
 <header class="site-header"><div class="header-inner">
 <a class="brand" href="/id/"><img src="/assets/images/braintime-121x138.png" alt="" width="48" height="55"><span>Braintime Lab<small>Taipei Medical University</small></span></a>
 <button class="menu-button" type="button" aria-expanded="false" aria-controls="navigation" data-menu-open-label="Buka menu utama" data-menu-close-label="Tutup menu utama">Menu <span aria-hidden="true">☰</span></button>
-<nav id="navigation" class="site-nav" aria-label="Navigasi utama"><a href="/id/#research">Proyek</a><a href="/id/members.html">Anggota</a><a href="/id/publications.html">Publikasi</a><a href="/id/lectures.html">Kuliah</a><a href="/id/resources.html" aria-current="page">Sumber daya</a><a href="/id/join.html">Mengapa bergabung?</a><a href="https://workspace.braintime.science/workspace/#lang/id" class="tools-link">Ruang kerja</a></nav>
+<nav id="navigation" class="site-nav" aria-label="Navigasi utama"><a href="/id/#research">Proyek</a><a href="/id/members.html">Anggota</a><a href="/id/publications.html">Publikasi</a><a href="/id/lectures.html">Kuliah</a><a href="/id/resources.html" aria-current="page">Sumber daya</a><a href="https://workspace.braintime.science/workspace/#lang/id" class="tools-link">Ruang kerja</a></nav>
 <!-- language picker -->
 <details class="language-picker">
 <summary aria-label="Bahasa" title="Bahasa">
@@ -91,18 +91,28 @@
     </section>
     <section class="resource-section methods" id="culture">
       <h2>Teknik kultur dan protokol</h2>
+      <ul class="guide-list">
+        <li><a href="#scn-phase">Bagaimana cara membaca peta fase SCN?</a></li>
+        <li><a href="#scn-pace">Bisakah pleksus koroid mengubah laju jam SCN?</a></li>
+        <li><a href="#relay-lens">Mengapa menambahkan lensa relai pada mikroskop?</a></li>
+        <li><a href="#pregnancy-weight">Bagaimana berat induk membantu memperkirakan usia embrio?</a></li>
+      </ul>
       <article class="method-guide" id="scn-phase">
-        <div>
-          <h3>Bagaimana cara membaca peta fase SCN?</h3>
+        <header class="guide-bar">
+          <h3 id="scn-phase-title">Bagaimana cara membaca peta fase SCN?</h3>
+          <button type="button" class="guide-close" aria-label="Tutup" autofocus>×</button>
+        </header>
+        <div class="guide-body">
+          <div>
           <figure class="scn-pair">
-            <a class="scn-open" href="/assets/research/scn-bmal1-analysis.png">
+            <a class="figure-open scn-open" href="/assets/research/scn-bmal1-analysis.png">
               <span class="scn-panels">
-                <span><img alt="" src="/assets/research/scn-bmal1-raw.png" width="167" height="166">Citra asli</span>
+                <span><img loading="lazy" alt="" src="/assets/research/scn-bmal1-raw.png" width="167" height="166">Citra asli</span>
                 <span class="scn-arrow" aria-hidden="true">→</span>
                 <span>
                   <span class="scn-processed">
-                    <img class="scn-map" alt="" src="/assets/research/scn-bmal1-clusters.png" width="157" height="166">
-                    <img class="scn-key" alt="Lead · Mid · Lag" src="/assets/research/scn-bmal1-clusters.png" width="123" height="166">
+                    <img loading="lazy" class="scn-map" alt="" src="/assets/research/scn-bmal1-clusters.png" width="157" height="166">
+                    <img loading="lazy" class="scn-key" alt="Lead · Mid · Lag" src="/assets/research/scn-bmal1-clusters.png" width="123" height="166">
                   </span>
                   Klaster fase
                 </span>
@@ -111,27 +121,36 @@
             </a>
             <figcaption>Bmal1-ELuc · Fig. 3B · 100 µm</figcaption>
           </figure>
-          <dialog class="scn-view" aria-labelledby="scn-title">
-            <div class="scn-bar">
-              <strong id="scn-title">Myung et al. · J. Neurosci. 2012 · Fig. 3B</strong>
-              <button type="button" aria-label="Tutup" autofocus>×</button>
-            </div>
-            <a href="/assets/research/scn-bmal1-analysis.png"><img alt="Kultur SCN, pencitraan Bmal1-ELuc dan analisis ritme" width="1515" height="815"></a>
-            <p>Setiap petak menghasilkan deret waktu. Setelah tren dihilangkan dan data dinormalisasi, wilayah dengan ritme serupa membentuk klaster fase awal, tengah, dan akhir.</p>
-          </dialog>
-        </div>
-        <div class="resource-content">
+          </div>
+          <div class="resource-content">
           <ul class="method-findings">
             <li>Nukleus suprakiasmatik (SCN) adalah jam sirkadian pusat di otak. Irisan tipis SCN tetap berirama dalam kultur. Cahaya dari pelapor Bmal1-ELuc memperlihatkan perubahan aktivitas gen jam biologis Bmal1.</li>
             <li>Satu gambar menunjukkan kecerahan sesaat. Buat grafik kecerahan kotak kecil yang sama sepanjang rekaman. Hilangkan pergeseran lambat garis dasar, lalu samakan skala kurva agar waktu puncaknya mudah dibandingkan.</li>
             <li>Kelompokkan daerah yang ritmenya serupa. Pada peta ini, daerah merah mencapai puncak lebih dahulu, disusul hijau lalu ungu. Selisih waktu ini mencerminkan perbedaan fase. Titik paling terang pada satu gambar belum tentu mencapai puncak paling awal.</li>
           </ul>
           <small class="method-links" role="note"><a href="https://doi.org/10.1523/JNEUROSCI.5586-11.2012">Myung et al. · J. Neurosci. 2012</a></small>
+          </div>
+        </div>
+        <div class="full-figure" hidden>
+          <button type="button" class="guide-back"><span aria-hidden="true">← </span>Kembali ke panduan</button>
+          <a href="/assets/research/scn-bmal1-analysis.png"><img alt="Kultur SCN, pencitraan Bmal1-ELuc dan analisis ritme" width="1515" height="815"></a>
+          <p><small>Myung et al. · J. Neurosci. 2012 · Fig. 3B</small> Setiap petak menghasilkan deret waktu. Setelah tren dihilangkan dan data dinormalisasi, wilayah dengan ritme serupa membentuk klaster fase awal, tengah, dan akhir.</p>
         </div>
       </article>
       <article class="method-guide" id="scn-pace">
-        <div>
-          <h3>Bisakah pleksus koroid mengubah laju jam SCN?</h3>
+        <header class="guide-bar">
+          <h3 id="scn-pace-title">Bisakah pleksus koroid mengubah laju jam SCN?</h3>
+          <button type="button" class="guide-close" aria-label="Tutup" autofocus>×</button>
+        </header>
+        <div class="guide-body">
+          <div>
+          <figure class="guide-preview">
+            <a class="figure-open" href="/assets/research/cp-scn-fig5.webp">
+              <img loading="lazy" src="/assets/research/cp-scn-fig5-preview.webp" alt="Perbandingan ritme dua belahan SCN dengan dan tanpa pleksus koroid" width="814" height="551">
+              <span class="scn-expand">Lihat gambar lengkap<span aria-hidden="true"> ⤢</span></span>
+            </a>
+            <figcaption>Myung et al. · Fig. 5</figcaption>
+          </figure>
           <table class="method-example">
             <thead><tr><th scope="col">Contoh · waktu puncak berturut-turut (jam)</th><th scope="col">Periode</th></tr></thead>
             <tbody>
@@ -139,38 +158,72 @@
             <tr><td>0 → 23 → 46</td><td>23 h</td></tr>
             </tbody>
           </table>
-        </div>
-        <div class="resource-content">
+          </div>
+          <div class="resource-content">
           <ul class="method-findings">
             <li>Pleksus koroid (CP) menghasilkan cairan serebrospinal dan memiliki jam sendiri. Peneliti membandingkan dua belahan SCN yang sama. Satu belahan dikultur sendiri dan yang lain bersama CP.</li>
             <li>Dalam perbandingan ini, hanya SCN yang memiliki pelapor bercahaya PER2::LUC. Dengan demikian, perubahan ritme yang terekam dapat dikaitkan dengan SCN meskipun kedua jaringan berada dalam satu cawan.</li>
             <li>Selang waktu antara dua puncak berurutan disebut periode. Periode SCN memendek saat dikultur bersama CP. Ketika hanya CP yang memancarkan cahaya, peneliti tidak mendeteksi perubahan periode CP.</li>
           </ul>
-          <small class="method-links" role="note"><a href="https://doi.org/10.1038/s41467-018-03507-2">Myung et al. · Nat. Commun. 2018</a></small>
+          <small class="method-links" role="note"><a href="https://doi.org/10.1038/s41467-018-03507-2">Myung et al. · Nat. Commun. 2018</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
+          </div>
+        </div>
+        <div class="full-figure" hidden>
+          <button type="button" class="guide-back"><span aria-hidden="true">← </span>Kembali ke panduan</button>
+          <a href="/assets/research/cp-scn-fig5.webp"><img alt="Perbandingan ritme dua belahan SCN dengan dan tanpa pleksus koroid" width="1628" height="1102"></a>
+          <p><small>Myung et al. · Fig. 5</small> Setiap garis di kanan atas menghubungkan dua belahan SCN yang sama. Titik di kanan lebih rendah jika periodenya lebih pendek bersama CP. Grafik di bawah menunjukkan percobaan sebaliknya.</p>
         </div>
       </article>
       <article class="method-guide" id="relay-lens">
-        <div>
-          <h3>Mengapa menambahkan lensa relai pada mikroskop?</h3>
+        <header class="guide-bar">
+          <h3 id="relay-lens-title">Mengapa menambahkan lensa relai pada mikroskop?</h3>
+          <button type="button" class="guide-close" aria-label="Tutup" autofocus>×</button>
+        </header>
+        <div class="guide-body">
+          <div>
+          <figure class="guide-preview">
+            <a class="figure-open" href="/assets/research/optics-fig2.jpg">
+              <img loading="lazy" src="/assets/research/optics-fig2a.webp" alt="Bioluminesensi SCN dengan tiga susunan lensa" width="856" height="417">
+              <span class="scn-expand">Lihat gambar lengkap<span aria-hidden="true"> ⤢</span></span>
+            </a>
+            <figcaption>Myung · Fig. 2A · 100 µm</figcaption>
+          </figure>
           <table class="method-example">
             <thead><tr><th scope="col">Perbesaran objektif × lensa relai</th><th scope="col">Perbesaran efektif</th></tr></thead>
             <tbody>
             <tr><td>20 × 0.55</td><td>11×</td></tr>
             </tbody>
           </table>
-        </div>
-        <div class="resource-content">
+          </div>
+          <div class="resource-content">
           <ul class="method-findings">
             <li>Irisan jaringan memancarkan sangat sedikit cahaya. Paparan lebih lama mengumpulkan lebih banyak cahaya, tetapi setiap gambar merata-ratakan sinyal selama waktu yang lebih panjang. Perubahan cepat pun lebih sulit terlihat.</li>
             <li>Lensa objektif dengan apertur numerik tinggi mengumpulkan cahaya dari sudut yang lebih lebar. Lensa relai pengecil memusatkan cahaya itu pada lebih sedikit piksel kamera. Contoh ini menunjukkan perbesaran efektif dalam penelitian tersebut.</li>
             <li>Bandingkan sinyal jaringan dengan latar belakang pada waktu paparan yang sama. Dalam penelitian ini, sinyal melampaui derau kamera sehingga paparan dapat dipersingkat. Periksa skala gambar sebelum membandingkan ukuran dua daerah.</li>
           </ul>
-          <small class="method-links" role="note"><a href="https://doi.org/10.3390/s24186041">Myung · Sensors 2024</a></small>
+          <small class="method-links" role="note"><a href="https://doi.org/10.3390/s24186041">Myung · Sensors 2024</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
+          </div>
+        </div>
+        <div class="full-figure" hidden>
+          <button type="button" class="guide-back"><span aria-hidden="true">← </span>Kembali ke panduan</button>
+          <a href="/assets/research/optics-fig2.jpg"><img alt="Bioluminesensi SCN dengan tiga susunan lensa" width="1508" height="994"></a>
+          <p><small>Myung · Fig. 2</small> Gambar tengah memakai objektif 20× dengan lensa relai. Bandingkan dengan gambar kanan yang hanya memakai objektif yang sama. Setiap garis putih mewakili 100 µm.</p>
         </div>
       </article>
       <article class="method-guide" id="pregnancy-weight">
-        <div>
-          <h3>Bagaimana berat induk membantu memperkirakan usia embrio?</h3>
+        <header class="guide-bar">
+          <h3 id="pregnancy-weight-title">Bagaimana berat induk membantu memperkirakan usia embrio?</h3>
+          <button type="button" class="guide-close" aria-label="Tutup" autofocus>×</button>
+        </header>
+        <div class="guide-body">
+          <div>
+          <figure class="guide-preview">
+            <a class="figure-open" href="/assets/research/embryo-fig1.webp">
+              <img loading="lazy" src="/assets/research/vitet-clock-onset.webp" alt="Awal ritme PER2 pada 4VCP dan SCN embrio" width="900" height="242">
+              <span class="scn-expand">Lihat gambar lengkap<span aria-hidden="true"> ⤢</span></span>
+            </a>
+            <figcaption>Vitet et al. · Fig. 1B · v4</figcaption>
+          </figure>
           <table class="method-example">
             <thead><tr><th scope="col">Contoh · sebelum kawin → hari ini</th><th scope="col">Kenaikan</th></tr></thead>
             <tbody>
@@ -178,14 +231,20 @@
             <tr><td>25 g → 26 g</td><td>+1 g</td></tr>
             </tbody>
           </table>
-        </div>
-        <div class="resource-content">
+          </div>
+          <div class="resource-content">
           <ul class="method-findings">
             <li>E14.5 berarti usia embrio 14½ hari. Pada embrio mencit, ritme harian PER2 muncul lebih awal di pleksus koroid ventrikel keempat daripada di SCN. Untuk membandingkan kedua jaringan, kita perlu mengetahui usia embrio saat sampel diambil.</li>
             <li>Bandingkan berat setiap betina dengan beratnya sendiri sebelum kawin. Dalam contoh ini, keduanya kini berbobot 26 g, tetapi satu bertambah 4 g dan yang lain hanya 1 g. Penimbangan berkala memperlihatkan pola kenaikannya.</li>
             <li>Kenaikan berat yang sama dapat terjadi pada beberapa usia embrio. Pertimbangkan catatan perkawinan bersama tren berat badan. Jika waktunya belum pasti, catat rentang usia. Berat badan saja tidak dapat memastikan kehamilan atau tahap perkembangan yang tepat.</li>
           </ul>
-          <small class="method-links" role="note"><a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v5">Vitet et al. · bioRxiv · <span>Pracetak</span></a><span class="method-credit"><span>Usia embrio dari berat induk</span> · Hélène Vitet</span></small>
+          <small class="method-links" role="note"><a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v5">Vitet et al. · bioRxiv · <span>Pracetak</span></a> · <a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v4">Fig. 1 · v4</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="method-credit"><span>Usia embrio dari berat induk</span> · Hélène Vitet</span></small>
+          </div>
+        </div>
+        <div class="full-figure" hidden>
+          <button type="button" class="guide-back"><span aria-hidden="true">← </span>Kembali ke panduan</button>
+          <a href="/assets/research/embryo-fig1.webp"><img alt="Awal ritme PER2 pada 4VCP dan SCN embrio" width="1660" height="2123"></a>
+          <p><small>Vitet et al. · Fig. 1 · v4</small> Garis merah menunjukkan saat ritme harian mulai muncul di pleksus koroid ventrikel keempat (4VCP). Garis hitam menunjukkan awal ritme yang lebih lambat di SCN. Angka berat badan hanya contoh.</p>
         </div>
       </article>
     </section>

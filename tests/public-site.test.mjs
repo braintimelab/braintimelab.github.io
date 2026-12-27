@@ -30,6 +30,16 @@ test('public pages have a complete local navigation and no remote executable res
  }
  const css=await readFile(resolve(root,'assets/site.css'),'utf8');assert(!/@import/.test(css));
 });
+test('the recruitment page remains accessible from the footer only in site navigation', async () => {
+ for (const page of [...pages.filter(p=>p!=='internal/index.html'),'labbook-email.html','labbook-email-privacy.html']) {
+  const html=await readFile(resolve(root,page),'utf8');
+  const nav=html.match(/<nav [^>]*class="site-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+  assert(nav && nav.includes('resources.html') && nav.includes('tools-link'),page);
+  assert.doesNotMatch(nav,/join\.html/,page);
+  assert.match(html,/<footer [\s\S]*?href="[^"]*join\.html"/,page);
+ }
+});
+
 test('public footers keep one email link and a localized X icon alongside GIMBC', async () => {
  for (const {code, prefix} of languages) {
   const copy = code === 'en' ? {} : JSON.parse(await readFile(resolve(root, 'locales', code + '.json'), 'utf8'));

@@ -9,8 +9,8 @@
 <link rel="icon" href="/assets/images/braintime-121x138.png">
 <link rel="stylesheet" href="/assets/site.css?v=lab-footer-2">
 <script src="/assets/site.js?v=languages" defer></script>
-<link rel="stylesheet" href="/assets/resources.css?v=6">
-<script src="/assets/resources.js" defer></script>
+<link rel="stylesheet" href="/assets/resources.css?v=7">
+<script src="/assets/resources.js?v=guides-1" defer></script>
 <!-- language metadata -->
 <link rel="stylesheet" href="/assets/languages.css">
 <script src="/assets/languages.js" defer></script>
@@ -31,7 +31,7 @@
 <header class="site-header"><div class="header-inner">
 <a class="brand" href="/vi/"><img src="/assets/images/braintime-121x138.png" alt="" width="48" height="55"><span>Braintime Lab<small>Taipei Medical University</small></span></a>
 <button class="menu-button" type="button" aria-expanded="false" aria-controls="navigation" data-menu-open-label="Mở menu chính" data-menu-close-label="Đóng menu chính">Menu <span aria-hidden="true">☰</span></button>
-<nav id="navigation" class="site-nav" aria-label="Menu chính"><a href="/vi/#research">Dự án</a><a href="/vi/members.html">Thành viên</a><a href="/vi/publications.html">Công bố</a><a href="/vi/lectures.html">Bài giảng</a><a href="/vi/resources.html" aria-current="page">Tài nguyên</a><a href="/vi/join.html">Vì sao tham gia?</a><a href="https://workspace.braintime.science/workspace/#lang/vi" class="tools-link">Góc làm việc</a></nav>
+<nav id="navigation" class="site-nav" aria-label="Menu chính"><a href="/vi/#research">Dự án</a><a href="/vi/members.html">Thành viên</a><a href="/vi/publications.html">Công bố</a><a href="/vi/lectures.html">Bài giảng</a><a href="/vi/resources.html" aria-current="page">Tài nguyên</a><a href="https://workspace.braintime.science/workspace/#lang/vi" class="tools-link">Góc làm việc</a></nav>
 <!-- language picker -->
 <details class="language-picker">
 <summary aria-label="Ngôn ngữ" title="Ngôn ngữ">
@@ -91,18 +91,28 @@
     </section>
     <section class="resource-section methods" id="culture">
       <h2>Kỹ thuật nuôi cấy và quy trình thí nghiệm</h2>
+      <ul class="guide-list">
+        <li><a href="#scn-phase">Đọc bản đồ pha của SCN như thế nào?</a></li>
+        <li><a href="#scn-pace">Đám rối màng mạch có thể thay đổi tốc độ đồng hồ SCN không?</a></li>
+        <li><a href="#relay-lens">Vì sao cần thêm thấu kính chuyển tiếp vào kính hiển vi?</a></li>
+        <li><a href="#pregnancy-weight">Cân nặng của chuột mẹ giúp ước tính tuổi phôi ra sao?</a></li>
+      </ul>
       <article class="method-guide" id="scn-phase">
-        <div>
-          <h3>Đọc bản đồ pha của SCN như thế nào?</h3>
+        <header class="guide-bar">
+          <h3 id="scn-phase-title">Đọc bản đồ pha của SCN như thế nào?</h3>
+          <button type="button" class="guide-close" aria-label="Đóng" autofocus>×</button>
+        </header>
+        <div class="guide-body">
+          <div>
           <figure class="scn-pair">
-            <a class="scn-open" href="/assets/research/scn-bmal1-analysis.png">
+            <a class="figure-open scn-open" href="/assets/research/scn-bmal1-analysis.png">
               <span class="scn-panels">
-                <span><img alt="" src="/assets/research/scn-bmal1-raw.png" width="167" height="166">Ảnh gốc</span>
+                <span><img loading="lazy" alt="" src="/assets/research/scn-bmal1-raw.png" width="167" height="166">Ảnh gốc</span>
                 <span class="scn-arrow" aria-hidden="true">→</span>
                 <span>
                   <span class="scn-processed">
-                    <img class="scn-map" alt="" src="/assets/research/scn-bmal1-clusters.png" width="157" height="166">
-                    <img class="scn-key" alt="Lead · Mid · Lag" src="/assets/research/scn-bmal1-clusters.png" width="123" height="166">
+                    <img loading="lazy" class="scn-map" alt="" src="/assets/research/scn-bmal1-clusters.png" width="157" height="166">
+                    <img loading="lazy" class="scn-key" alt="Lead · Mid · Lag" src="/assets/research/scn-bmal1-clusters.png" width="123" height="166">
                   </span>
                   Cụm theo pha
                 </span>
@@ -111,27 +121,36 @@
             </a>
             <figcaption>Bmal1-ELuc · Fig. 3B · 100 µm</figcaption>
           </figure>
-          <dialog class="scn-view" aria-labelledby="scn-title">
-            <div class="scn-bar">
-              <strong id="scn-title">Myung et al. · J. Neurosci. 2012 · Fig. 3B</strong>
-              <button type="button" aria-label="Đóng" autofocus>×</button>
-            </div>
-            <a href="/assets/research/scn-bmal1-analysis.png"><img alt="Nuôi cấy SCN, ghi hình Bmal1-ELuc và phân tích nhịp" width="1515" height="815"></a>
-            <p>Mỗi ô lưới cho một chuỗi thời gian. Sau khi loại bỏ xu hướng và chuẩn hóa, các vùng có nhịp tương tự tạo thành ba cụm có pha sớm, trung gian và muộn.</p>
-          </dialog>
-        </div>
-        <div class="resource-content">
+          </div>
+          <div class="resource-content">
           <ul class="method-findings">
             <li>Nhân trên giao thoa thị giác (SCN) là đồng hồ sinh học trung tâm của não. Một lát cắt mỏng của SCN vẫn duy trì nhịp ngày đêm khi được nuôi cấy. Ánh sáng từ hệ chỉ thị Bmal1-ELuc cho phép theo dõi hoạt động của gen đồng hồ Bmal1.</li>
             <li>Một khung hình chỉ cho biết độ sáng tại một thời điểm. Hãy vẽ độ sáng của cùng một ô nhỏ theo thời gian trong toàn bộ bản ghi. Loại bỏ sự trôi chậm của đường nền rồi chuẩn hóa các đường cong để dễ so sánh thời điểm đạt đỉnh.</li>
             <li>Gom các vùng có nhịp giống nhau thành nhóm. Trong hình này, các vùng màu đỏ đạt đỉnh trước, tiếp theo là xanh lá rồi tím. Chênh lệch thời gian này phản ánh độ lệch pha. Điểm sáng nhất trong một khung hình chưa chắc đạt đỉnh sớm nhất.</li>
           </ul>
           <small class="method-links" role="note"><a href="https://doi.org/10.1523/JNEUROSCI.5586-11.2012">Myung et al. · J. Neurosci. 2012</a></small>
+          </div>
+        </div>
+        <div class="full-figure" hidden>
+          <button type="button" class="guide-back"><span aria-hidden="true">← </span>Trở lại phần giải thích</button>
+          <a href="/assets/research/scn-bmal1-analysis.png"><img alt="Nuôi cấy SCN, ghi hình Bmal1-ELuc và phân tích nhịp" width="1515" height="815"></a>
+          <p><small>Myung et al. · J. Neurosci. 2012 · Fig. 3B</small> Mỗi ô lưới cho một chuỗi thời gian. Sau khi loại bỏ xu hướng và chuẩn hóa, các vùng có nhịp tương tự tạo thành ba cụm có pha sớm, trung gian và muộn.</p>
         </div>
       </article>
       <article class="method-guide" id="scn-pace">
-        <div>
-          <h3>Đám rối màng mạch có thể thay đổi tốc độ đồng hồ SCN không?</h3>
+        <header class="guide-bar">
+          <h3 id="scn-pace-title">Đám rối màng mạch có thể thay đổi tốc độ đồng hồ SCN không?</h3>
+          <button type="button" class="guide-close" aria-label="Đóng" autofocus>×</button>
+        </header>
+        <div class="guide-body">
+          <div>
+          <figure class="guide-preview">
+            <a class="figure-open" href="/assets/research/cp-scn-fig5.webp">
+              <img loading="lazy" src="/assets/research/cp-scn-fig5-preview.webp" alt="So sánh nhịp của hai nửa SCN khi nuôi cùng và không cùng đám rối màng mạch" width="814" height="551">
+              <span class="scn-expand">Xem toàn bộ hình<span aria-hidden="true"> ⤢</span></span>
+            </a>
+            <figcaption>Myung et al. · Fig. 5</figcaption>
+          </figure>
           <table class="method-example">
             <thead><tr><th scope="col">Ví dụ · thời điểm các đỉnh liên tiếp (giờ)</th><th scope="col">Chu kỳ</th></tr></thead>
             <tbody>
@@ -139,38 +158,72 @@
             <tr><td>0 → 23 → 46</td><td>23 h</td></tr>
             </tbody>
           </table>
-        </div>
-        <div class="resource-content">
+          </div>
+          <div class="resource-content">
           <ul class="method-findings">
             <li>Đám rối màng mạch (CP) tạo dịch não tủy và có đồng hồ riêng. Nhóm nghiên cứu so sánh hai nửa của cùng một SCN, một nửa nuôi riêng và nửa kia nuôi cùng CP.</li>
             <li>Trong phép so sánh này, chỉ SCN mang hệ chỉ thị phát sáng PER2::LUC. Vì vậy, dù có hai mô trong cùng một đĩa nuôi cấy, ta vẫn xác định được thay đổi của nhịp ghi nhận là từ SCN.</li>
             <li>Khoảng thời gian giữa hai đỉnh liên tiếp là chu kỳ. Khi nuôi cùng CP, chu kỳ của SCN ngắn lại. Khi đổi sang chỉ ghi ánh sáng từ CP, nhóm nghiên cứu không phát hiện thay đổi trong chu kỳ của CP.</li>
           </ul>
-          <small class="method-links" role="note"><a href="https://doi.org/10.1038/s41467-018-03507-2">Myung et al. · Nat. Commun. 2018</a></small>
+          <small class="method-links" role="note"><a href="https://doi.org/10.1038/s41467-018-03507-2">Myung et al. · Nat. Commun. 2018</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
+          </div>
+        </div>
+        <div class="full-figure" hidden>
+          <button type="button" class="guide-back"><span aria-hidden="true">← </span>Trở lại phần giải thích</button>
+          <a href="/assets/research/cp-scn-fig5.webp"><img alt="So sánh nhịp của hai nửa SCN khi nuôi cùng và không cùng đám rối màng mạch" width="1628" height="1102"></a>
+          <p><small>Myung et al. · Fig. 5</small> Mỗi đường ở góc trên bên phải nối hai nửa của cùng một SCN. Điểm bên phải thấp hơn cho thấy chu kỳ ngắn hơn khi nuôi cùng CP. Đồ thị phía dưới cho thấy thí nghiệm ngược lại.</p>
         </div>
       </article>
       <article class="method-guide" id="relay-lens">
-        <div>
-          <h3>Vì sao cần thêm thấu kính chuyển tiếp vào kính hiển vi?</h3>
+        <header class="guide-bar">
+          <h3 id="relay-lens-title">Vì sao cần thêm thấu kính chuyển tiếp vào kính hiển vi?</h3>
+          <button type="button" class="guide-close" aria-label="Đóng" autofocus>×</button>
+        </header>
+        <div class="guide-body">
+          <div>
+          <figure class="guide-preview">
+            <a class="figure-open" href="/assets/research/optics-fig2.jpg">
+              <img loading="lazy" src="/assets/research/optics-fig2a.webp" alt="Phát quang sinh học của SCN với ba cấu hình thấu kính" width="856" height="417">
+              <span class="scn-expand">Xem toàn bộ hình<span aria-hidden="true"> ⤢</span></span>
+            </a>
+            <figcaption>Myung · Fig. 2A · 100 µm</figcaption>
+          </figure>
           <table class="method-example">
             <thead><tr><th scope="col">Độ phóng đại của vật kính × thấu kính chuyển tiếp</th><th scope="col">Độ phóng đại hiệu dụng</th></tr></thead>
             <tbody>
             <tr><td>20 × 0.55</td><td>11×</td></tr>
             </tbody>
           </table>
-        </div>
-        <div class="resource-content">
+          </div>
+          <div class="resource-content">
           <ul class="method-findings">
             <li>Lát cắt mô phát ra rất ít ánh sáng. Phơi sáng lâu hơn giúp thu nhiều ánh sáng hơn, nhưng mỗi khung hình lại lấy trung bình tín hiệu trong thời gian dài hơn. Những biến đổi nhanh vì thế khó nhận ra.</li>
             <li>Vật kính có khẩu độ số cao thu ánh sáng từ một góc rộng hơn. Thấu kính chuyển tiếp thu nhỏ ảnh, tập trung ánh sáng vào ít điểm ảnh hơn trên cảm biến. Ví dụ minh họa độ phóng đại hiệu dụng trong nghiên cứu này.</li>
             <li>So sánh tín hiệu từ mô với tín hiệu nền ở cùng thời gian phơi sáng. Trong nghiên cứu này, tín hiệu vượt mức nhiễu của máy ảnh nên có thể rút ngắn thời gian phơi sáng. Hãy kiểm tra thước tỷ lệ trước khi so sánh kích thước hai vùng.</li>
           </ul>
-          <small class="method-links" role="note"><a href="https://doi.org/10.3390/s24186041">Myung · Sensors 2024</a></small>
+          <small class="method-links" role="note"><a href="https://doi.org/10.3390/s24186041">Myung · Sensors 2024</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
+          </div>
+        </div>
+        <div class="full-figure" hidden>
+          <button type="button" class="guide-back"><span aria-hidden="true">← </span>Trở lại phần giải thích</button>
+          <a href="/assets/research/optics-fig2.jpg"><img alt="Phát quang sinh học của SCN với ba cấu hình thấu kính" width="1508" height="994"></a>
+          <p><small>Myung · Fig. 2</small> Ảnh giữa dùng vật kính 20× kèm thấu kính chuyển tiếp. Hãy so sánh với ảnh bên phải chỉ dùng cùng vật kính đó. Mỗi vạch trắng ứng với 100 µm.</p>
         </div>
       </article>
       <article class="method-guide" id="pregnancy-weight">
-        <div>
-          <h3>Cân nặng của chuột mẹ giúp ước tính tuổi phôi ra sao?</h3>
+        <header class="guide-bar">
+          <h3 id="pregnancy-weight-title">Cân nặng của chuột mẹ giúp ước tính tuổi phôi ra sao?</h3>
+          <button type="button" class="guide-close" aria-label="Đóng" autofocus>×</button>
+        </header>
+        <div class="guide-body">
+          <div>
+          <figure class="guide-preview">
+            <a class="figure-open" href="/assets/research/embryo-fig1.webp">
+              <img loading="lazy" src="/assets/research/vitet-clock-onset.webp" alt="Thời điểm xuất hiện nhịp PER2 ở 4VCP và SCN của phôi" width="900" height="242">
+              <span class="scn-expand">Xem toàn bộ hình<span aria-hidden="true"> ⤢</span></span>
+            </a>
+            <figcaption>Vitet et al. · Fig. 1B · v4</figcaption>
+          </figure>
           <table class="method-example">
             <thead><tr><th scope="col">Ví dụ · trước giao phối → hôm nay</th><th scope="col">Tăng</th></tr></thead>
             <tbody>
@@ -178,14 +231,20 @@
             <tr><td>25 g → 26 g</td><td>+1 g</td></tr>
             </tbody>
           </table>
-        </div>
-        <div class="resource-content">
+          </div>
+          <div class="resource-content">
           <ul class="method-findings">
             <li>E14.5 nghĩa là phôi 14 ngày rưỡi. Ở phôi chuột, nhịp ngày đêm của PER2 xuất hiện ở đám rối màng mạch của não thất tư sớm hơn ở SCN. Vì vậy, cần biết tuổi phôi khi lấy mẫu để so sánh hai mô.</li>
             <li>So sánh cân nặng của từng con cái với cân nặng của chính nó trước khi giao phối. Trong ví dụ này, hôm nay cả hai đều nặng 26 g nhưng một con tăng 4 g, con kia chỉ tăng 1 g. Cân nhiều lần cho thấy xu hướng tăng cân.</li>
             <li>Cùng một mức tăng cân có thể ứng với nhiều tuổi phôi. Hãy xem cả hồ sơ giao phối và diễn biến cân nặng. Nếu chưa chắc chắn, hãy ghi một khoảng tuổi. Chỉ dựa vào cân nặng thì không thể xác nhận có thai hay xác định chính xác giai đoạn phát triển.</li>
           </ul>
-          <small class="method-links" role="note"><a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v5">Vitet et al. · bioRxiv · <span>Bản thảo trước xuất bản</span></a><span class="method-credit"><span>Ước tính tuổi phôi từ cân nặng của chuột mẹ</span> · Hélène Vitet</span></small>
+          <small class="method-links" role="note"><a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v5">Vitet et al. · bioRxiv · <span>Bản thảo trước xuất bản</span></a> · <a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v4">Fig. 1 · v4</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="method-credit"><span>Ước tính tuổi phôi từ cân nặng của chuột mẹ</span> · Hélène Vitet</span></small>
+          </div>
+        </div>
+        <div class="full-figure" hidden>
+          <button type="button" class="guide-back"><span aria-hidden="true">← </span>Trở lại phần giải thích</button>
+          <a href="/assets/research/embryo-fig1.webp"><img alt="Thời điểm xuất hiện nhịp PER2 ở 4VCP và SCN của phôi" width="1660" height="2123"></a>
+          <p><small>Vitet et al. · Fig. 1 · v4</small> Đường đỏ cho biết khi nào nhịp ngày đêm xuất hiện ở đám rối màng mạch não thất tư (4VCP). Đường đen cho thấy nhịp xuất hiện muộn hơn ở SCN. Số liệu cân nặng chỉ để minh họa.</p>
         </div>
       </article>
     </section>

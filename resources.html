@@ -9,8 +9,8 @@
 <link rel="icon" href="assets/images/braintime-121x138.png">
 <link rel="stylesheet" href="assets/site.css?v=lab-footer-2">
 <script src="assets/site.js" defer></script>
-<link rel="stylesheet" href="assets/resources.css?v=6">
-<script src="assets/resources.js" defer></script>
+<link rel="stylesheet" href="assets/resources.css?v=7">
+<script src="assets/resources.js?v=guides-1" defer></script>
 <!-- language metadata -->
 <link rel="stylesheet" href="/assets/languages.css">
 <script src="/assets/languages.js" defer></script>
@@ -31,7 +31,7 @@
 <header class="site-header"><div class="header-inner">
 <a class="brand" href="index.html"><img src="assets/images/braintime-121x138.png" alt="" width="48" height="55"><span>Braintime Lab<small>Taipei Medical University</small></span></a>
 <button class="menu-button" type="button" aria-expanded="false" aria-controls="navigation">Menu <span aria-hidden="true">☰</span></button>
-<nav id="navigation" class="site-nav" aria-label="Main navigation"><a href="index.html#research">Projects</a><a href="members.html">People</a><a href="publications.html">Publications</a><a href="lectures.html">Lectures</a><a href="resources.html" aria-current="page">Resources</a><a href="join.html">Why join?</a><a href="https://workspace.braintime.science/workspace/#lang/en" class="tools-link">Workspace</a></nav>
+<nav id="navigation" class="site-nav" aria-label="Main navigation"><a href="index.html#research">Projects</a><a href="members.html">People</a><a href="publications.html">Publications</a><a href="lectures.html">Lectures</a><a href="resources.html" aria-current="page">Resources</a><a href="https://workspace.braintime.science/workspace/#lang/en" class="tools-link">Workspace</a></nav>
 <!-- language picker -->
 <details class="language-picker">
 <summary aria-label="Language" title="Language">
@@ -91,18 +91,28 @@
     </section>
     <section class="resource-section methods" id="culture">
       <h2>Culture techniques and protocols</h2>
+      <ul class="guide-list">
+        <li><a href="#scn-phase">How do you read an SCN phase map?</a></li>
+        <li><a href="#scn-pace">Can the choroid plexus change the pace of the SCN?</a></li>
+        <li><a href="#relay-lens">Why add a relay lens to the microscope?</a></li>
+        <li><a href="#pregnancy-weight">How can maternal weight help estimate embryonic day?</a></li>
+      </ul>
       <article class="method-guide" id="scn-phase">
-        <div>
-          <h3>How do you read an SCN phase map?</h3>
+        <header class="guide-bar">
+          <h3 id="scn-phase-title">How do you read an SCN phase map?</h3>
+          <button type="button" class="guide-close" aria-label="Close" autofocus>×</button>
+        </header>
+        <div class="guide-body">
+          <div>
           <figure class="scn-pair">
-            <a class="scn-open" href="assets/research/scn-bmal1-analysis.png">
+            <a class="figure-open scn-open" href="assets/research/scn-bmal1-analysis.png">
               <span class="scn-panels">
-                <span><img alt="" src="assets/research/scn-bmal1-raw.png" width="167" height="166">Raw image</span>
+                <span><img loading="lazy" alt="" src="assets/research/scn-bmal1-raw.png" width="167" height="166">Raw image</span>
                 <span class="scn-arrow" aria-hidden="true">→</span>
                 <span>
                   <span class="scn-processed">
-                    <img class="scn-map" alt="" src="assets/research/scn-bmal1-clusters.png" width="157" height="166">
-                    <img class="scn-key" alt="Lead · Mid · Lag" src="assets/research/scn-bmal1-clusters.png" width="123" height="166">
+                    <img loading="lazy" class="scn-map" alt="" src="assets/research/scn-bmal1-clusters.png" width="157" height="166">
+                    <img loading="lazy" class="scn-key" alt="Lead · Mid · Lag" src="assets/research/scn-bmal1-clusters.png" width="123" height="166">
                   </span>
                   Phase clusters
                 </span>
@@ -111,27 +121,36 @@
             </a>
             <figcaption>Bmal1-ELuc · Fig. 3B · 100 µm</figcaption>
           </figure>
-          <dialog class="scn-view" aria-labelledby="scn-title">
-            <div class="scn-bar">
-              <strong id="scn-title">Myung et al. · J. Neurosci. 2012 · Fig. 3B</strong>
-              <button type="button" aria-label="Close" autofocus>×</button>
-            </div>
-            <a href="assets/research/scn-bmal1-analysis.png"><img alt="SCN culture, Bmal1-ELuc imaging and rhythm analysis" width="1515" height="815"></a>
-            <p>Each grid square yields a time series. After detrending and normalization, regions with similar rhythms form the leading, middle and lagging clusters.</p>
-          </dialog>
-        </div>
-        <div class="resource-content">
+          </div>
+          <div class="resource-content">
           <ul class="method-findings">
             <li>The suprachiasmatic nucleus (SCN) is the brain’s central circadian clock. A thin slice of SCN keeps its daily rhythm in culture. Light from a reporter called Bmal1-ELuc tracks changes in the activity of the clock gene Bmal1.</li>
             <li>A single frame shows brightness at one instant. Follow the same small square across the recording to plot its rhythm. Remove slow drift in the baseline, then scale the traces so you can compare their timing.</li>
             <li>Group regions with similar rhythms. Here, red regions peak first, green next and purple last. This timing is called phase. The brightest spot in a single frame need not be the first to peak.</li>
           </ul>
           <small class="method-links" role="note"><a href="https://doi.org/10.1523/JNEUROSCI.5586-11.2012">Myung et al. · J. Neurosci. 2012</a></small>
+          </div>
+        </div>
+        <div class="full-figure" hidden>
+          <button type="button" class="guide-back"><span aria-hidden="true">← </span>Back to guide</button>
+          <a href="assets/research/scn-bmal1-analysis.png"><img alt="SCN culture, Bmal1-ELuc imaging and rhythm analysis" width="1515" height="815"></a>
+          <p><small>Myung et al. · J. Neurosci. 2012 · Fig. 3B</small> Each grid square yields a time series. After detrending and normalization, regions with similar rhythms form the leading, middle and lagging clusters.</p>
         </div>
       </article>
       <article class="method-guide" id="scn-pace">
-        <div>
-          <h3>Can the choroid plexus change the pace of the SCN?</h3>
+        <header class="guide-bar">
+          <h3 id="scn-pace-title">Can the choroid plexus change the pace of the SCN?</h3>
+          <button type="button" class="guide-close" aria-label="Close" autofocus>×</button>
+        </header>
+        <div class="guide-body">
+          <div>
+          <figure class="guide-preview">
+            <a class="figure-open" href="assets/research/cp-scn-fig5.webp">
+              <img loading="lazy" src="assets/research/cp-scn-fig5-preview.webp" alt="Paired SCN rhythms with and without choroid plexus" width="814" height="551">
+              <span class="scn-expand">View full figure<span aria-hidden="true"> ⤢</span></span>
+            </a>
+            <figcaption>Myung et al. · Fig. 5</figcaption>
+          </figure>
           <table class="method-example">
             <thead><tr><th scope="col">Example · peak times in hours</th><th scope="col">Period</th></tr></thead>
             <tbody>
@@ -139,38 +158,72 @@
             <tr><td>0 → 23 → 46</td><td>23 h</td></tr>
             </tbody>
           </table>
-        </div>
-        <div class="resource-content">
+          </div>
+          <div class="resource-content">
           <ul class="method-findings">
             <li>The choroid plexus (CP) produces cerebrospinal fluid and has its own clock. To test whether it affects the SCN, the researchers compared two halves of the same SCN, one alone and one cultured with CP.</li>
             <li>Only the SCN carried the light-emitting PER2::LUC reporter in this comparison. That way, a change in the recorded rhythm could be traced to the SCN even with both tissues in the dish.</li>
             <li>The interval between successive peaks is the period. With CP, the SCN’s period shortened. When only the CP emitted light, the researchers detected no change in its period.</li>
           </ul>
-          <small class="method-links" role="note"><a href="https://doi.org/10.1038/s41467-018-03507-2">Myung et al. · Nat. Commun. 2018</a></small>
+          <small class="method-links" role="note"><a href="https://doi.org/10.1038/s41467-018-03507-2">Myung et al. · Nat. Commun. 2018</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
+          </div>
+        </div>
+        <div class="full-figure" hidden>
+          <button type="button" class="guide-back"><span aria-hidden="true">← </span>Back to guide</button>
+          <a href="assets/research/cp-scn-fig5.webp"><img alt="Paired SCN rhythms with and without choroid plexus" width="1628" height="1102"></a>
+          <p><small>Myung et al. · Fig. 5</small> Each line at upper right connects the two halves of one SCN. The lower point on the right means a shorter period with CP. The lower graph shows the reverse experiment.</p>
         </div>
       </article>
       <article class="method-guide" id="relay-lens">
-        <div>
-          <h3>Why add a relay lens to the microscope?</h3>
+        <header class="guide-bar">
+          <h3 id="relay-lens-title">Why add a relay lens to the microscope?</h3>
+          <button type="button" class="guide-close" aria-label="Close" autofocus>×</button>
+        </header>
+        <div class="guide-body">
+          <div>
+          <figure class="guide-preview">
+            <a class="figure-open" href="assets/research/optics-fig2.jpg">
+              <img loading="lazy" src="assets/research/optics-fig2a.webp" alt="SCN bioluminescence with three lens configurations" width="856" height="417">
+              <span class="scn-expand">View full figure<span aria-hidden="true"> ⤢</span></span>
+            </a>
+            <figcaption>Myung · Fig. 2A · 100 µm</figcaption>
+          </figure>
           <table class="method-example">
             <thead><tr><th scope="col">Objective × relay lens</th><th scope="col">Effective magnification</th></tr></thead>
             <tbody>
             <tr><td>20 × 0.55</td><td>11×</td></tr>
             </tbody>
           </table>
-        </div>
-        <div class="resource-content">
+          </div>
+          <div class="resource-content">
           <ul class="method-findings">
             <li>A tissue slice emits very little light. A longer exposure collects more of it, but each frame then averages over a longer time. Rapid changes become harder to see.</li>
             <li>An objective with a high numerical aperture collects light from a wider angle. A reducing relay lens concentrates that light onto fewer camera pixels. The example shows the effective magnification used in the study.</li>
             <li>Compare the tissue signal with the background at the same exposure. In this study the signal rose above the camera noise, allowing shorter exposures. Check the image scale before comparing the size of two regions.</li>
           </ul>
-          <small class="method-links" role="note"><a href="https://doi.org/10.3390/s24186041">Myung · Sensors 2024</a></small>
+          <small class="method-links" role="note"><a href="https://doi.org/10.3390/s24186041">Myung · Sensors 2024</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
+          </div>
+        </div>
+        <div class="full-figure" hidden>
+          <button type="button" class="guide-back"><span aria-hidden="true">← </span>Back to guide</button>
+          <a href="assets/research/optics-fig2.jpg"><img alt="SCN bioluminescence with three lens configurations" width="1508" height="994"></a>
+          <p><small>Myung · Fig. 2</small> The center image uses the 20× objective with the relay lens. Compare it with the same objective alone on the right. The white bars each represent 100 µm.</p>
         </div>
       </article>
       <article class="method-guide" id="pregnancy-weight">
-        <div>
-          <h3>How can maternal weight help estimate embryonic day?</h3>
+        <header class="guide-bar">
+          <h3 id="pregnancy-weight-title">How can maternal weight help estimate embryonic day?</h3>
+          <button type="button" class="guide-close" aria-label="Close" autofocus>×</button>
+        </header>
+        <div class="guide-body">
+          <div>
+          <figure class="guide-preview">
+            <a class="figure-open" href="assets/research/embryo-fig1.webp">
+              <img loading="lazy" src="assets/research/vitet-clock-onset.webp" alt="Onset of PER2 rhythms in the embryonic 4VCP and SCN" width="900" height="242">
+              <span class="scn-expand">View full figure<span aria-hidden="true"> ⤢</span></span>
+            </a>
+            <figcaption>Vitet et al. · Fig. 1B · v4</figcaption>
+          </figure>
           <table class="method-example">
             <thead><tr><th scope="col">Example · before mating → today</th><th scope="col">Gain</th></tr></thead>
             <tbody>
@@ -178,14 +231,20 @@
             <tr><td>25 g → 26 g</td><td>+1 g</td></tr>
             </tbody>
           </table>
-        </div>
-        <div class="resource-content">
+          </div>
+          <div class="resource-content">
           <ul class="method-findings">
             <li>E14.5 means embryonic day 14½. In mouse embryos, daily PER2 rhythms appeared in the choroid plexus of the fourth ventricle earlier than in the SCN. Comparing the two tissues therefore depends on knowing their age at sampling.</li>
             <li>Compare each female’s weight with her own pre-mating weight. In the example, both mice weigh 26 g today, but one gained 4 g and the other only 1 g. Repeated measurements show how the gain changes over time.</li>
             <li>Several embryonic ages can fit the same weight gain. Use the mating record and the weight trend together. Keep a range of possible days when the timing is uncertain. Weight alone cannot confirm pregnancy or establish an exact stage.</li>
           </ul>
-          <small class="method-links" role="note"><a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v5">Vitet et al. · bioRxiv · <span>Preprint</span></a><span class="method-credit"><span>Embryonic age from maternal weight</span> · Hélène Vitet</span></small>
+          <small class="method-links" role="note"><a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v5">Vitet et al. · bioRxiv · <span>Preprint</span></a> · <a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v4">Fig. 1 · v4</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="method-credit"><span>Embryonic age from maternal weight</span> · Hélène Vitet</span></small>
+          </div>
+        </div>
+        <div class="full-figure" hidden>
+          <button type="button" class="guide-back"><span aria-hidden="true">← </span>Back to guide</button>
+          <a href="assets/research/embryo-fig1.webp"><img alt="Onset of PER2 rhythms in the embryonic 4VCP and SCN" width="1660" height="2123"></a>
+          <p><small>Vitet et al. · Fig. 1 · v4</small> The red line shows when daily rhythms first appear in the fourth ventricle choroid plexus (4VCP). The black line shows the later onset in the SCN. The weight example is illustrative.</p>
         </div>
       </article>
     </section>

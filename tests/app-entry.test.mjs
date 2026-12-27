@@ -533,8 +533,19 @@ test('Resources links to the public calculator and published methods in every la
     assert.equal(body.match(/href="https:\/\/doi.org\//g)?.length,3);
     const guides=[...body.matchAll(/<article class="method-guide" id="([^"]+)">([\s\S]*?)<\/article>/g)];
     assert.deepEqual(guides.map(m=>m[1]),['scn-phase','scn-pace','relay-lens','pregnancy-weight']);
-    for (const [,id,guide] of guides) {
-      assert.match(guide,/<h3>[^<]+<\/h3>/);
+    const list=body.split('<ul class="guide-list">')[1].split('</ul>')[0];
+    const links=[...list.matchAll(/<a href="#([^"]+)">([^<]+)<\/a>/g)];
+    assert.deepEqual(links.map(m=>m[1]),guides.map(m=>m[1]));
+    for (const [i,[,id,guide]] of guides.entries()) {
+      assert(guide.includes('<h3 id="'+id+'-title">'+links[i][2]+'</h3>'));
+      assert.match(guide,/<button type="button" class="guide-close" aria-label="[^"]+"/);
+      const preview=guide.split('<figure ')[1].split('</figure>')[0];
+      assert.match(preview,/<img loading="lazy"/);
+      const original=preview.match(/href="([^"]+)"/)[1];
+      const expanded=guide.split('<div class="full-figure" hidden>')[1];
+      assert(expanded.includes('href="'+original+'"'));
+      assert.doesNotMatch(expanded,/<img[^>]*\bsrc=/);
+      if (i) assert.match(guide,/<a rel="license" href="https:\/\/creativecommons.org\/licenses\/by\/4.0\/"/);
       const findings=guide.split('<ul class="method-findings">')[1].split('</ul>')[0];
       assert.doesNotMatch(findings,/<a |<strong>/);
       assert.equal(findings.match(/<li>[^<]+<\/li>/g)?.length,3,id);

@@ -549,5 +549,13 @@
   "Several embryonic ages can fit the same weight gain. Use the mating record and the weight trend together. Keep a range of possible days when the timing is uncertain. Weight alone cannot confirm pregnancy or establish an exact stage.": "체중 증가량이 같아도 배아 일령은 다를 수 있습니다. 교배 기록과 체중 변화를 함께 보고 시기가 불확실하면 일령을 범위로 기록하세요. 체중만으로는 임신 여부나 정확한 발달 단계를 확정할 수 없습니다.",
   "Example · before mating → today": "예시 · 교배 전 → 오늘",
   "Period": "주기",
-  "Gain": "증가량"
+  "Gain": "증가량",
+  "View full figure": "그림 전체 보기",
+  "Back to guide": "설명으로 돌아가기",
+  "Each line at upper right connects the two halves of one SCN. The lower point on the right means a shorter period with CP. The lower graph shows the reverse experiment.": "오른쪽 위의 각 선은 같은 SCN의 양쪽을 연결합니다. 오른쪽 점이 낮으면 맥락얼기와 함께 배양했을 때 주기가 더 짧다는 뜻입니다. 아래 그래프는 반대 실험입니다.",
+  "The center image uses the 20× objective with the relay lens. Compare it with the same objective alone on the right. The white bars each represent 100 µm.": "가운데는 20배 대물렌즈와 릴레이 렌즈를 함께 쓴 영상입니다. 같은 대물렌즈만 쓴 오른쪽과 비교해 보세요. 흰색 막대는 모두 100 µm입니다.",
+  "The red line shows when daily rhythms first appear in the fourth ventricle choroid plexus (4VCP). The black line shows the later onset in the SCN. The weight example is illustrative.": "빨간 선은 제4뇌실 맥락얼기(4VCP)에서 일주기 리듬이 나타나는 시점을 보여 줍니다. 검은 선은 SCN에서 더 늦게 나타나는 리듬을 표시합니다. 체중 수치는 설명을 위한 예시입니다.",
+  "Paired SCN rhythms with and without choroid plexus": "맥락얼기와 함께 또는 따로 배양한 SCN의 리듬 비교",
+  "SCN bioluminescence with three lens configurations": "세 가지 렌즈 조합으로 촬영한 SCN 생물발광",
+  "Onset of PER2 rhythms in the embryonic 4VCP and SCN": "배아 4VCP와 SCN에서 PER2 리듬이 나타나는 시점"
 }

@@ -549,5 +549,13 @@
   "Several embryonic ages can fit the same weight gain. Use the mating record and the weight trend together. Keep a range of possible days when the timing is uncertain. Weight alone cannot confirm pregnancy or establish an exact stage.": "वज़न में एक जैसी बढ़त भ्रूण की अलग-अलग उम्र में हो सकती है। संभोग का रिकॉर्ड और वज़न का रुझान साथ देखें। समय अनिश्चित हो तो दिनों की संभावित सीमा लिखें। केवल वज़न से गर्भधारण की पुष्टि या विकास की सटीक अवस्था तय नहीं की जा सकती।",
   "Example · before mating → today": "उदाहरण · संभोग से पहले → आज",
   "Period": "आवर्तकाल",
-  "Gain": "बढ़त"
+  "Gain": "बढ़त",
+  "View full figure": "पूरा चित्र देखें",
+  "Back to guide": "विवरण पर लौटें",
+  "Each line at upper right connects the two halves of one SCN. The lower point on the right means a shorter period with CP. The lower graph shows the reverse experiment.": "ऊपर दाईं ओर हर रेखा एक ही SCN के दो हिस्सों को जोड़ती है। दाईं ओर का बिंदु नीचे होने का अर्थ है कि CP के साथ आवर्तकाल छोटा है। नीचे का ग्राफ़ उलटा प्रयोग दिखाता है।",
+  "The center image uses the 20× objective with the relay lens. Compare it with the same objective alone on the right. The white bars each represent 100 µm.": "बीच के चित्र में 20× ऑब्जेक्टिव के साथ रिले लेंस है। इसकी तुलना दाएँ चित्र से करें जिसमें केवल वही ऑब्जेक्टिव है। हर सफ़ेद पट्टी 100 µm दिखाती है।",
+  "The red line shows when daily rhythms first appear in the fourth ventricle choroid plexus (4VCP). The black line shows the later onset in the SCN. The weight example is illustrative.": "लाल रेखा दिखाती है कि चौथे मस्तिष्क निलय के कोरॉइड प्लेक्सस (4VCP) में दैनिक लय कब शुरू होती है। काली रेखा SCN में लय की बाद की शुरुआत दिखाती है। वज़न के आँकड़े केवल उदाहरण हैं।",
+  "Paired SCN rhythms with and without choroid plexus": "कोरॉइड प्लेक्सस के साथ और उसके बिना SCN के दो हिस्सों की लय",
+  "SCN bioluminescence with three lens configurations": "तीन लेंस विन्यासों में SCN का जैविक प्रकाश",
+  "Onset of PER2 rhythms in the embryonic 4VCP and SCN": "भ्रूण के 4VCP और SCN में PER2 की लय की शुरुआत"
 }

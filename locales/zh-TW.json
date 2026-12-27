@@ -551,5 +551,13 @@
   "Several embryonic ages can fit the same weight gain. Use the mating record and the weight trend together. Keep a range of possible days when the timing is uncertain. Weight alone cannot confirm pregnancy or establish an exact stage.": "同樣的增重可能對應不同的胚胎日齡。請合併參考交配紀錄和體重趨勢。若時間不確定，請保留可能的日齡範圍。單憑體重無法確認懷孕或判定確切的發育階段。",
   "Example · before mating → today": "範例 · 交配前 → 今天",
   "Period": "週期",
-  "Gain": "增加"
+  "Gain": "增加",
+  "View full figure": "查看完整圖表",
+  "Back to guide": "返回解說",
+  "Each line at upper right connects the two halves of one SCN. The lower point on the right means a shorter period with CP. The lower graph shows the reverse experiment.": "右上圖的每條線連接同一個 SCN 的左右兩半。右側的點較低，表示與脈絡叢共培養時週期較短。下圖顯示反向實驗。",
+  "The center image uses the 20× objective with the relay lens. Compare it with the same objective alone on the right. The white bars each represent 100 µm.": "中圖使用 20 倍物鏡搭配轉接鏡。請與右圖單獨使用相同物鏡的結果比較。白色比例尺均代表 100 µm。",
+  "The red line shows when daily rhythms first appear in the fourth ventricle choroid plexus (4VCP). The black line shows the later onset in the SCN. The weight example is illustrative.": "紅線表示第四腦室脈絡叢（4VCP）開始出現晝夜節律的時間。黑線則顯示 SCN 較晚才出現節律。體重數值僅供舉例說明。",
+  "Paired SCN rhythms with and without choroid plexus": "SCN 單獨培養及與脈絡叢共培養的配對節律",
+  "SCN bioluminescence with three lens configurations": "三種鏡頭組合下的 SCN 生物發光",
+  "Onset of PER2 rhythms in the embryonic 4VCP and SCN": "胚胎 4VCP 與 SCN 的 PER2 節律出現時間"
 }

@@ -549,5 +549,13 @@
   "Several embryonic ages can fit the same weight gain. Use the mating record and the weight trend together. Keep a range of possible days when the timing is uncertain. Weight alone cannot confirm pregnancy or establish an exact stage.": "ஒரே எடை அதிகரிப்பு கருவின் வெவ்வேறு வயதுகளில் ஏற்படலாம். இனச்சேர்க்கைப் பதிவையும் எடை மாற்றத்தையும் சேர்த்துப் பாருங்கள். நேரம் உறுதியாகத் தெரியாவிட்டால் சாத்தியமான நாட்களின் வரம்பைக் குறிக்கவும். எடையை மட்டும் வைத்து கர்ப்பத்தையோ சரியான வளர்ச்சி நிலையையோ உறுதிப்படுத்த முடியாது.",
   "Example · before mating → today": "எடுத்துக்காட்டு · இனச்சேர்க்கைக்கு முன் → இன்று",
   "Period": "சுழற்சிக் காலம்",
-  "Gain": "அதிகரிப்பு"
+  "Gain": "அதிகரிப்பு",
+  "View full figure": "முழுப் படத்தைக் காண்க",
+  "Back to guide": "விளக்கத்திற்குத் திரும்புக",
+  "Each line at upper right connects the two halves of one SCN. The lower point on the right means a shorter period with CP. The lower graph shows the reverse experiment.": "மேல் வலப்புறத்தில் ஒவ்வொரு கோடும் ஒரே SCN இன் இரு பாதிகளை இணைக்கிறது. வலப்புறப் புள்ளி கீழே இருந்தால் CP உடன் சுழற்சிக் காலம் குறைகிறது. கீழுள்ள வரைபடம் எதிர் சோதனையைக் காட்டுகிறது.",
+  "The center image uses the 20× objective with the relay lens. Compare it with the same objective alone on the right. The white bars each represent 100 µm.": "நடுப் படத்தில் 20× பொருளருகு லென்ஸுடன் ரிலே லென்ஸும் உள்ளது. வலப்புறப் படத்தில் அதே பொருளருகு லென்ஸ் மட்டும் உள்ளது. ஒவ்வொரு வெள்ளைப் பட்டையும் 100 µm குறிக்கிறது.",
+  "The red line shows when daily rhythms first appear in the fourth ventricle choroid plexus (4VCP). The black line shows the later onset in the SCN. The weight example is illustrative.": "நான்காவது மூளை அறையின் கோரோய்டு பிளெக்சஸில் (4VCP) தினசரி அலைவு தோன்றும் நேரத்தைச் சிவப்புக் கோடு காட்டுகிறது. SCN இல் பின்னர் தோன்றும் அலைவைக் கருப்புக் கோடு காட்டுகிறது. எடை மதிப்புகள் எடுத்துக்காட்டுகள் மட்டுமே.",
+  "Paired SCN rhythms with and without choroid plexus": "கோரோய்டு பிளெக்சஸுடன் மற்றும் தனியே வளர்த்த இரு SCN பாதிகளின் அலைவுகள்",
+  "SCN bioluminescence with three lens configurations": "மூன்று லென்ஸ் அமைப்புகளில் SCN இன் உயிரொளி",
+  "Onset of PER2 rhythms in the embryonic 4VCP and SCN": "கருவின் 4VCP மற்றும் SCN இல் PER2 அலைவின் தொடக்கம்"
 }

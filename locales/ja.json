@@ -551,5 +551,13 @@
   "Several embryonic ages can fit the same weight gain. Use the mating record and the weight trend together. Keep a range of possible days when the timing is uncertain. Weight alone cannot confirm pregnancy or establish an exact stage.": "同じ体重増加に複数の胎生日齢が当てはまることがあります。交配記録と体重の推移を併せて判断し、時期が不確かな場合は日齢に幅を持たせます。体重だけで妊娠の有無や正確な発生段階は確定できません。",
   "Example · before mating → today": "例 · 交配前 → 今日",
   "Period": "周期",
-  "Gain": "増加量"
+  "Gain": "増加量",
+  "View full figure": "図全体を見る",
+  "Back to guide": "解説に戻る",
+  "Each line at upper right connects the two halves of one SCN. The lower point on the right means a shorter period with CP. The lower graph shows the reverse experiment.": "右上の各線は同じ SCN の左右を結んでいます。右側の点が低いほど、脈絡叢との共培養で周期が短くなったことを示します。下のグラフは逆の実験です。",
+  "The center image uses the 20× objective with the relay lens. Compare it with the same objective alone on the right. The white bars each represent 100 µm.": "中央は 20 倍の対物レンズにリレーレンズを加えた画像です。同じ対物レンズだけを使った右の画像と比べてください。白いスケールバーはすべて 100 µm です。",
+  "The red line shows when daily rhythms first appear in the fourth ventricle choroid plexus (4VCP). The black line shows the later onset in the SCN. The weight example is illustrative.": "赤線は第四脳室の脈絡叢（4VCP）に概日リズムが現れる時期を示します。黒線で示す SCN のリズムはそれより遅れて現れます。体重の数値は説明用の例です。",
+  "Paired SCN rhythms with and without choroid plexus": "脈絡叢との共培養の有無による SCN のリズムの比較",
+  "SCN bioluminescence with three lens configurations": "3 種類のレンズ構成で撮影した SCN の生物発光",
+  "Onset of PER2 rhythms in the embryonic 4VCP and SCN": "胎生期の 4VCP と SCN における PER2 リズムの出現時期"
 }

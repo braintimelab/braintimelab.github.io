@@ -9,8 +9,8 @@
 <link rel="icon" href="/assets/images/braintime-121x138.png">
 <link rel="stylesheet" href="/assets/site.css?v=lab-footer-2">
 <script src="/assets/site.js?v=languages" defer></script>
-<link rel="stylesheet" href="/assets/resources.css?v=6">
-<script src="/assets/resources.js" defer></script>
+<link rel="stylesheet" href="/assets/resources.css?v=7">
+<script src="/assets/resources.js?v=guides-1" defer></script>
 <!-- language metadata -->
 <link rel="stylesheet" href="/assets/languages.css">
 <script src="/assets/languages.js" defer></script>
@@ -31,7 +31,7 @@
 <header class="site-header"><div class="header-inner">
 <a class="brand" href="/ta/"><img src="/assets/images/braintime-121x138.png" alt="" width="48" height="55"><span>Braintime Lab<small>Taipei Medical University</small></span></a>
 <button class="menu-button" type="button" aria-expanded="false" aria-controls="navigation" data-menu-open-label="முதன்மைப் பட்டியைத் திற" data-menu-close-label="முதன்மைப் பட்டியை மூடு">பட்டி <span aria-hidden="true">☰</span></button>
-<nav id="navigation" class="site-nav" aria-label="முதன்மைப் பட்டி"><a href="/ta/#research">திட்டங்கள்</a><a href="/ta/members.html">உறுப்பினர்கள்</a><a href="/ta/publications.html">வெளியீடுகள்</a><a href="/ta/lectures.html">விரிவுரைகள்</a><a href="/ta/resources.html" aria-current="page">வளங்கள்</a><a href="/ta/join.html">ஏன் சேர வேண்டும்?</a><a href="https://workspace.braintime.science/workspace/#lang/ta" class="tools-link">பணியிடம்</a></nav>
+<nav id="navigation" class="site-nav" aria-label="முதன்மைப் பட்டி"><a href="/ta/#research">திட்டங்கள்</a><a href="/ta/members.html">உறுப்பினர்கள்</a><a href="/ta/publications.html">வெளியீடுகள்</a><a href="/ta/lectures.html">விரிவுரைகள்</a><a href="/ta/resources.html" aria-current="page">வளங்கள்</a><a href="https://workspace.braintime.science/workspace/#lang/ta" class="tools-link">பணியிடம்</a></nav>
 <!-- language picker -->
 <details class="language-picker">
 <summary aria-label="மொழி" title="மொழி">
@@ -91,18 +91,28 @@
     </section>
     <section class="resource-section methods" id="culture">
       <h2>திசு வளர்ப்பு நுட்பங்களும் செய்முறைகளும்</h2>
+      <ul class="guide-list">
+        <li><a href="#scn-phase">SCN இன் கட்ட வரைபடத்தை எப்படிப் படிப்பது?</a></li>
+        <li><a href="#scn-pace">கோரோய்டு பிளெக்சஸ் SCN கடிகாரத்தின் வேகத்தை மாற்றுமா?</a></li>
+        <li><a href="#relay-lens">நுண்ணோக்கியில் ரிலே லென்ஸை ஏன் சேர்க்க வேண்டும்?</a></li>
+        <li><a href="#pregnancy-weight">தாயின் எடையிலிருந்து கருவின் வயதை எப்படி மதிப்பிடுவது?</a></li>
+      </ul>
       <article class="method-guide" id="scn-phase">
-        <div>
-          <h3>SCN இன் கட்ட வரைபடத்தை எப்படிப் படிப்பது?</h3>
+        <header class="guide-bar">
+          <h3 id="scn-phase-title">SCN இன் கட்ட வரைபடத்தை எப்படிப் படிப்பது?</h3>
+          <button type="button" class="guide-close" aria-label="மூடு" autofocus>×</button>
+        </header>
+        <div class="guide-body">
+          <div>
           <figure class="scn-pair">
-            <a class="scn-open" href="/assets/research/scn-bmal1-analysis.png">
+            <a class="figure-open scn-open" href="/assets/research/scn-bmal1-analysis.png">
               <span class="scn-panels">
-                <span><img alt="" src="/assets/research/scn-bmal1-raw.png" width="167" height="166">மூலப் படம்</span>
+                <span><img loading="lazy" alt="" src="/assets/research/scn-bmal1-raw.png" width="167" height="166">மூலப் படம்</span>
                 <span class="scn-arrow" aria-hidden="true">→</span>
                 <span>
                   <span class="scn-processed">
-                    <img class="scn-map" alt="" src="/assets/research/scn-bmal1-clusters.png" width="157" height="166">
-                    <img class="scn-key" alt="Lead · Mid · Lag" src="/assets/research/scn-bmal1-clusters.png" width="123" height="166">
+                    <img loading="lazy" class="scn-map" alt="" src="/assets/research/scn-bmal1-clusters.png" width="157" height="166">
+                    <img loading="lazy" class="scn-key" alt="Lead · Mid · Lag" src="/assets/research/scn-bmal1-clusters.png" width="123" height="166">
                   </span>
                   கட்டக் குழுக்கள்
                 </span>
@@ -111,27 +121,36 @@
             </a>
             <figcaption>Bmal1-ELuc · Fig. 3B · 100 µm</figcaption>
           </figure>
-          <dialog class="scn-view" aria-labelledby="scn-title">
-            <div class="scn-bar">
-              <strong id="scn-title">Myung et al. · J. Neurosci. 2012 · Fig. 3B</strong>
-              <button type="button" aria-label="மூடு" autofocus>×</button>
-            </div>
-            <a href="/assets/research/scn-bmal1-analysis.png"><img alt="SCN வளர்ப்பு, Bmal1-ELuc படமெடுப்பும் தாளப் பகுப்பாய்வும்" width="1515" height="815"></a>
-            <p>ஒவ்வொரு கட்டத்திலிருந்தும் ஒரு காலத்தொடர் கிடைக்கிறது. போக்கை நீக்கிச் சமனாக்கியபின் ஒத்த தாளமுள்ள பகுதிகள் அவற்றின் கட்டத்தின் அடிப்படையில் முன்னணி, நடுநிலை, பின்தங்கிய குழுக்களாக அமைகின்றன.</p>
-          </dialog>
-        </div>
-        <div class="resource-content">
+          </div>
+          <div class="resource-content">
           <ul class="method-findings">
             <li>சுப்ராகையாஸ்மாட்டிக் நியூக்ளியஸ் (SCN) மூளையின் மைய உயிரியல் கடிகாரம். அதன் மெல்லிய திசுத் துண்டை வளர்ப்பு ஊடகத்தில் வைத்தாலும் தினசரி அலைவு தொடரும். Bmal1-ELuc என்ற ஒளி உமிழும் குறிகாட்டி மூலம் Bmal1 என்ற கடிகார மரபணுவின் செயல்பாட்டு மாற்றங்களைக் காணலாம்.</li>
             <li>ஒரு படம் ஒரு கணத்தின் ஒளிர்வையே காட்டும். பதிவு முழுவதும் ஒரே சிறிய கட்டத்தின் ஒளிர்வைக் காலத்துக்கு எதிராக வரைந்து பாருங்கள். அடிப்படை அளவில் மெதுவாக ஏற்படும் மாற்றத்தை நீக்கி, வளைவுகளை ஒரே அளவுகோலுக்குக் கொண்டு வந்தால் உச்ச நேரங்களை ஒப்பிடலாம்.</li>
             <li>ஒத்த அலைவுள்ள பகுதிகளை ஒன்றாகத் தொகுக்கவும். இங்கு முதலில் சிவப்பு, அடுத்து பச்சை, இறுதியாக ஊதாப் பகுதிகள் உச்சத்தை அடைகின்றன. இந்த நேர வேறுபாடே கட்ட வேறுபாடு. ஒரு படத்தில் அதிகம் ஒளிரும் பகுதி முதலில் உச்சத்தை அடைய வேண்டும் என்றில்லை.</li>
           </ul>
           <small class="method-links" role="note"><a href="https://doi.org/10.1523/JNEUROSCI.5586-11.2012">Myung et al. · J. Neurosci. 2012</a></small>
+          </div>
+        </div>
+        <div class="full-figure" hidden>
+          <button type="button" class="guide-back"><span aria-hidden="true">← </span>விளக்கத்திற்குத் திரும்புக</button>
+          <a href="/assets/research/scn-bmal1-analysis.png"><img alt="SCN வளர்ப்பு, Bmal1-ELuc படமெடுப்பும் தாளப் பகுப்பாய்வும்" width="1515" height="815"></a>
+          <p><small>Myung et al. · J. Neurosci. 2012 · Fig. 3B</small> ஒவ்வொரு கட்டத்திலிருந்தும் ஒரு காலத்தொடர் கிடைக்கிறது. போக்கை நீக்கிச் சமனாக்கியபின் ஒத்த தாளமுள்ள பகுதிகள் அவற்றின் கட்டத்தின் அடிப்படையில் முன்னணி, நடுநிலை, பின்தங்கிய குழுக்களாக அமைகின்றன.</p>
         </div>
       </article>
       <article class="method-guide" id="scn-pace">
-        <div>
-          <h3>கோரோய்டு பிளெக்சஸ் SCN கடிகாரத்தின் வேகத்தை மாற்றுமா?</h3>
+        <header class="guide-bar">
+          <h3 id="scn-pace-title">கோரோய்டு பிளெக்சஸ் SCN கடிகாரத்தின் வேகத்தை மாற்றுமா?</h3>
+          <button type="button" class="guide-close" aria-label="மூடு" autofocus>×</button>
+        </header>
+        <div class="guide-body">
+          <div>
+          <figure class="guide-preview">
+            <a class="figure-open" href="/assets/research/cp-scn-fig5.webp">
+              <img loading="lazy" src="/assets/research/cp-scn-fig5-preview.webp" alt="கோரோய்டு பிளெக்சஸுடன் மற்றும் தனியே வளர்த்த இரு SCN பாதிகளின் அலைவுகள்" width="814" height="551">
+              <span class="scn-expand">முழுப் படத்தைக் காண்க<span aria-hidden="true"> ⤢</span></span>
+            </a>
+            <figcaption>Myung et al. · Fig. 5</figcaption>
+          </figure>
           <table class="method-example">
             <thead><tr><th scope="col">எடுத்துக்காட்டு · அடுத்தடுத்த உச்ச நேரங்கள் (மணி)</th><th scope="col">சுழற்சிக் காலம்</th></tr></thead>
             <tbody>
@@ -139,38 +158,72 @@
             <tr><td>0 → 23 → 46</td><td>23 h</td></tr>
             </tbody>
           </table>
-        </div>
-        <div class="resource-content">
+          </div>
+          <div class="resource-content">
           <ul class="method-findings">
             <li>மூளைத் தண்டுவடத் திரவத்தை உருவாக்கும் கோரோய்டு பிளெக்சஸுக்கு (CP) தனிக் கடிகாரம் உண்டு. ஒரே SCN இன் ஒரு பாதியைத் தனியாகவும் மறுபாதியை CP உடனும் வளர்த்து ஆய்வாளர்கள் ஒப்பிட்டனர்.</li>
             <li>இந்த ஒப்பீட்டில் SCN இல் மட்டுமே PER2::LUC என்ற ஒளிக் குறிகாட்டி இருந்தது. இரு திசுக்களும் ஒரே தட்டில் இருந்தாலும் பதிவான அலைவில் ஏற்பட்ட மாற்றம் SCN இலிருந்து வந்ததை இதனால் அறிய முடிந்தது.</li>
             <li>அடுத்தடுத்த இரு உச்சங்களுக்கு இடைப்பட்ட நேரமே ஒரு சுழற்சியின் காலம். CP உடன் வளர்த்தபோது SCN இன் சுழற்சிக் காலம் குறைந்தது. மாறாக CP மட்டும் ஒளிர்ந்தபோது அதன் சுழற்சிக் காலத்தில் மாற்றம் எதுவும் கண்டறியப்படவில்லை.</li>
           </ul>
-          <small class="method-links" role="note"><a href="https://doi.org/10.1038/s41467-018-03507-2">Myung et al. · Nat. Commun. 2018</a></small>
+          <small class="method-links" role="note"><a href="https://doi.org/10.1038/s41467-018-03507-2">Myung et al. · Nat. Commun. 2018</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
+          </div>
+        </div>
+        <div class="full-figure" hidden>
+          <button type="button" class="guide-back"><span aria-hidden="true">← </span>விளக்கத்திற்குத் திரும்புக</button>
+          <a href="/assets/research/cp-scn-fig5.webp"><img alt="கோரோய்டு பிளெக்சஸுடன் மற்றும் தனியே வளர்த்த இரு SCN பாதிகளின் அலைவுகள்" width="1628" height="1102"></a>
+          <p><small>Myung et al. · Fig. 5</small> மேல் வலப்புறத்தில் ஒவ்வொரு கோடும் ஒரே SCN இன் இரு பாதிகளை இணைக்கிறது. வலப்புறப் புள்ளி கீழே இருந்தால் CP உடன் சுழற்சிக் காலம் குறைகிறது. கீழுள்ள வரைபடம் எதிர் சோதனையைக் காட்டுகிறது.</p>
         </div>
       </article>
       <article class="method-guide" id="relay-lens">
-        <div>
-          <h3>நுண்ணோக்கியில் ரிலே லென்ஸை ஏன் சேர்க்க வேண்டும்?</h3>
+        <header class="guide-bar">
+          <h3 id="relay-lens-title">நுண்ணோக்கியில் ரிலே லென்ஸை ஏன் சேர்க்க வேண்டும்?</h3>
+          <button type="button" class="guide-close" aria-label="மூடு" autofocus>×</button>
+        </header>
+        <div class="guide-body">
+          <div>
+          <figure class="guide-preview">
+            <a class="figure-open" href="/assets/research/optics-fig2.jpg">
+              <img loading="lazy" src="/assets/research/optics-fig2a.webp" alt="மூன்று லென்ஸ் அமைப்புகளில் SCN இன் உயிரொளி" width="856" height="417">
+              <span class="scn-expand">முழுப் படத்தைக் காண்க<span aria-hidden="true"> ⤢</span></span>
+            </a>
+            <figcaption>Myung · Fig. 2A · 100 µm</figcaption>
+          </figure>
           <table class="method-example">
             <thead><tr><th scope="col">பொருளருகு லென்ஸ் × ரிலே லென்ஸ்</th><th scope="col">மொத்த உருப்பெருக்கம்</th></tr></thead>
             <tbody>
             <tr><td>20 × 0.55</td><td>11×</td></tr>
             </tbody>
           </table>
-        </div>
-        <div class="resource-content">
+          </div>
+          <div class="resource-content">
           <ul class="method-findings">
             <li>திசுத் துண்டு மிகக் குறைவான ஒளியையே வெளியிடும். நீண்ட நேரம் ஒளியைச் சேகரித்தால் அதிக ஒளி கிடைக்கும். ஆனால் ஒவ்வொரு படமும் நீண்ட நேரச் சராசரியைக் காட்டுவதால் வேகமான மாற்றங்களைக் காண்பது கடினம்.</li>
             <li>உயர் எண் துளையளவு கொண்ட பொருளருகு லென்ஸ் விரிந்த கோணத்திலிருந்து ஒளியைத் திரட்டும். படத்தைச் சுருக்கும் ரிலே லென்ஸ் அந்த ஒளியைக் குறைவான கேமரா பிக்சல்களில் குவிக்கும். எடுத்துக்காட்டில் ஆய்வில் பயன்படுத்திய மொத்த உருப்பெருக்கத்தைக் காணலாம்.</li>
             <li>ஒரே ஒளிப்பதிவு நேரத்தில் திசுவின் சமிக்ஞையையும் பின்னணியையும் ஒப்பிடுங்கள். இந்த ஆய்வில் சமிக்ஞை கேமராவின் இரைச்சலை விஞ்சியதால் ஒளிப்பதிவு நேரத்தைக் குறைக்க முடிந்தது. பகுதிகளின் அளவை ஒப்பிடும் முன் படத்தின் அளவுகோலைப் பாருங்கள்.</li>
           </ul>
-          <small class="method-links" role="note"><a href="https://doi.org/10.3390/s24186041">Myung · Sensors 2024</a></small>
+          <small class="method-links" role="note"><a href="https://doi.org/10.3390/s24186041">Myung · Sensors 2024</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
+          </div>
+        </div>
+        <div class="full-figure" hidden>
+          <button type="button" class="guide-back"><span aria-hidden="true">← </span>விளக்கத்திற்குத் திரும்புக</button>
+          <a href="/assets/research/optics-fig2.jpg"><img alt="மூன்று லென்ஸ் அமைப்புகளில் SCN இன் உயிரொளி" width="1508" height="994"></a>
+          <p><small>Myung · Fig. 2</small> நடுப் படத்தில் 20× பொருளருகு லென்ஸுடன் ரிலே லென்ஸும் உள்ளது. வலப்புறப் படத்தில் அதே பொருளருகு லென்ஸ் மட்டும் உள்ளது. ஒவ்வொரு வெள்ளைப் பட்டையும் 100 µm குறிக்கிறது.</p>
         </div>
       </article>
       <article class="method-guide" id="pregnancy-weight">
-        <div>
-          <h3>தாயின் எடையிலிருந்து கருவின் வயதை எப்படி மதிப்பிடுவது?</h3>
+        <header class="guide-bar">
+          <h3 id="pregnancy-weight-title">தாயின் எடையிலிருந்து கருவின் வயதை எப்படி மதிப்பிடுவது?</h3>
+          <button type="button" class="guide-close" aria-label="மூடு" autofocus>×</button>
+        </header>
+        <div class="guide-body">
+          <div>
+          <figure class="guide-preview">
+            <a class="figure-open" href="/assets/research/embryo-fig1.webp">
+              <img loading="lazy" src="/assets/research/vitet-clock-onset.webp" alt="கருவின் 4VCP மற்றும் SCN இல் PER2 அலைவின் தொடக்கம்" width="900" height="242">
+              <span class="scn-expand">முழுப் படத்தைக் காண்க<span aria-hidden="true"> ⤢</span></span>
+            </a>
+            <figcaption>Vitet et al. · Fig. 1B · v4</figcaption>
+          </figure>
           <table class="method-example">
             <thead><tr><th scope="col">எடுத்துக்காட்டு · இனச்சேர்க்கைக்கு முன் → இன்று</th><th scope="col">அதிகரிப்பு</th></tr></thead>
             <tbody>
@@ -178,14 +231,20 @@
             <tr><td>25 g → 26 g</td><td>+1 g</td></tr>
             </tbody>
           </table>
-        </div>
-        <div class="resource-content">
+          </div>
+          <div class="resource-content">
           <ul class="method-findings">
             <li>E14.5 என்றால் கருவின் வயது பதினான்கரை நாட்கள். சுட்டெலிக் கருவில் PER2 இன் தினசரி அலைவு SCN ஐ விட நான்காவது மூளை அறையின் கோரோய்டு பிளெக்சஸில் முன்னதாகத் தோன்றியது. இரு திசுக்களையும் ஒப்பிட மாதிரி எடுத்தபோது கருவின் வயது தெரிய வேண்டும்.</li>
             <li>ஒவ்வொரு பெண் சுட்டெலியின் எடையையும் இனச்சேர்க்கைக்கு முன் அதன் சொந்த எடையுடன் ஒப்பிடுங்கள். எடுத்துக்காட்டில் இன்று இரண்டின் எடையும் 26 g. ஆனால் ஒன்றின் எடை 4 g, மற்றொன்றின் எடை 1 g மட்டுமே கூடியுள்ளது. தொடர்ந்து அளந்தால் எடை கூடும் போக்கு தெரியும்.</li>
             <li>ஒரே எடை அதிகரிப்பு கருவின் வெவ்வேறு வயதுகளில் ஏற்படலாம். இனச்சேர்க்கைப் பதிவையும் எடை மாற்றத்தையும் சேர்த்துப் பாருங்கள். நேரம் உறுதியாகத் தெரியாவிட்டால் சாத்தியமான நாட்களின் வரம்பைக் குறிக்கவும். எடையை மட்டும் வைத்து கர்ப்பத்தையோ சரியான வளர்ச்சி நிலையையோ உறுதிப்படுத்த முடியாது.</li>
           </ul>
-          <small class="method-links" role="note"><a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v5">Vitet et al. · bioRxiv · <span>முன்பதிப்பு</span></a><span class="method-credit"><span>தாயின் எடையிலிருந்து கருவின் வயதைக் கணித்தல்</span> · Hélène Vitet</span></small>
+          <small class="method-links" role="note"><a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v5">Vitet et al. · bioRxiv · <span>முன்பதிப்பு</span></a> · <a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v4">Fig. 1 · v4</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="method-credit"><span>தாயின் எடையிலிருந்து கருவின் வயதைக் கணித்தல்</span> · Hélène Vitet</span></small>
+          </div>
+        </div>
+        <div class="full-figure" hidden>
+          <button type="button" class="guide-back"><span aria-hidden="true">← </span>விளக்கத்திற்குத் திரும்புக</button>
+          <a href="/assets/research/embryo-fig1.webp"><img alt="கருவின் 4VCP மற்றும் SCN இல் PER2 அலைவின் தொடக்கம்" width="1660" height="2123"></a>
+          <p><small>Vitet et al. · Fig. 1 · v4</small> நான்காவது மூளை அறையின் கோரோய்டு பிளெக்சஸில் (4VCP) தினசரி அலைவு தோன்றும் நேரத்தைச் சிவப்புக் கோடு காட்டுகிறது. SCN இல் பின்னர் தோன்றும் அலைவைக் கருப்புக் கோடு காட்டுகிறது. எடை மதிப்புகள் எடுத்துக்காட்டுகள் மட்டுமே.</p>
         </div>
       </article>
     </section>

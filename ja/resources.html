@@ -9,8 +9,8 @@
 <link rel="icon" href="/assets/images/braintime-121x138.png">
 <link rel="stylesheet" href="/assets/site.css?v=lab-footer-2">
 <script src="/assets/site.js?v=languages" defer></script>
-<link rel="stylesheet" href="/assets/resources.css?v=6">
-<script src="/assets/resources.js" defer></script>
+<link rel="stylesheet" href="/assets/resources.css?v=7">
+<script src="/assets/resources.js?v=guides-1" defer></script>
 <!-- language metadata -->
 <link rel="stylesheet" href="/assets/languages.css">
 <script src="/assets/languages.js" defer></script>
@@ -31,7 +31,7 @@
 <header class="site-header"><div class="header-inner">
 <a class="brand" href="/ja/"><img src="/assets/images/braintime-121x138.png" alt="" width="48" height="55"><span>ブレインタイム研究室<small>台北医学大学</small></span></a>
 <button class="menu-button" type="button" aria-expanded="false" aria-controls="navigation" data-menu-open-label="メインメニューを開く" data-menu-close-label="メインメニューを閉じる">メニュー <span aria-hidden="true">☰</span></button>
-<nav id="navigation" class="site-nav" aria-label="メインメニュー"><a href="/ja/#research">研究</a><a href="/ja/members.html">メンバー</a><a href="/ja/publications.html">研究業績</a><a href="/ja/lectures.html">講義・セミナー</a><a href="/ja/resources.html" aria-current="page">資料</a><a href="/ja/join.html">研究室案内</a><a href="https://workspace.braintime.science/workspace/#lang/ja" class="tools-link">ワークスペース</a></nav>
+<nav id="navigation" class="site-nav" aria-label="メインメニュー"><a href="/ja/#research">研究</a><a href="/ja/members.html">メンバー</a><a href="/ja/publications.html">研究業績</a><a href="/ja/lectures.html">講義・セミナー</a><a href="/ja/resources.html" aria-current="page">資料</a><a href="https://workspace.braintime.science/workspace/#lang/ja" class="tools-link">ワークスペース</a></nav>
 <!-- language picker -->
 <details class="language-picker">
 <summary aria-label="言語を選択" title="言語を選択">
@@ -91,18 +91,28 @@
     </section>
     <section class="resource-section methods" id="culture">
       <h2>培養技術と実験プロトコル</h2>
+      <ul class="guide-list">
+        <li><a href="#scn-phase">SCN の位相マップはどう読む？</a></li>
+        <li><a href="#scn-pace">脈絡叢は SCN の時計の進み方を変える？</a></li>
+        <li><a href="#relay-lens">顕微鏡にリレーレンズを加えるのはなぜ？</a></li>
+        <li><a href="#pregnancy-weight">母マウスの体重から胎生日齢をどう推定する？</a></li>
+      </ul>
       <article class="method-guide" id="scn-phase">
-        <div>
-          <h3>SCN の位相マップはどう読む？</h3>
+        <header class="guide-bar">
+          <h3 id="scn-phase-title">SCN の位相マップはどう読む？</h3>
+          <button type="button" class="guide-close" aria-label="閉じる" autofocus>×</button>
+        </header>
+        <div class="guide-body">
+          <div>
           <figure class="scn-pair">
-            <a class="scn-open" href="/assets/research/scn-bmal1-analysis.png">
+            <a class="figure-open scn-open" href="/assets/research/scn-bmal1-analysis.png">
               <span class="scn-panels">
-                <span><img alt="" src="/assets/research/scn-bmal1-raw.png" width="167" height="166">原画像</span>
+                <span><img loading="lazy" alt="" src="/assets/research/scn-bmal1-raw.png" width="167" height="166">原画像</span>
                 <span class="scn-arrow" aria-hidden="true">→</span>
                 <span>
                   <span class="scn-processed">
-                    <img class="scn-map" alt="" src="/assets/research/scn-bmal1-clusters.png" width="157" height="166">
-                    <img class="scn-key" alt="Lead · Mid · Lag" src="/assets/research/scn-bmal1-clusters.png" width="123" height="166">
+                    <img loading="lazy" class="scn-map" alt="" src="/assets/research/scn-bmal1-clusters.png" width="157" height="166">
+                    <img loading="lazy" class="scn-key" alt="Lead · Mid · Lag" src="/assets/research/scn-bmal1-clusters.png" width="123" height="166">
                   </span>
                   位相クラスター
                 </span>
@@ -111,27 +121,36 @@
             </a>
             <figcaption>Bmal1-ELuc · Fig. 3B · 100 µm</figcaption>
           </figure>
-          <dialog class="scn-view" aria-labelledby="scn-title">
-            <div class="scn-bar">
-              <strong id="scn-title">Myung et al. · J. Neurosci. 2012 · Fig. 3B</strong>
-              <button type="button" aria-label="閉じる" autofocus>×</button>
-            </div>
-            <a href="/assets/research/scn-bmal1-analysis.png"><img alt="視交叉上核（SCN）の培養、Bmal1-ELuc イメージングとリズム解析" width="1515" height="815"></a>
-            <p>格子ごとに時系列を抽出し、トレンドを除去して正規化します。リズムの類似性から、位相が進んだ群、中間の群、遅れた群に分かれます。</p>
-          </dialog>
-        </div>
-        <div class="resource-content">
+          </div>
+          <div class="resource-content">
           <ul class="method-findings">
             <li>視交叉上核（SCN）は脳の中枢時計です。薄い切片にして培養しても、時を刻み続けます。Bmal1-ELuc というレポーターの発光から、時計遺伝子 Bmal1 の活性の変化を追えます。</li>
             <li>1 枚の画像が示すのは、ある瞬間の明るさです。記録全体にわたって同じ小さな区画の明るさを追うと、リズムが描けます。ベースラインの緩やかな変動を除き、波形を正規化すると、タイミングを比較しやすくなります。</li>
             <li>リズムが似た領域をまとめます。この図では赤の領域が最初にピークを迎え、緑、紫の順に続きます。このタイミングの違いが位相差です。ある瞬間に最も明るい場所が最初にピークを迎えるとは限りません。</li>
           </ul>
           <small class="method-links" role="note"><a href="https://doi.org/10.1523/JNEUROSCI.5586-11.2012">Myung et al. · J. Neurosci. 2012</a></small>
+          </div>
+        </div>
+        <div class="full-figure" hidden>
+          <button type="button" class="guide-back"><span aria-hidden="true">← </span>解説に戻る</button>
+          <a href="/assets/research/scn-bmal1-analysis.png"><img alt="視交叉上核（SCN）の培養、Bmal1-ELuc イメージングとリズム解析" width="1515" height="815"></a>
+          <p><small>Myung et al. · J. Neurosci. 2012 · Fig. 3B</small> 格子ごとに時系列を抽出し、トレンドを除去して正規化します。リズムの類似性から、位相が進んだ群、中間の群、遅れた群に分かれます。</p>
         </div>
       </article>
       <article class="method-guide" id="scn-pace">
-        <div>
-          <h3>脈絡叢は SCN の時計の進み方を変える？</h3>
+        <header class="guide-bar">
+          <h3 id="scn-pace-title">脈絡叢は SCN の時計の進み方を変える？</h3>
+          <button type="button" class="guide-close" aria-label="閉じる" autofocus>×</button>
+        </header>
+        <div class="guide-body">
+          <div>
+          <figure class="guide-preview">
+            <a class="figure-open" href="/assets/research/cp-scn-fig5.webp">
+              <img loading="lazy" src="/assets/research/cp-scn-fig5-preview.webp" alt="脈絡叢との共培養の有無による SCN のリズムの比較" width="814" height="551">
+              <span class="scn-expand">図全体を見る<span aria-hidden="true"> ⤢</span></span>
+            </a>
+            <figcaption>Myung et al. · Fig. 5</figcaption>
+          </figure>
           <table class="method-example">
             <thead><tr><th scope="col">例 · 連続するピークの時刻（時間）</th><th scope="col">周期</th></tr></thead>
             <tbody>
@@ -139,38 +158,72 @@
             <tr><td>0 → 23 → 46</td><td>23 h</td></tr>
             </tbody>
           </table>
-        </div>
-        <div class="resource-content">
+          </div>
+          <div class="resource-content">
           <ul class="method-findings">
             <li>脳脊髄液を作る脈絡叢（CP）には独自の時計があります。SCN への影響を調べるため、同じ SCN の片側を単独で、もう片側を脈絡叢と一緒に培養して比較しました。</li>
             <li>この比較では、発光レポーター PER2::LUC を持つのは SCN だけです。培養皿の中に 2 種類の組織があっても、記録したリズムの変化が SCN に由来するとわかります。</li>
             <li>あるピークから次のピークまでの時間が周期です。脈絡叢との共培養で SCN の周期は短くなりました。逆に脈絡叢だけが発光する条件では、脈絡叢の周期に明らかな変化は見られませんでした。</li>
           </ul>
-          <small class="method-links" role="note"><a href="https://doi.org/10.1038/s41467-018-03507-2">Myung et al. · Nat. Commun. 2018</a></small>
+          <small class="method-links" role="note"><a href="https://doi.org/10.1038/s41467-018-03507-2">Myung et al. · Nat. Commun. 2018</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
+          </div>
+        </div>
+        <div class="full-figure" hidden>
+          <button type="button" class="guide-back"><span aria-hidden="true">← </span>解説に戻る</button>
+          <a href="/assets/research/cp-scn-fig5.webp"><img alt="脈絡叢との共培養の有無による SCN のリズムの比較" width="1628" height="1102"></a>
+          <p><small>Myung et al. · Fig. 5</small> 右上の各線は同じ SCN の左右を結んでいます。右側の点が低いほど、脈絡叢との共培養で周期が短くなったことを示します。下のグラフは逆の実験です。</p>
         </div>
       </article>
       <article class="method-guide" id="relay-lens">
-        <div>
-          <h3>顕微鏡にリレーレンズを加えるのはなぜ？</h3>
+        <header class="guide-bar">
+          <h3 id="relay-lens-title">顕微鏡にリレーレンズを加えるのはなぜ？</h3>
+          <button type="button" class="guide-close" aria-label="閉じる" autofocus>×</button>
+        </header>
+        <div class="guide-body">
+          <div>
+          <figure class="guide-preview">
+            <a class="figure-open" href="/assets/research/optics-fig2.jpg">
+              <img loading="lazy" src="/assets/research/optics-fig2a.webp" alt="3 種類のレンズ構成で撮影した SCN の生物発光" width="856" height="417">
+              <span class="scn-expand">図全体を見る<span aria-hidden="true"> ⤢</span></span>
+            </a>
+            <figcaption>Myung · Fig. 2A · 100 µm</figcaption>
+          </figure>
           <table class="method-example">
             <thead><tr><th scope="col">対物レンズの倍率 × リレーレンズの倍率</th><th scope="col">実効倍率</th></tr></thead>
             <tbody>
             <tr><td>20 × 0.55</td><td>11×</td></tr>
             </tbody>
           </table>
-        </div>
-        <div class="resource-content">
+          </div>
+          <div class="resource-content">
           <ul class="method-findings">
             <li>組織切片の発光は非常に微弱です。露光を長くすれば多くの光を集められますが、1 枚の画像に長い時間の信号が平均され、速い変化を捉えにくくなります。</li>
             <li>開口数の大きい対物レンズは、より広い角度から光を集めます。縮小リレーレンズでその光をカメラの少数の画素に集めます。例はこの研究で使った実効倍率です。</li>
             <li>同じ露光時間で組織の信号と背景を比べます。この研究では信号がカメラのノイズを上回り、露光時間を短縮できました。領域の大きさを比べる前に画像のスケールを確認しましょう。</li>
           </ul>
-          <small class="method-links" role="note"><a href="https://doi.org/10.3390/s24186041">Myung · Sensors 2024</a></small>
+          <small class="method-links" role="note"><a href="https://doi.org/10.3390/s24186041">Myung · Sensors 2024</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
+          </div>
+        </div>
+        <div class="full-figure" hidden>
+          <button type="button" class="guide-back"><span aria-hidden="true">← </span>解説に戻る</button>
+          <a href="/assets/research/optics-fig2.jpg"><img alt="3 種類のレンズ構成で撮影した SCN の生物発光" width="1508" height="994"></a>
+          <p><small>Myung · Fig. 2</small> 中央は 20 倍の対物レンズにリレーレンズを加えた画像です。同じ対物レンズだけを使った右の画像と比べてください。白いスケールバーはすべて 100 µm です。</p>
         </div>
       </article>
       <article class="method-guide" id="pregnancy-weight">
-        <div>
-          <h3>母マウスの体重から胎生日齢をどう推定する？</h3>
+        <header class="guide-bar">
+          <h3 id="pregnancy-weight-title">母マウスの体重から胎生日齢をどう推定する？</h3>
+          <button type="button" class="guide-close" aria-label="閉じる" autofocus>×</button>
+        </header>
+        <div class="guide-body">
+          <div>
+          <figure class="guide-preview">
+            <a class="figure-open" href="/assets/research/embryo-fig1.webp">
+              <img loading="lazy" src="/assets/research/vitet-clock-onset.webp" alt="胎生期の 4VCP と SCN における PER2 リズムの出現時期" width="900" height="242">
+              <span class="scn-expand">図全体を見る<span aria-hidden="true"> ⤢</span></span>
+            </a>
+            <figcaption>Vitet et al. · Fig. 1B · v4</figcaption>
+          </figure>
           <table class="method-example">
             <thead><tr><th scope="col">例 · 交配前 → 今日</th><th scope="col">増加量</th></tr></thead>
             <tbody>
@@ -178,14 +231,20 @@
             <tr><td>25 g → 26 g</td><td>+1 g</td></tr>
             </tbody>
           </table>
-        </div>
-        <div class="resource-content">
+          </div>
+          <div class="resource-content">
           <ul class="method-findings">
             <li>E14.5 は胎生 14 日半を表します。マウスの胚では PER2 の概日リズムが SCN よりも先に第四脳室の脈絡叢に現れました。両組織の比較には採取時の胎生日齢が重要です。</li>
             <li>それぞれの母マウスについて交配前の体重と比較します。例では現在の体重はどちらも 26 g ですが、一方は 4 g、もう一方は 1 g しか増えていません。繰り返し測ると増加の経過がわかります。</li>
             <li>同じ体重増加に複数の胎生日齢が当てはまることがあります。交配記録と体重の推移を併せて判断し、時期が不確かな場合は日齢に幅を持たせます。体重だけで妊娠の有無や正確な発生段階は確定できません。</li>
           </ul>
-          <small class="method-links" role="note"><a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v5">Vitet et al. · bioRxiv · <span>プレプリント</span></a><span class="method-credit"><span>母体重からの胎生日齢の推定</span> · Hélène Vitet</span></small>
+          <small class="method-links" role="note"><a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v5">Vitet et al. · bioRxiv · <span>プレプリント</span></a> · <a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v4">Fig. 1 · v4</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="method-credit"><span>母体重からの胎生日齢の推定</span> · Hélène Vitet</span></small>
+          </div>
+        </div>
+        <div class="full-figure" hidden>
+          <button type="button" class="guide-back"><span aria-hidden="true">← </span>解説に戻る</button>
+          <a href="/assets/research/embryo-fig1.webp"><img alt="胎生期の 4VCP と SCN における PER2 リズムの出現時期" width="1660" height="2123"></a>
+          <p><small>Vitet et al. · Fig. 1 · v4</small> 赤線は第四脳室の脈絡叢（4VCP）に概日リズムが現れる時期を示します。黒線で示す SCN のリズムはそれより遅れて現れます。体重の数値は説明用の例です。</p>
         </div>
       </article>
     </section>

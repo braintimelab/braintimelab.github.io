@@ -549,5 +549,13 @@
   "Several embryonic ages can fit the same weight gain. Use the mating record and the weight trend together. Keep a range of possible days when the timing is uncertain. Weight alone cannot confirm pregnancy or establish an exact stage.": "Cùng một mức tăng cân có thể ứng với nhiều tuổi phôi. Hãy xem cả hồ sơ giao phối và diễn biến cân nặng. Nếu chưa chắc chắn, hãy ghi một khoảng tuổi. Chỉ dựa vào cân nặng thì không thể xác nhận có thai hay xác định chính xác giai đoạn phát triển.",
   "Example · before mating → today": "Ví dụ · trước giao phối → hôm nay",
   "Period": "Chu kỳ",
-  "Gain": "Tăng"
+  "Gain": "Tăng",
+  "View full figure": "Xem toàn bộ hình",
+  "Back to guide": "Trở lại phần giải thích",
+  "Each line at upper right connects the two halves of one SCN. The lower point on the right means a shorter period with CP. The lower graph shows the reverse experiment.": "Mỗi đường ở góc trên bên phải nối hai nửa của cùng một SCN. Điểm bên phải thấp hơn cho thấy chu kỳ ngắn hơn khi nuôi cùng CP. Đồ thị phía dưới cho thấy thí nghiệm ngược lại.",
+  "The center image uses the 20× objective with the relay lens. Compare it with the same objective alone on the right. The white bars each represent 100 µm.": "Ảnh giữa dùng vật kính 20× kèm thấu kính chuyển tiếp. Hãy so sánh với ảnh bên phải chỉ dùng cùng vật kính đó. Mỗi vạch trắng ứng với 100 µm.",
+  "The red line shows when daily rhythms first appear in the fourth ventricle choroid plexus (4VCP). The black line shows the later onset in the SCN. The weight example is illustrative.": "Đường đỏ cho biết khi nào nhịp ngày đêm xuất hiện ở đám rối màng mạch não thất tư (4VCP). Đường đen cho thấy nhịp xuất hiện muộn hơn ở SCN. Số liệu cân nặng chỉ để minh họa.",
+  "Paired SCN rhythms with and without choroid plexus": "So sánh nhịp của hai nửa SCN khi nuôi cùng và không cùng đám rối màng mạch",
+  "SCN bioluminescence with three lens configurations": "Phát quang sinh học của SCN với ba cấu hình thấu kính",
+  "Onset of PER2 rhythms in the embryonic 4VCP and SCN": "Thời điểm xuất hiện nhịp PER2 ở 4VCP và SCN của phôi"
 }

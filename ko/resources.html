@@ -9,8 +9,8 @@
 <link rel="icon" href="/assets/images/braintime-121x138.png">
 <link rel="stylesheet" href="/assets/site.css?v=lab-footer-2">
 <script src="/assets/site.js?v=languages" defer></script>
-<link rel="stylesheet" href="/assets/resources.css?v=6">
-<script src="/assets/resources.js" defer></script>
+<link rel="stylesheet" href="/assets/resources.css?v=7">
+<script src="/assets/resources.js?v=guides-1" defer></script>
 <!-- language metadata -->
 <link rel="stylesheet" href="/assets/languages.css">
 <script src="/assets/languages.js" defer></script>
@@ -31,7 +31,7 @@
 <header class="site-header"><div class="header-inner">
 <a class="brand" href="/ko/"><img src="/assets/images/braintime-121x138.png" alt="" width="48" height="55"><span>뇌시간연구실<small>타이베이 의과대학교</small></span></a>
 <button class="menu-button" type="button" aria-expanded="false" aria-controls="navigation" data-menu-open-label="사이트 메뉴 열기" data-menu-close-label="사이트 메뉴 닫기">메뉴 <span aria-hidden="true">☰</span></button>
-<nav id="navigation" class="site-nav" aria-label="주 메뉴"><a href="/ko/#research">연구</a><a href="/ko/members.html">실원</a><a href="/ko/publications.html">연구 성과</a><a href="/ko/lectures.html">강의·세미나</a><a href="/ko/resources.html" aria-current="page">자료</a><a href="/ko/join.html">함께 연구하기</a><a href="https://workspace.braintime.science/workspace/#lang/ko" class="tools-link">작업공간</a></nav>
+<nav id="navigation" class="site-nav" aria-label="주 메뉴"><a href="/ko/#research">연구</a><a href="/ko/members.html">실원</a><a href="/ko/publications.html">연구 성과</a><a href="/ko/lectures.html">강의·세미나</a><a href="/ko/resources.html" aria-current="page">자료</a><a href="https://workspace.braintime.science/workspace/#lang/ko" class="tools-link">작업공간</a></nav>
 <!-- language picker -->
 <details class="language-picker">
 <summary aria-label="언어 선택" title="언어 선택">
@@ -91,18 +91,28 @@
     </section>
     <section class="resource-section methods" id="culture">
       <h2>배양 기법과 실험 프로토콜</h2>
+      <ul class="guide-list">
+        <li><a href="#scn-phase">SCN의 위상 지도는 어떻게 읽을까요?</a></li>
+        <li><a href="#scn-pace">맥락얼기는 SCN 시계의 속도를 바꿀까요?</a></li>
+        <li><a href="#relay-lens">현미경에 릴레이 렌즈를 왜 추가할까요?</a></li>
+        <li><a href="#pregnancy-weight">어미의 체중으로 배아 일령을 어떻게 추정할까요?</a></li>
+      </ul>
       <article class="method-guide" id="scn-phase">
-        <div>
-          <h3>SCN의 위상 지도는 어떻게 읽을까요?</h3>
+        <header class="guide-bar">
+          <h3 id="scn-phase-title">SCN의 위상 지도는 어떻게 읽을까요?</h3>
+          <button type="button" class="guide-close" aria-label="닫기" autofocus>×</button>
+        </header>
+        <div class="guide-body">
+          <div>
           <figure class="scn-pair">
-            <a class="scn-open" href="/assets/research/scn-bmal1-analysis.png">
+            <a class="figure-open scn-open" href="/assets/research/scn-bmal1-analysis.png">
               <span class="scn-panels">
-                <span><img alt="" src="/assets/research/scn-bmal1-raw.png" width="167" height="166">원본 영상</span>
+                <span><img loading="lazy" alt="" src="/assets/research/scn-bmal1-raw.png" width="167" height="166">원본 영상</span>
                 <span class="scn-arrow" aria-hidden="true">→</span>
                 <span>
                   <span class="scn-processed">
-                    <img class="scn-map" alt="" src="/assets/research/scn-bmal1-clusters.png" width="157" height="166">
-                    <img class="scn-key" alt="Lead · Mid · Lag" src="/assets/research/scn-bmal1-clusters.png" width="123" height="166">
+                    <img loading="lazy" class="scn-map" alt="" src="/assets/research/scn-bmal1-clusters.png" width="157" height="166">
+                    <img loading="lazy" class="scn-key" alt="Lead · Mid · Lag" src="/assets/research/scn-bmal1-clusters.png" width="123" height="166">
                   </span>
                   위상 군집
                 </span>
@@ -111,27 +121,36 @@
             </a>
             <figcaption>Bmal1-ELuc · Fig. 3B · 100 µm</figcaption>
           </figure>
-          <dialog class="scn-view" aria-labelledby="scn-title">
-            <div class="scn-bar">
-              <strong id="scn-title">Myung et al. · J. Neurosci. 2012 · Fig. 3B</strong>
-              <button type="button" aria-label="닫기" autofocus>×</button>
-            </div>
-            <a href="/assets/research/scn-bmal1-analysis.png"><img alt="시교차상핵(SCN) 배양, Bmal1-ELuc 영상과 리듬 분석" width="1515" height="815"></a>
-            <p>각 격자에서 시계열을 얻습니다. 추세를 제거하고 정규화한 뒤 리듬의 유사성에 따라 위상이 앞선 군집, 중간 군집, 뒤처진 군집으로 나눕니다.</p>
-          </dialog>
-        </div>
-        <div class="resource-content">
+          </div>
+          <div class="resource-content">
           <ul class="method-findings">
             <li>시교차상핵(SCN)은 뇌의 중심 생체시계입니다. 얇은 절편을 배양해도 하루 주기의 리듬이 이어집니다. Bmal1-ELuc이라는 발광 리포터를 이용하면 시계 유전자 Bmal1의 활성 변화를 빛으로 추적할 수 있습니다.</li>
             <li>한 장의 사진은 한순간의 밝기를 보여 줍니다. 전체 영상에서 같은 격자 칸의 밝기를 시간에 따라 그려 보세요. 기준선의 느린 변화를 제거하고 각 곡선의 크기를 정규화하면 리듬의 시점을 비교하기 쉽습니다.</li>
             <li>비슷한 리듬을 보이는 영역끼리 묶습니다. 이 그림에서는 빨간색, 초록색, 보라색 순서로 정점에 도달합니다. 이런 시간 차이가 위상차입니다. 한 장에서 가장 밝은 곳이 가장 먼저 정점에 도달하는 것은 아닙니다.</li>
           </ul>
           <small class="method-links" role="note"><a href="https://doi.org/10.1523/JNEUROSCI.5586-11.2012">Myung et al. · J. Neurosci. 2012</a></small>
+          </div>
+        </div>
+        <div class="full-figure" hidden>
+          <button type="button" class="guide-back"><span aria-hidden="true">← </span>설명으로 돌아가기</button>
+          <a href="/assets/research/scn-bmal1-analysis.png"><img alt="시교차상핵(SCN) 배양, Bmal1-ELuc 영상과 리듬 분석" width="1515" height="815"></a>
+          <p><small>Myung et al. · J. Neurosci. 2012 · Fig. 3B</small> 각 격자에서 시계열을 얻습니다. 추세를 제거하고 정규화한 뒤 리듬의 유사성에 따라 위상이 앞선 군집, 중간 군집, 뒤처진 군집으로 나눕니다.</p>
         </div>
       </article>
       <article class="method-guide" id="scn-pace">
-        <div>
-          <h3>맥락얼기는 SCN 시계의 속도를 바꿀까요?</h3>
+        <header class="guide-bar">
+          <h3 id="scn-pace-title">맥락얼기는 SCN 시계의 속도를 바꿀까요?</h3>
+          <button type="button" class="guide-close" aria-label="닫기" autofocus>×</button>
+        </header>
+        <div class="guide-body">
+          <div>
+          <figure class="guide-preview">
+            <a class="figure-open" href="/assets/research/cp-scn-fig5.webp">
+              <img loading="lazy" src="/assets/research/cp-scn-fig5-preview.webp" alt="맥락얼기와 함께 또는 따로 배양한 SCN의 리듬 비교" width="814" height="551">
+              <span class="scn-expand">그림 전체 보기<span aria-hidden="true"> ⤢</span></span>
+            </a>
+            <figcaption>Myung et al. · Fig. 5</figcaption>
+          </figure>
           <table class="method-example">
             <thead><tr><th scope="col">예시 · 연속된 정점의 시각(시간)</th><th scope="col">주기</th></tr></thead>
             <tbody>
@@ -139,38 +158,72 @@
             <tr><td>0 → 23 → 46</td><td>23 h</td></tr>
             </tbody>
           </table>
-        </div>
-        <div class="resource-content">
+          </div>
+          <div class="resource-content">
           <ul class="method-findings">
             <li>뇌척수액을 만드는 맥락얼기(CP)에도 자체 시계가 있습니다. 연구진은 같은 SCN의 한쪽은 단독으로, 다른 한쪽은 CP와 함께 배양해 리듬을 비교했습니다.</li>
             <li>이 비교에서는 SCN에만 PER2::LUC 발광 리포터가 있었습니다. 두 조직이 한 배양 접시에 있어도 기록된 리듬의 변화가 SCN에서 비롯된다는 것을 알 수 있습니다.</li>
             <li>한 정점에서 다음 정점까지의 간격이 주기입니다. CP와 함께 배양한 SCN의 주기는 짧아졌습니다. 반대로 CP에서만 빛이 나도록 했을 때는 CP의 주기에 뚜렷한 변화가 없었습니다.</li>
           </ul>
-          <small class="method-links" role="note"><a href="https://doi.org/10.1038/s41467-018-03507-2">Myung et al. · Nat. Commun. 2018</a></small>
+          <small class="method-links" role="note"><a href="https://doi.org/10.1038/s41467-018-03507-2">Myung et al. · Nat. Commun. 2018</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
+          </div>
+        </div>
+        <div class="full-figure" hidden>
+          <button type="button" class="guide-back"><span aria-hidden="true">← </span>설명으로 돌아가기</button>
+          <a href="/assets/research/cp-scn-fig5.webp"><img alt="맥락얼기와 함께 또는 따로 배양한 SCN의 리듬 비교" width="1628" height="1102"></a>
+          <p><small>Myung et al. · Fig. 5</small> 오른쪽 위의 각 선은 같은 SCN의 양쪽을 연결합니다. 오른쪽 점이 낮으면 맥락얼기와 함께 배양했을 때 주기가 더 짧다는 뜻입니다. 아래 그래프는 반대 실험입니다.</p>
         </div>
       </article>
       <article class="method-guide" id="relay-lens">
-        <div>
-          <h3>현미경에 릴레이 렌즈를 왜 추가할까요?</h3>
+        <header class="guide-bar">
+          <h3 id="relay-lens-title">현미경에 릴레이 렌즈를 왜 추가할까요?</h3>
+          <button type="button" class="guide-close" aria-label="닫기" autofocus>×</button>
+        </header>
+        <div class="guide-body">
+          <div>
+          <figure class="guide-preview">
+            <a class="figure-open" href="/assets/research/optics-fig2.jpg">
+              <img loading="lazy" src="/assets/research/optics-fig2a.webp" alt="세 가지 렌즈 조합으로 촬영한 SCN 생물발광" width="856" height="417">
+              <span class="scn-expand">그림 전체 보기<span aria-hidden="true"> ⤢</span></span>
+            </a>
+            <figcaption>Myung · Fig. 2A · 100 µm</figcaption>
+          </figure>
           <table class="method-example">
             <thead><tr><th scope="col">대물렌즈 배율 × 릴레이 렌즈 배율</th><th scope="col">유효 배율</th></tr></thead>
             <tbody>
             <tr><td>20 × 0.55</td><td>11×</td></tr>
             </tbody>
           </table>
-        </div>
-        <div class="resource-content">
+          </div>
+          <div class="resource-content">
           <ul class="method-findings">
             <li>조직 절편에서 나오는 빛은 매우 약합니다. 노출을 늘리면 더 많은 빛을 모을 수 있지만 한 장에 더 긴 시간의 신호가 평균되어 빠른 변화를 구별하기 어렵습니다.</li>
             <li>개구수가 큰 대물렌즈는 더 넓은 각도에서 빛을 모읍니다. 축소 릴레이 렌즈는 그 빛을 더 적은 수의 카메라 픽셀에 집중시킵니다. 예시는 연구에 사용한 유효 배율입니다.</li>
             <li>같은 노출 시간에서 조직과 배경의 신호를 비교하세요. 이 연구에서는 신호가 카메라 잡음보다 커져 노출 시간을 줄일 수 있었습니다. 영역의 크기를 비교하기 전에 영상의 축척을 확인하세요.</li>
           </ul>
-          <small class="method-links" role="note"><a href="https://doi.org/10.3390/s24186041">Myung · Sensors 2024</a></small>
+          <small class="method-links" role="note"><a href="https://doi.org/10.3390/s24186041">Myung · Sensors 2024</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
+          </div>
+        </div>
+        <div class="full-figure" hidden>
+          <button type="button" class="guide-back"><span aria-hidden="true">← </span>설명으로 돌아가기</button>
+          <a href="/assets/research/optics-fig2.jpg"><img alt="세 가지 렌즈 조합으로 촬영한 SCN 생물발광" width="1508" height="994"></a>
+          <p><small>Myung · Fig. 2</small> 가운데는 20배 대물렌즈와 릴레이 렌즈를 함께 쓴 영상입니다. 같은 대물렌즈만 쓴 오른쪽과 비교해 보세요. 흰색 막대는 모두 100 µm입니다.</p>
         </div>
       </article>
       <article class="method-guide" id="pregnancy-weight">
-        <div>
-          <h3>어미의 체중으로 배아 일령을 어떻게 추정할까요?</h3>
+        <header class="guide-bar">
+          <h3 id="pregnancy-weight-title">어미의 체중으로 배아 일령을 어떻게 추정할까요?</h3>
+          <button type="button" class="guide-close" aria-label="닫기" autofocus>×</button>
+        </header>
+        <div class="guide-body">
+          <div>
+          <figure class="guide-preview">
+            <a class="figure-open" href="/assets/research/embryo-fig1.webp">
+              <img loading="lazy" src="/assets/research/vitet-clock-onset.webp" alt="배아 4VCP와 SCN에서 PER2 리듬이 나타나는 시점" width="900" height="242">
+              <span class="scn-expand">그림 전체 보기<span aria-hidden="true"> ⤢</span></span>
+            </a>
+            <figcaption>Vitet et al. · Fig. 1B · v4</figcaption>
+          </figure>
           <table class="method-example">
             <thead><tr><th scope="col">예시 · 교배 전 → 오늘</th><th scope="col">증가량</th></tr></thead>
             <tbody>
@@ -178,14 +231,20 @@
             <tr><td>25 g → 26 g</td><td>+1 g</td></tr>
             </tbody>
           </table>
-        </div>
-        <div class="resource-content">
+          </div>
+          <div class="resource-content">
           <ul class="method-findings">
             <li>E14.5는 배아 일령 14일 반을 뜻합니다. 생쥐 배아에서 PER2의 일주기 리듬은 SCN보다 제4뇌실 맥락얼기에서 먼저 나타났습니다. 두 조직을 비교하려면 채취 당시의 배아 일령을 알아야 합니다.</li>
             <li>각 암컷의 교배 전 체중을 기준으로 삼으세요. 예시에서 두 마리 모두 현재 26 g이지만 한 마리는 4 g, 다른 한 마리는 1 g 늘었습니다. 반복 측정하면 체중 증가 추세를 알 수 있습니다.</li>
             <li>체중 증가량이 같아도 배아 일령은 다를 수 있습니다. 교배 기록과 체중 변화를 함께 보고 시기가 불확실하면 일령을 범위로 기록하세요. 체중만으로는 임신 여부나 정확한 발달 단계를 확정할 수 없습니다.</li>
           </ul>
-          <small class="method-links" role="note"><a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v5">Vitet et al. · bioRxiv · <span>사전 공개 논문</span></a><span class="method-credit"><span>어미 체중으로 배아 일령 추정</span> · Hélène Vitet</span></small>
+          <small class="method-links" role="note"><a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v5">Vitet et al. · bioRxiv · <span>사전 공개 논문</span></a> · <a href="https://www.biorxiv.org/content/10.1101/2025.09.09.675224v4">Fig. 1 · v4</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span class="method-credit"><span>어미 체중으로 배아 일령 추정</span> · Hélène Vitet</span></small>
+          </div>
+        </div>
+        <div class="full-figure" hidden>
+          <button type="button" class="guide-back"><span aria-hidden="true">← </span>설명으로 돌아가기</button>
+          <a href="/assets/research/embryo-fig1.webp"><img alt="배아 4VCP와 SCN에서 PER2 리듬이 나타나는 시점" width="1660" height="2123"></a>
+          <p><small>Vitet et al. · Fig. 1 · v4</small> 빨간 선은 제4뇌실 맥락얼기(4VCP)에서 일주기 리듬이 나타나는 시점을 보여 줍니다. 검은 선은 SCN에서 더 늦게 나타나는 리듬을 표시합니다. 체중 수치는 설명을 위한 예시입니다.</p>
         </div>
       </article>
     </section>
